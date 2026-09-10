@@ -113,6 +113,12 @@ public:
   PresetV2(PresetMetadata metadata, ParameterIdAndValueContainer parameters)
       : _metadata{std::move(metadata)}, _parameters{std::move(parameters)} {}
 
+  PresetV2(const PresetV2&) = default;
+  PresetV2& operator=(const PresetV2&) = default;
+
+  PresetV2(PresetV2&&) = default;
+  PresetV2& operator=(PresetV2&&) = default;
+
   [[nodiscard]] int version() const noexcept { return _metadata.presetVersion; }
 
   [[nodiscard]] PresetData data() const {

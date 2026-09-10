@@ -41,14 +41,67 @@ std::expected<PresetV2, PresetLoadingError> presetFrom(
 
   return PresetV2{std::move(presetData.value())};
 }
+
+class ProcessorWithPresets {
+public:
+  virtual ~ProcessorWithPresets() = default;
+
+  void loadPreset(const PresetV2& preset) {
+    const auto& parameters = preset.parameters();
+
+    EDEN_ASSERT(1 == preset.version());  // no migrations needed
+    updateParameters(parameters);
+
+    // _currentPresetName = preset.name();
+    // _isPresetModified = false; // should add an asterisk in UI if true
+  }
+
+  void savePreset(PresetMetadata presetMetadata) {
+    // check if parameter with same name exists?
+
+    // as this is a brand-new preset, create an ID for it
+    // to overwrite existing presets use updatePreset()
+    presetMetadata.id = juce::Uuid{}.toDashedString().toStdString();
+    presetMetadata.isFactory = false;
+
+    _presetsRepository->savePreset(
+        PresetV2{presetMetadata, parameterIdsAndValues()});
+  }
+
+  void updatePreset(PresetMetadata presetMetadata) {
+    _presetsRepository->updatePreset(
+        PresetV2{std::move(presetMetadata), parameterIdsAndValues()});
+  }
+
+  void renamePreset(const std::string& oldName, const std::string& newName) {
+    _presetsRepository->renamePreset(oldName, newName);
+  }
+
+  std::vector<PresetV2> presets() { return _presetsRepository->presets(); }
+
+protected:
+  explicit ProcessorWithPresets(
+      std::unique_ptr<PresetRepository> presetRepository)
+      : _presetsRepository{std::move(presetRepository)} {}
+
+  [[nodiscard]] virtual ParameterIdAndValueContainer
+  parameterIdsAndValues() = 0;
+  virtual void updateParameters(
+      const ParameterIdAndValueContainer& parameters) noexcept = 0;
+
+private:
+  std::unique_ptr<PresetRepository> _presetsRepository;
+};
 }  // namespace
 
-class PluginProcessorWithPresets : public wolfsound::TestAudioProcessorBase {
+class PluginProcessorWithPresets : public wolfsound::TestAudioProcessorBase,
+                                   public ProcessorWithPresets {
 public:
   explicit PluginProcessorWithPresets(
       std::unique_ptr<PresetRepository> presetRepository,
       wolfsound::JuceParameterHolder::Builder builder = {})
-      : floatParam{builder.add<juce::AudioParameterFloat>(
+      : ProcessorWithPresets(std::move(presetRepository)),
+        floatParam{builder.add<juce::AudioParameterFloat>(
             "floatParam",
             "Float Param",
             juce::NormalisableRange{1.f, 10.f},
@@ -66,42 +119,16 @@ public:
             "Choice Param",
             juce::StringArray{"choice 0", "choice 1", "choice 2"},
             1)},
-        _parameters{std::move(builder).build(*this)},
-        _presetsRepository{std::move(presetRepository)} {}
+        _parameters{std::move(builder).build(*this)} {}
 
-  void loadPreset(const PresetV2& preset) {
-    const auto& parameters = preset.parameters();
+  [[nodiscard]] ParameterIdAndValueContainer parameterIdsAndValues() override {
+    return eden::plugin::parameterIdsAndValues(_parameters);
+  }
 
-    EDEN_ASSERT(1 == preset.version());  // no migrations needed
+  void updateParameters(
+      const ParameterIdAndValueContainer& parameters) noexcept override {
     update(_parameters, parameters);
-
-    // _currentPresetName = preset.name();
-    // _isPresetModified = false; // should add an asterisk in UI if true
   }
-
-  void savePreset(PresetMetadata presetMetadata) {
-    // check if parameter with same name exists?
-
-    const auto parameters = parameterIdsAndValues(_parameters);
-
-    // as this is a brand-new preset, create an ID for it
-    // to overwrite existing presets use updatePreset()
-    presetMetadata.id = juce::Uuid{}.toDashedString().toStdString();
-    presetMetadata.isFactory = false;
-
-    _presetsRepository->savePreset(PresetV2{presetMetadata, parameters});
-  }
-
-  void updatePreset(PresetMetadata presetMetadata) {
-    _presetsRepository->updatePreset(PresetV2{
-        std::move(presetMetadata), parameterIdsAndValues(_parameters)});
-  }
-
-  void renamePreset(const std::string& oldName, const std::string& newName) {
-    _presetsRepository->renamePreset(oldName, newName);
-  }
-
-  std::vector<PresetV2> presets() { return _presetsRepository->presets(); }
 
   // parameters are public to enable observation (much like APVTS)
   juce::AudioParameterFloat& floatParam;
@@ -111,7 +138,6 @@ public:
 
 private:
   wolfsound::JuceParameterHolder _parameters;
-  std::unique_ptr<PresetRepository> _presetsRepository;
 };
 
 // interfaces
@@ -310,13 +336,13 @@ public:
   void savePreset(PresetV2 preset) override {
     EDEN_ASSERT(!_userPresetsDataSource->contains(preset.id()));
 
-    _userPresetsDataSource->createPreset(_factoryPresets.back());
+    _userPresetsDataSource->createPreset(std::move(preset));
   }
 
   void updatePreset(PresetV2 preset) override {
-    if (_userPresetsDataSource->containsWithName(preset.name())) {
-      _userPresetsDataSource->updatePreset(preset);
-    }
+    EDEN_ASSERT(_userPresetsDataSource->containsWithName(preset.name()));
+
+    _userPresetsDataSource->updatePreset(preset);
   }
 
   std::vector<PresetV2> presets() override {
@@ -354,7 +380,7 @@ public:
   std::vector<PresetV2> presets() override { return presetsToReturn; }
 
   void createPreset(const PresetV2& preset) override {
-    juce::ignoreUnused(preset);
+    presetsToReturn.push_back(preset);
   }
 
   void updatePreset(const PresetV2& preset) override {
@@ -369,14 +395,22 @@ public:
 
   bool contains(const PresetId& id) override {
     return std::ranges::contains(
-        presetsToReturn, id, [](auto const& preset) { return preset.id(); });
+        presetsToReturn, id, [](const auto& preset) { return preset.id(); });
   }
 
-  bool containsWithName(const std::string&) noexcept override { return false; }
+  bool containsWithName(const std::string& presetName) noexcept override {
+    return std::ranges::contains(
+        presetsToReturn, presetName,
+        [](const auto& preset) { return preset.name(); });
+  }
 
-  void deletePreset(const std::string&) noexcept override {}
+  void deletePreset(const std::string&) noexcept override {
+    EDEN_ASSERT(false);
+  }
 
-  void renamePreset(const std::string&, const std::string&) noexcept override {}
+  void renamePreset(const std::string&, const std::string&) noexcept override {
+    EDEN_ASSERT(false);
+  }
 
   std::vector<PresetV2> presetsToReturn;
 };
@@ -528,6 +562,7 @@ TEST(ProductionPresetsRepository, UpdatesAndLoadsExistingPreset) {
   auto userPresetsDataSource = std::make_unique<FakeUserPresetsDataSource>();
   auto userPreset =
       PresetV2{PresetMetadata{
+                   .name = "User Preset 1",
                    .isFactory = false,
                    .id = "user-preset-1",
                },
@@ -536,11 +571,11 @@ TEST(ProductionPresetsRepository, UpdatesAndLoadsExistingPreset) {
   ProductionPresetsRepository testee{emptyFactoryPresetsDataSource,
                                      std::move(userPresetsDataSource)};
 
-  testee.savePreset(PresetV2{userPreset.metadata(),
-                             ParameterIdAndValueContainer{{
-                                 .id = userPreset.parameters().front().id,
-                                 .value = 1,
-                             }}});
+  testee.updatePreset(PresetV2{userPreset.metadata(),
+                               ParameterIdAndValueContainer{{
+                                   .id = userPreset.parameters().front().id,
+                                   .value = 1,
+                               }}});
 
   ASSERT_EQ(1u, testee.presets().size());
   const auto maybePreset = testee.findPreset("user-preset-1");
