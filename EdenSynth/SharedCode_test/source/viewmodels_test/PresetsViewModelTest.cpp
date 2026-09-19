@@ -7,9 +7,7 @@ using eden::plugin::PresetLoadingResult;
 using eden::plugin::PresetSavingResult;
 
 class FakePresetManager : public eden::plugin::PresetManager {
-  PresetSavingResult saveCurrentPreset(const std::string&) override {
-    return PresetSavingResult();
-  }
+  PresetSavingResult saveCurrentPreset(const std::string&) override { return PresetSavingResult(); }
   PresetSavingResult saveOrOverwriteCurrentPreset(const std::string&) override {
     return PresetSavingResult();
   }
@@ -17,9 +15,7 @@ class FakePresetManager : public eden::plugin::PresetManager {
     return PresetLoadingResult();
   }
 
-  const eden::plugin::Presets::Container& presets() override {
-    return _presets.presets();
-  }
+  const eden::plugin::Presets::Container& presets() override { return _presets.presets(); }
 
 private:
   eden::plugin::Presets _presets;

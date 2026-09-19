@@ -5,8 +5,7 @@
 #include "utility/threading/JoinThreads.h"
 
 namespace eden::utility::threading {
-JoinThreads::JoinThreads(std::vector<std::thread>& threads)
-    : _threads(threads) {}
+JoinThreads::JoinThreads(std::vector<std::thread>& threads) : _threads(threads) {}
 
 JoinThreads::~JoinThreads() {
   for (auto& thread : _threads) {

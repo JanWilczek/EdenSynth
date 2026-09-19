@@ -8,8 +8,7 @@
 #include "eden/WaveshapingFunctionGenerator.h"
 
 namespace eden::plugin {
-EdenWaveshapingParameters::EdenWaveshapingParameters(
-    eden::EdenSynthesiser& synthesiser)
+EdenWaveshapingParameters::EdenWaveshapingParameters(eden::EdenSynthesiser& synthesiser)
     : _synthesiser(synthesiser),
       _transferFunction(std::make_shared<WaveshapingTransferFunctionContainer>(
           eden::WaveshapingFunctionGenerator::generateIdentity(400))) {}

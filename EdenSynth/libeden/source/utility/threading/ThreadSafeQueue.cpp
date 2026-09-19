@@ -7,8 +7,7 @@
 
 namespace eden::utility::threading {
 template <typename T>
-ThreadSafeQueue<T>::ThreadSafeQueue()
-    : _head(std::make_unique<node>()), _tail(_head.get()) {}
+ThreadSafeQueue<T>::ThreadSafeQueue() : _head(std::make_unique<node>()), _tail(_head.get()) {}
 
 template <typename T>
 std::shared_ptr<T> ThreadSafeQueue<T>::tryPop() {
@@ -62,8 +61,7 @@ typename ThreadSafeQueue<T>::node* ThreadSafeQueue<T>::getTail() {
 }
 
 template <typename T>
-std::unique_ptr<typename ThreadSafeQueue<T>::node>
-ThreadSafeQueue<T>::popHead() {
+std::unique_ptr<typename ThreadSafeQueue<T>::node> ThreadSafeQueue<T>::popHead() {
   std::unique_ptr<node> oldHead = std::move(_head);
   _head = std::move(oldHead->next);
   return oldHead;
@@ -77,23 +75,20 @@ std::unique_lock<std::mutex> ThreadSafeQueue<T>::waitForData() {
 }
 
 template <typename T>
-std::unique_ptr<typename ThreadSafeQueue<T>::node>
-ThreadSafeQueue<T>::waitPopHead() {
+std::unique_ptr<typename ThreadSafeQueue<T>::node> ThreadSafeQueue<T>::waitPopHead() {
   std::unique_lock<std::mutex> headLock(waitForData());
   return popHead();
 }
 
 template <typename T>
-std::unique_ptr<typename ThreadSafeQueue<T>::node>
-ThreadSafeQueue<T>::waitPopHead(T& value) {
+std::unique_ptr<typename ThreadSafeQueue<T>::node> ThreadSafeQueue<T>::waitPopHead(T& value) {
   std::unique_lock<std::mutex> headLock(waitForData());
   value = std::move(*_head->data);
   return popHead();
 }
 
 template <typename T>
-std::unique_ptr<typename ThreadSafeQueue<T>::node>
-ThreadSafeQueue<T>::tryPopHead() {
+std::unique_ptr<typename ThreadSafeQueue<T>::node> ThreadSafeQueue<T>::tryPopHead() {
   std::lock_guard<std::mutex> headLock(_headMutex);
 
   if (_head.get() == getTail()) {
@@ -104,8 +99,7 @@ ThreadSafeQueue<T>::tryPopHead() {
 }
 
 template <typename T>
-std::unique_ptr<typename ThreadSafeQueue<T>::node>
-ThreadSafeQueue<T>::tryPopHead(T& value) {
+std::unique_ptr<typename ThreadSafeQueue<T>::node> ThreadSafeQueue<T>::tryPopHead(T& value) {
   std::lock_guard<std::mutex> headLock(_headMutex);
 
   if (_head.get() == getTail()) {

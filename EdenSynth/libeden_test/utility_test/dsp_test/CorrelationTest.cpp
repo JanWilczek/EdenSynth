@@ -41,8 +41,7 @@ TEST(CorrelationTest, SymmetryOfAutocorrelation) {
 }
 
 TEST(CorrelationTest, MaximumAtZeroOfAutocorrelation) {
-  const std::vector<float> signal{-0.3f, 0.5f, 1.f, -0.66f, -0.99f,
-                                  0.3f,  0.2f, 0.f, 0.42f};
+  const std::vector<float> signal{-0.3f, 0.5f, 1.f, -0.66f, -0.99f, 0.3f, 0.2f, 0.f, 0.42f};
 
   const auto autocorrelation = correlation(signal, signal);
 

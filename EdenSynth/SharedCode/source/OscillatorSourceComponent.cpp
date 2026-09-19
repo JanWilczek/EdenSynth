@@ -13,8 +13,8 @@ OscillatorSourceComponent::OscillatorSourceComponent(
   const auto auxParameterName = "gen." + oscillatorName + ".";
 
   addAndMakeVisible(_isRealTime);
-  _isRealTimeAttachment = std::make_unique<juce::ButtonParameterAttachment>(
-      parameters.isRealTime, _isRealTime);
+  _isRealTimeAttachment =
+      std::make_unique<juce::ButtonParameterAttachment>(parameters.isRealTime, _isRealTime);
 
   auto it = pathProvider.cbegin();
   auto i = 1;
@@ -25,8 +25,8 @@ OscillatorSourceComponent::OscillatorSourceComponent(
   }
 
   addAndMakeVisible(_waveform);
-  _waveformAttachment = std::make_unique<juce::ComboBoxParameterAttachment>(
-      parameters.waveTable, _waveform);
+  _waveformAttachment =
+      std::make_unique<juce::ComboBoxParameterAttachment>(parameters.waveTable, _waveform);
 
   _generator.addItem("Sawtooth Ramp Up", 1);
   _generator.addItem("Square", 2);
@@ -35,8 +35,8 @@ OscillatorSourceComponent::OscillatorSourceComponent(
   _generator.addItem("White Noise", 5);
 
   addAndMakeVisible(_generator);
-  _generatorAttachment = std::make_unique<juce::ComboBoxParameterAttachment>(
-      parameters.generatorName, _generator);
+  _generatorAttachment =
+      std::make_unique<juce::ComboBoxParameterAttachment>(parameters.generatorName, _generator);
 
   _isRealTime.addListener(this);
 

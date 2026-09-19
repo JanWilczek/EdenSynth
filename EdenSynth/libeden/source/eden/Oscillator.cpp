@@ -6,8 +6,7 @@
 #include "eden_impl/OscillatorImpl.h"
 
 namespace eden {
-Oscillator::Oscillator(std::unique_ptr<OscillatorImpl> impl)
-    : _impl(std::move(impl)) {}
+Oscillator::Oscillator(std::unique_ptr<OscillatorImpl> impl) : _impl(std::move(impl)) {}
 
 OscillatorId Oscillator::getId() const noexcept {
   return _impl->getId();

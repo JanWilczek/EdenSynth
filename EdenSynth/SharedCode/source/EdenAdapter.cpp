@@ -13,9 +13,8 @@ namespace {
 constexpr auto invalidWaveTableName = "no wave table";
 
 template <int index>
-OscillatorParameters addOscillatorParameters(
-    wolfsound::JuceParameterHolder::Builder& builder,
-    const WaveTablePathProvider& pathProvider) {
+OscillatorParameters addOscillatorParameters(wolfsound::JuceParameterHolder::Builder& builder,
+                                             const WaveTablePathProvider& pathProvider) {
   constexpr auto namePrefix = "osc";
   constexpr auto humanReadableIndex = index + 1;
   const auto name = namePrefix + std::to_string(humanReadableIndex);
@@ -30,9 +29,8 @@ OscillatorParameters addOscillatorParameters(
           NormalisableRange<float>(0.f, 1.f, 1.f), 0.f),
       .waveTable = builder.add<juce::AudioParameterFloat>(
           parameterPrefix + ".waveTable", labelPrefix + " wave table",
-          NormalisableRange<float>(
-              static_cast<float>(OscillatorContainer::invalidWaveTableIndex),
-              static_cast<float>(pathProvider.size() - 1u), 1.0f),
+          NormalisableRange<float>(static_cast<float>(OscillatorContainer::invalidWaveTableIndex),
+                                   static_cast<float>(pathProvider.size() - 1u), 1.0f),
           static_cast<float>(OscillatorContainer::invalidWaveTableIndex),
           juce::AudioParameterFloatAttributes{}
               .withStringFromValueFunction(
@@ -41,42 +39,35 @@ OscillatorParameters addOscillatorParameters(
                         OscillatorContainer::invalidWaveTableIndex) {
                       return "no wave table";
                     }
-                    return String(pathProvider.indexToName(
-                                      static_cast<size_t>(waveTableIndex)))
+                    return String(pathProvider.indexToName(static_cast<size_t>(waveTableIndex)))
                         .substring(0, maximumLength);
                   })
               .withValueFromStringFunction([=](const String& waveTableName) {
                 if (waveTableName == invalidWaveTableName) {
-                  return static_cast<float>(
-                      OscillatorContainer::invalidWaveTableIndex);
+                  return static_cast<float>(OscillatorContainer::invalidWaveTableIndex);
                 }
-                return static_cast<float>(
-                    pathProvider.nameToIndex(waveTableName.toStdString()));
+                return static_cast<float>(pathProvider.nameToIndex(waveTableName.toStdString()));
               })),
       .generatorName = builder.add<juce::AudioParameterFloat>(
           parameterPrefix + ".generatorName", labelPrefix + " generator name",
           NormalisableRange<float>(0.f, 4.f, 1.f), 0.f),
       .octaveTransposition = builder.add<juce::AudioParameterFloat>(
-          parameterPrefix + ".octaveTransposition",
-          labelPrefix + " octave transposition",
+          parameterPrefix + ".octaveTransposition", labelPrefix + " octave transposition",
           NormalisableRange<float>(-3.0f, 3.0f, 1.0f), 0.f,
           AudioParameterFloatAttributes{}.withLabel("oct.")),
       .semitoneTransposition = builder.add<juce::AudioParameterFloat>(
-          parameterPrefix + ".semitoneTransposition",
-          labelPrefix + " semitone transposition",
+          parameterPrefix + ".semitoneTransposition", labelPrefix + " semitone transposition",
           NormalisableRange<float>(-6.0f, 6.0f, 1.0f), 0.f,
           AudioParameterFloatAttributes{}.withLabel("semit.")),
       .centTransposition = builder.add<juce::AudioParameterFloat>(
-          parameterPrefix + ".centTransposition",
-          labelPrefix + " cent transposition",
+          parameterPrefix + ".centTransposition", labelPrefix + " cent transposition",
           NormalisableRange<float>(-50.0f, 50.0f, 1.0f), 0.f,
           AudioParameterFloatAttributes{}.withLabel("ct.")),
       .volume = builder.add<juce::AudioParameterFloat>(
           parameterPrefix + ".volume", labelPrefix + " volume",
           NormalisableRange<float>(0.f, 1.0f, 0.0001f, 0.4f), 1.f),
-      .on = builder.add<juce::AudioParameterFloat>(
-          parameterPrefix + ".on", labelPrefix + " on/off",
-          NormalisableRange<float>(0.f, 1.f, 1.f), 1.f),
+      .on = builder.add<juce::AudioParameterFloat>(parameterPrefix + ".on", labelPrefix + " on/off",
+                                                   NormalisableRange<float>(0.f, 1.f, 1.f), 1.f),
   };
 }
 
@@ -90,18 +81,16 @@ auto addOscillatorsParameters(wolfsound::JuceParameterHolder::Builder& builder,
 }
 }  // namespace
 
-EdenAdapter::EdenAdapter(
-    eden::EdenSynthesiser& synthesiser,
-    wolfsound::JuceParameterHolder::Builder& parameterBuilder,
-    std::filesystem::path assetsPath)
+EdenAdapter::EdenAdapter(eden::EdenSynthesiser& synthesiser,
+                         wolfsound::JuceParameterHolder::Builder& parameterBuilder,
+                         std::filesystem::path assetsPath)
     : _synthesiser(synthesiser),
       _parameters{
-          .pitchBendSemitonesDown{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "pitchBend.semitonesDown",
-                  "Pitch bend semitones down",
-                  NormalisableRange<float>(-24.f, 0.f, 1.f),
-                  -12.f)},
+          .pitchBendSemitonesDown{parameterBuilder.add<juce::AudioParameterFloat>(
+              "pitchBend.semitonesDown",
+              "Pitch bend semitones down",
+              NormalisableRange<float>(-24.f, 0.f, 1.f),
+              -12.f)},
           .pitchBendSemitonesUp{parameterBuilder.add<juce::AudioParameterFloat>(
               "pitchBend.semitonesUp",
               "Pitch bend semitones up",
@@ -114,66 +103,56 @@ EdenAdapter::EdenAdapter(
               440.f,
               juce::AudioParameterFloatAttributes{}.withLabel("Hz"))},
           .oscillators{
-              addOscillatorsParameters(parameterBuilder,
-                                       WaveTablePathProvider{assetsPath})},
-          .envelopeAdbdrAttackTime{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.attack.time",
-                  "Attack time",
-                  NormalisableRange<float>(1.f, 10000.f, 1.f, 0.3f),
-                  30.f,
-                  juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
-          .envelopeAdbdrAttackCurve{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.attack.curve",
-                  "Attack curve",
-                  NormalisableRange<float>(0.f, 1.f, 1.f),
-                  1.f)},
-          .envelopeAdbdrDecay1Time{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.decay1.time",
-                  "Decay1 time",
-                  NormalisableRange<float>(1.f, 10000.f, 1.f, 0.3f),
-                  20.f,
-                  juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
-          .envelopeAdbdrDecay1Curve{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.decay1.curve",
-                  "Decay1 curve",
-                  NormalisableRange<float>(0.f, 1.f, 1.f),
-                  1.f)},
-          .envelopeAdbdrDecay2Time{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.decay2.time",
-                  "Decay2 time",
-                  NormalisableRange<float>(1.f, 100000.f, 1.f, 0.3f),
-                  20000.f,
-                  juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
-          .envelopeAdbdrDecay2Curve{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.decay2.curve",
-                  "Decay2 curve",
-                  NormalisableRange<float>(0.f, 1.f, 1.f),
-                  1.f)},
-          .envelopeAdbdrReleaseTime{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.release.time",
-                  "Release time",
-                  NormalisableRange<float>(1.f, 40000.f, 1.f, 0.3f),
-                  300.f,
-                  juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
-          .envelopeAdbdrReleaseCurve{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.release.curve",
-                  "Release curve",
-                  NormalisableRange<float>(0.f, 1.f, 1.f),
-                  1.f)},
-          .envelopeAdbdrBreakLevel{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "envelope.adbdr.breakLevel",
-                  "Break level",
-                  NormalisableRange<float>(0.f, 1.f, 0.001f, 0.4f),
-                  0.6f)},
+              addOscillatorsParameters(parameterBuilder, WaveTablePathProvider{assetsPath})},
+          .envelopeAdbdrAttackTime{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.attack.time",
+              "Attack time",
+              NormalisableRange<float>(1.f, 10000.f, 1.f, 0.3f),
+              30.f,
+              juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
+          .envelopeAdbdrAttackCurve{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.attack.curve",
+              "Attack curve",
+              NormalisableRange<float>(0.f, 1.f, 1.f),
+              1.f)},
+          .envelopeAdbdrDecay1Time{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.decay1.time",
+              "Decay1 time",
+              NormalisableRange<float>(1.f, 10000.f, 1.f, 0.3f),
+              20.f,
+              juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
+          .envelopeAdbdrDecay1Curve{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.decay1.curve",
+              "Decay1 curve",
+              NormalisableRange<float>(0.f, 1.f, 1.f),
+              1.f)},
+          .envelopeAdbdrDecay2Time{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.decay2.time",
+              "Decay2 time",
+              NormalisableRange<float>(1.f, 100000.f, 1.f, 0.3f),
+              20000.f,
+              juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
+          .envelopeAdbdrDecay2Curve{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.decay2.curve",
+              "Decay2 curve",
+              NormalisableRange<float>(0.f, 1.f, 1.f),
+              1.f)},
+          .envelopeAdbdrReleaseTime{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.release.time",
+              "Release time",
+              NormalisableRange<float>(1.f, 40000.f, 1.f, 0.3f),
+              300.f,
+              juce::AudioParameterFloatAttributes{}.withLabel("ms"))},
+          .envelopeAdbdrReleaseCurve{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.release.curve",
+              "Release curve",
+              NormalisableRange<float>(0.f, 1.f, 1.f),
+              1.f)},
+          .envelopeAdbdrBreakLevel{parameterBuilder.add<juce::AudioParameterFloat>(
+              "envelope.adbdr.breakLevel",
+              "Break level",
+              NormalisableRange<float>(0.f, 1.f, 0.001f, 0.4f),
+              0.6f)},
           .filterCutoff{parameterBuilder.add<juce::AudioParameterFloat>(
               "filter.cutoff",
               "Cutoff",
@@ -190,11 +169,10 @@ EdenAdapter::EdenAdapter(
               NormalisableRange<float>(0.f, 1.0f, 0.001f, 1.6f),
               1.0f)},
           .filterPassbandAttenuation{
-              parameterBuilder.add<juce::AudioParameterFloat>(
-                  "filter.passbandAttenuation",
-                  "Passband attenuation",
-                  NormalisableRange(0.f, 1.f, 1.f),
-                  0.f)},
+              parameterBuilder.add<juce::AudioParameterFloat>("filter.passbandAttenuation",
+                                                              "Passband attenuation",
+                                                              NormalisableRange(0.f, 1.f, 1.f),
+                                                              0.f)},
           .filterAttackTime{parameterBuilder.add<juce::AudioParameterFloat>(
               "filter.env.adsr.attack.time",
               "Filter attack time",
@@ -226,22 +204,20 @@ EdenAdapter::EdenAdapter(
           .waveshaperCurve{parameterBuilder.add<juce::AudioParameterChoice>(
               eden::plugin::parameter_id::waveshaperCurveParameter,
               "Waveshaper curve",
-              juce::StringArray{"Identity", "Hyperbolic tangent",
-                                "Chebyshev polynomial"},
+              juce::StringArray{"Identity", "Hyperbolic tangent", "Chebyshev polynomial"},
               0)},
-          .waveshaperChebyshevPolynomialOrder{
-              parameterBuilder.add<AudioParameterInt>(
-                  parameter_id::waveshaperChebyshevPolynomialOrderParameter,
-                  "Chebyshev polynomial order",
-                  2,
-                  10,
-                  2)},
-          .waveshaperSpreadSeed{parameterBuilder.add<AudioParameterInt>(
-              parameter_id::waveshaperSpreadSeedParameter,
-              "Waveshaper spread seed",
-              0,
-              std::numeric_limits<int32_t>::max(),
-              0)},
+          .waveshaperChebyshevPolynomialOrder{parameterBuilder.add<AudioParameterInt>(
+              parameter_id::waveshaperChebyshevPolynomialOrderParameter,
+              "Chebyshev polynomial order",
+              2,
+              10,
+              2)},
+          .waveshaperSpreadSeed{
+              parameterBuilder.add<AudioParameterInt>(parameter_id::waveshaperSpreadSeedParameter,
+                                                      "Waveshaper spread seed",
+                                                      0,
+                                                      std::numeric_limits<int32_t>::max(),
+                                                      0)},
           .waveshaperSpreadValue{parameterBuilder.add<AudioParameterFloat>(
               parameter_id::waveshaperSpreadValueParameter,
               "Waveshaper spread value",
@@ -258,8 +234,7 @@ EdenAdapter::EdenAdapter(
                    std::tuple_size<OscillatorParametersContainer>::value),
       _waveshapingParameters(_synthesiser) {}
 
-eden::MidiBuffer EdenAdapter::convertToEdenMidi(
-    const juce::MidiBuffer& juceMidiBuffer) {
+eden::MidiBuffer EdenAdapter::convertToEdenMidi(const juce::MidiBuffer& juceMidiBuffer) {
   eden::MidiBuffer edenMidiBuffer;
 
   for (const auto& midiMessage : juceMidiBuffer) {
@@ -267,20 +242,18 @@ eden::MidiBuffer EdenAdapter::convertToEdenMidi(
     const auto midiEventPos = midiMessage.samplePosition;
 
     if (m.isNoteOn()) {
-      eden::MidiMessage edenMessage(m.getChannel(),
-                                    eden::MidiMessage::MidiMessageType::NoteOn);
+      eden::MidiMessage edenMessage(m.getChannel(), eden::MidiMessage::MidiMessageType::NoteOn);
       edenMessage.setVelocity(m.getFloatVelocity());
       edenMessage.setNoteNumber(m.getNoteNumber());
       edenMidiBuffer.addEvent(std::move(edenMessage), midiEventPos);
     } else if (m.isNoteOff()) {
-      eden::MidiMessage edenMessage(
-          m.getChannel(), eden::MidiMessage::MidiMessageType::NoteOff);
+      eden::MidiMessage edenMessage(m.getChannel(), eden::MidiMessage::MidiMessageType::NoteOff);
       edenMessage.setVelocity(m.getFloatVelocity());
       edenMessage.setNoteNumber(m.getNoteNumber());
       edenMidiBuffer.addEvent(std::move(edenMessage), midiEventPos);
     } else if (m.isPitchWheel()) {
-      eden::MidiMessage edenMessage(
-          m.getChannel(), eden::MidiMessage::MidiMessageType::PitchBendChange);
+      eden::MidiMessage edenMessage(m.getChannel(),
+                                    eden::MidiMessage::MidiMessageType::PitchBendChange);
       edenMessage.setPitchWheelPosition(m.getPitchWheelValue());
       edenMidiBuffer.addEvent(std::move(edenMessage), midiEventPos);
     }
@@ -291,9 +264,8 @@ eden::MidiBuffer EdenAdapter::convertToEdenMidi(
 
 void EdenAdapter::updateEdenParameters() {
   // general parameters
-  _synthesiser.setPitchBendRange(
-      {static_cast<int>(_parameters.pitchBendSemitonesDown.get()),
-       static_cast<int>(_parameters.pitchBendSemitonesUp.get())});
+  _synthesiser.setPitchBendRange({static_cast<int>(_parameters.pitchBendSemitonesDown.get()),
+                                  static_cast<int>(_parameters.pitchBendSemitonesUp.get())});
   _synthesiser.setFrequencyOfA4(_parameters.frequencyOfA4.get());
 
   // oscillator parameters
@@ -310,37 +282,35 @@ void EdenAdapter::updateEdenParameters() {
       std::chrono::milliseconds(static_cast<int>(_parameters.filterAttackTime));
   _filterEnvelopeParameters->decayTime =
       std::chrono::milliseconds(static_cast<int>(_parameters.filterDecayTime));
-  _filterEnvelopeParameters->sustainLevel =
-      _parameters.filterSustainLevel.get();
-  _filterEnvelopeParameters->releaseTime = std::chrono::milliseconds(
-      static_cast<int>(_parameters.filterReleaseTime.get()));
+  _filterEnvelopeParameters->sustainLevel = _parameters.filterSustainLevel.get();
+  _filterEnvelopeParameters->releaseTime =
+      std::chrono::milliseconds(static_cast<int>(_parameters.filterReleaseTime.get()));
   _synthesiser.setFilterEnvelopeParameters(_filterEnvelopeParameters);
 
   // waveshaping parameters
-  _synthesiser.setWaveshapingAutoMakeUpGain(
-      static_cast<bool>(_parameters.autoMakeUpGain.get()));
+  _synthesiser.setWaveshapingAutoMakeUpGain(static_cast<bool>(_parameters.autoMakeUpGain.get()));
   _waveshapingParameters.updateWaveshapingParameters();
 
   // ADBDR envelope parameters
-  _envelopeParameters->attackTime = std::chrono::milliseconds(
-      static_cast<int>(_parameters.envelopeAdbdrAttackTime.get()));
+  _envelopeParameters->attackTime =
+      std::chrono::milliseconds(static_cast<int>(_parameters.envelopeAdbdrAttackTime.get()));
 
   _envelopeParameters->attackCurve = static_cast<eden::EnvelopeSegmentCurve>(
       static_cast<int>(_parameters.envelopeAdbdrReleaseCurve.get()));
 
-  _envelopeParameters->decay1Time = std::chrono::milliseconds(
-      static_cast<int>(_parameters.envelopeAdbdrDecay1Time.get()));
+  _envelopeParameters->decay1Time =
+      std::chrono::milliseconds(static_cast<int>(_parameters.envelopeAdbdrDecay1Time.get()));
 
   _envelopeParameters->decay1Curve = static_cast<eden::EnvelopeSegmentCurve>(
       static_cast<int>(_parameters.envelopeAdbdrDecay1Curve.get()));
 
-  _envelopeParameters->decay2Time = std::chrono::milliseconds(
-      static_cast<int>(_parameters.envelopeAdbdrDecay2Time.get()));
+  _envelopeParameters->decay2Time =
+      std::chrono::milliseconds(static_cast<int>(_parameters.envelopeAdbdrDecay2Time.get()));
   _envelopeParameters->decay2Curve = static_cast<eden::EnvelopeSegmentCurve>(
       static_cast<int>(_parameters.envelopeAdbdrDecay2Curve.get()));
 
-  _envelopeParameters->releaseTime = std::chrono::milliseconds(
-      static_cast<int>(_parameters.envelopeAdbdrReleaseTime.get()));
+  _envelopeParameters->releaseTime =
+      std::chrono::milliseconds(static_cast<int>(_parameters.envelopeAdbdrReleaseTime.get()));
 
   _envelopeParameters->releaseCurve = static_cast<eden::EnvelopeSegmentCurve>(
       static_cast<int>(_parameters.envelopeAdbdrReleaseCurve.get()));
@@ -361,8 +331,8 @@ const WaveTablePathProvider& EdenAdapter::getPathProvider() const {
   return _oscillators.getPathProvider();
 }
 
-std::shared_ptr<WaveshapingTransferFunctionContainer>
-EdenAdapter::getWaveshapingTransferFunction() const noexcept {
+std::shared_ptr<WaveshapingTransferFunctionContainer> EdenAdapter::getWaveshapingTransferFunction()
+    const noexcept {
   return _waveshapingParameters.getTransferFunctionContainer();
 }
 }  // namespace eden::plugin

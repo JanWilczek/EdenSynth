@@ -8,8 +8,7 @@ FilterEnvelopeSegmentComponent::FilterEnvelopeSegmentComponent(
     juce::AudioParameterFloat& parameterToControl,
     String labelContent)
     : _label(labelContent.toLowerCase().removeCharacters(" "), labelContent),
-      _slider(Slider::SliderStyle::Rotary,
-              Slider::TextEntryBoxPosition::NoTextBox) {
+      _slider(Slider::SliderStyle::Rotary, Slider::TextEntryBoxPosition::NoTextBox) {
   _label.setJustificationType(Justification::centred);
   addAndMakeVisible(_label);
 
@@ -23,6 +22,5 @@ void FilterEnvelopeSegmentComponent::resized() {
   const auto knobDim = std::min(getHeight() - labelHeight, getWidth());
 
   _label.setBounds(0, 0, getWidth(), labelHeight);
-  _slider.setBounds(getWidth() / 2 - knobDim / 2, labelHeight, knobDim,
-                    knobDim);
+  _slider.setBounds(getWidth() / 2 - knobDim / 2, labelHeight, knobDim, knobDim);
 }

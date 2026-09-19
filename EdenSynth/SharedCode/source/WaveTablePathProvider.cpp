@@ -29,18 +29,15 @@ WaveTablePathProvider::path_container_iterator WaveTablePathProvider::end() {
   return _waveTablePaths.end();
 }
 
-WaveTablePathProvider::path_container_const_iterator
-WaveTablePathProvider::cbegin() const {
+WaveTablePathProvider::path_container_const_iterator WaveTablePathProvider::cbegin() const {
   return _waveTablePaths.cbegin();
 }
 
-WaveTablePathProvider::path_container_const_iterator
-WaveTablePathProvider::cend() const {
+WaveTablePathProvider::path_container_const_iterator WaveTablePathProvider::cend() const {
   return _waveTablePaths.cend();
 }
 
-std::filesystem::path WaveTablePathProvider::getPath(
-    std::string waveTableName) {
+std::filesystem::path WaveTablePathProvider::getPath(std::string waveTableName) {
   if (_waveTablePaths.find(waveTableName) == _waveTablePaths.end()) {
     throw new std::runtime_error("Unknown wave table name.");
   }

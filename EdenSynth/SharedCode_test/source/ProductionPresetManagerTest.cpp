@@ -11,17 +11,14 @@ class ProductionPresetManagerTest : public ::testing::Test {
 protected:
   EdenSynthAudioProcessor audioProcessor{};
 
-  void SetUp() override {
-    std::filesystem::create_directory(testPresetsPath());
-  }
+  void SetUp() override { std::filesystem::create_directory(testPresetsPath()); }
 
   void TearDown() override { std::filesystem::remove_all(testPresetsPath()); }
 
 private:
   std::filesystem::path testPresetsPath() {
     static const auto path =
-        File::getSpecialLocation(
-            File::SpecialLocationType::currentExecutableFile)
+        File::getSpecialLocation(File::SpecialLocationType::currentExecutableFile)
             .getParentDirectory()
             .getChildFile("testPresets");
     return path.getFullPathName().toStdString();
@@ -31,16 +28,14 @@ private:
 TEST_F(ProductionPresetManagerTest, CannotOverwritePresetWithSave) {
   // given
   auto& presetManager = audioProcessor.getPresetManager();
-  [[maybe_unused]] const auto firstTimeResult =
-      presetManager.saveCurrentPreset("TestPreset");
+  [[maybe_unused]] const auto firstTimeResult = presetManager.saveCurrentPreset("TestPreset");
 
   // when
   const auto result = presetManager.saveCurrentPreset("TestPreset");
 
   // then
   ASSERT_FALSE(result);
-  ASSERT_EQ(eden::plugin::PresetSavingError::PresetWithNameExists,
-            result.error());
+  ASSERT_EQ(eden::plugin::PresetSavingError::PresetWithNameExists, result.error());
 }
 
 TEST_F(ProductionPresetManagerTest, SavedPresetIsAccessible) {

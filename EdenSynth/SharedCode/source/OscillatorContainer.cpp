@@ -31,60 +31,49 @@ OscillatorContainer::OscillatorContainer(eden::EdenSynthesiser& synthesiser,
 
 void OscillatorContainer::updateOscillatorParameters(
     const eden::plugin::OscillatorParametersContainer& parameters) {
-  for (const auto& [oscillator, params] :
-       std::views::zip(_oscillators, parameters)) {
+  for (const auto& [oscillator, params] : std::views::zip(_oscillators, parameters)) {
     const auto& oscillatorName = oscillator.first;
 
     const auto isRealTime = static_cast<bool>(params.isRealTime.get());
 
     const auto waveTableIndex = static_cast<int>(params.waveTable.get());
-    const auto generatorName = static_cast<eden::WaveformGenerator>(
-        static_cast<int>(params.generatorName.get()));
+    const auto generatorName =
+        static_cast<eden::WaveformGenerator>(static_cast<int>(params.generatorName.get()));
 
     // handle the source of the oscillator
     if (isRealTime) {
       if (!_isRealTime[oscillatorName]  // oscillator changed from wavetable to
                                         // real-time
-          || _generatorNames[oscillatorName] !=
-                 generatorName)  // generator's name changed
+          || _generatorNames[oscillatorName] != generatorName)  // generator's name changed
       {
         _isRealTime[oscillatorName] = true;
         _generatorNames[oscillatorName] = generatorName;
 
         oscillator.second->setSource(
-            _synthesiser.createRealtimeOscillatorSource(
-                _generatorNames[oscillatorName]));
+            _synthesiser.createRealtimeOscillatorSource(_generatorNames[oscillatorName]));
       }
     } else {
       if (_isRealTime[oscillatorName]  // oscillator changed from real-time to
                                        // wavetable
-          || _waveTableIndices[oscillatorName] !=
-                 waveTableIndex)  // wavetable changed
+          || _waveTableIndices[oscillatorName] != waveTableIndex)  // wavetable changed
       {
         _isRealTime[oscillatorName] = false;
         _waveTableIndices[oscillatorName] = waveTableIndex;
 
-        if (_pathProvider.size() > 0u &&
-            waveTableIndex != invalidWaveTableIndex) {
-          oscillator.second->setSource(
-              _synthesiser.createWaveTableOscillatorSource(
-                  _pathProvider.getPath(
-                      _pathProvider.indexToName(static_cast<size_t>(
-                          _waveTableIndices[oscillatorName])))));
+        if (_pathProvider.size() > 0u && waveTableIndex != invalidWaveTableIndex) {
+          oscillator.second->setSource(_synthesiser.createWaveTableOscillatorSource(
+              _pathProvider.getPath(_pathProvider.indexToName(
+                  static_cast<size_t>(_waveTableIndices[oscillatorName])))));
         } else {
           oscillator.second->setSource(
-              _synthesiser.createWaveTableOscillatorSource(
-                  eden::synth::wavetable::SineWaveTable));
+              _synthesiser.createWaveTableOscillatorSource(eden::synth::wavetable::SineWaveTable));
         }
       }
     }
 
-    oscillator.second->setOctaveTransposition(
-        static_cast<int>(params.octaveTransposition));
-    oscillator.second->setSemitoneTransposition(
-        static_cast<int>(params.semitoneTransposition));
-    oscillator.second->setCentTransposition(
-        static_cast<int>(params.centTransposition));
+    oscillator.second->setOctaveTransposition(static_cast<int>(params.octaveTransposition));
+    oscillator.second->setSemitoneTransposition(static_cast<int>(params.semitoneTransposition));
+    oscillator.second->setCentTransposition(static_cast<int>(params.centTransposition));
     oscillator.second->setVolume(params.volume);
     oscillator.second->setOn(static_cast<bool>(params.on));
   }

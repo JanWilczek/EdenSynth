@@ -41,8 +41,7 @@ TEST(AudioBufferTest, PassMemoryBlock) {
 TEST(AudioBufferTest, AllocationDeallocation) {
   constexpr int numCases = 6;
   constexpr std::array<int, numCases> numChannels{2, 5, 0, 1, 10, 3};
-  constexpr std::array<unsigned, numCases> numSamples{2048, 512,   234,
-                                                      340,  48000, 96000};
+  constexpr std::array<unsigned, numCases> numSamples{2048, 512, 234, 340, 48000, 96000};
   for (int i = 0; i < numCases; ++i) {
     eden::AudioBuffer testBuffer(numChannels[i], numSamples[i]);
     EXPECT_EQ(testBuffer.getNumChannels(), numChannels[i]);
@@ -81,19 +80,16 @@ TEST(AudioBufferTest, AddSample) {
   for (auto i = 0u; i < testBuffer.getNumSamples(); ++i) {
     testBuffer.addSample(
         0, i,
-        static_cast<float>(std::sin(2 * FREQUENCY1 * eden::math_constants::PI *
-                                    i / SAMPLE_RATE)));
+        static_cast<float>(std::sin(2 * FREQUENCY1 * eden::math_constants::PI * i / SAMPLE_RATE)));
     testBuffer.addSample(
         0, i,
-        static_cast<float>(std::sin(2 * FREQUENCY2 * eden::math_constants::PI *
-                                    i / SAMPLE_RATE)));
+        static_cast<float>(std::sin(2 * FREQUENCY2 * eden::math_constants::PI * i / SAMPLE_RATE)));
   }
   for (auto j = 0u; j < testBuffer.getNumSamples(); ++j) {
-    const auto expectedValue = static_cast<float>(
-        std::sin(2 * FREQUENCY1 * eden::math_constants::PI * j / SAMPLE_RATE) +
-        std::sin(2 * FREQUENCY2 * eden::math_constants::PI * j / SAMPLE_RATE));
-    EXPECT_NEAR(testBuffer.getArrayOfReadPointers()[0][j], expectedValue,
-                ACCURACY_THRESHOLD);
+    const auto expectedValue =
+        static_cast<float>(std::sin(2 * FREQUENCY1 * eden::math_constants::PI * j / SAMPLE_RATE) +
+                           std::sin(2 * FREQUENCY2 * eden::math_constants::PI * j / SAMPLE_RATE));
+    EXPECT_NEAR(testBuffer.getArrayOfReadPointers()[0][j], expectedValue, ACCURACY_THRESHOLD);
   }
 }
 
@@ -116,8 +112,7 @@ TEST(AudioBufferTest, ForEachChannel) {
   for (auto channel = 0; channel < testBuffer.getNumChannels(); ++channel) {
     for (auto sample = 0u; sample < testBuffer.getNumSamples(); ++sample) {
       const auto expectedValue = static_cast<float>(sample % 2 == 0 ? 1 : -1);
-      EXPECT_FLOAT_EQ(testBuffer.getArrayOfReadPointers()[channel][sample],
-                      expectedValue);
+      EXPECT_FLOAT_EQ(testBuffer.getArrayOfReadPointers()[channel][sample], expectedValue);
     }
   }
 }

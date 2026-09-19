@@ -7,8 +7,7 @@
 #include "eden/MidiMessage.h"
 
 namespace eden {
-float MidiMessage::getMidiNoteInHertz(int midiNoteNumber,
-                                      const float frequencyOfA) noexcept {
+float MidiMessage::getMidiNoteInHertz(int midiNoteNumber, const float frequencyOfA) noexcept {
   return frequencyOfA * std::pow(2.f, (midiNoteNumber - 69) / 12.f);
 }
 

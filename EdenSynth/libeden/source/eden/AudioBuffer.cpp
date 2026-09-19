@@ -15,9 +15,7 @@ AudioBuffer::AudioBuffer(int numChannels, unsigned numSamples)
   allocateChannels();
 }
 
-AudioBuffer::AudioBuffer(float** dataToUse,
-                         int numChannelsToUse,
-                         unsigned numSamplesToUse)
+AudioBuffer::AudioBuffer(float** dataToUse, int numChannelsToUse, unsigned numSamplesToUse)
     : _numChannels(numChannelsToUse),
       _numSamples(numSamplesToUse),
       _channels(dataToUse),
@@ -95,9 +93,7 @@ unsigned AudioBuffer::getNumSamples() const noexcept {
   return _numSamples;
 }
 
-void AudioBuffer::addSample(int destChannel,
-                            unsigned destSample,
-                            float valueToAdd) {
+void AudioBuffer::addSample(int destChannel, unsigned destSample, float valueToAdd) {
   _channels[destChannel][destSample] += valueToAdd;
 }
 

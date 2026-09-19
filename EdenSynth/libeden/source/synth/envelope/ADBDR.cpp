@@ -29,16 +29,11 @@ ADBDR::ADBDR(float sampleRate, ADBDRParameters parameters)
                parameters.releaseTime,
                parameters.breakLevel,
                0.0) {
-  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Attack),
-                   &_attack);
-  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Decay1),
-                   &_decay1);
-  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Decay2),
-                   &_decay2);
-  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Release),
-                   &_release);
-  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Silence),
-                   &_silence);
+  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Attack), &_attack);
+  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Decay1), &_decay1);
+  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Decay2), &_decay2);
+  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Release), &_release);
+  _segments.insert(_segments.begin() + static_cast<int>(ADBDRSegments::Silence), &_silence);
 }
 
 void ADBDR::keyOn() {
@@ -49,14 +44,12 @@ void ADBDR::keyOff() {
   switchToSegment(static_cast<int>(ADBDRSegments::Release));
 }
 
-void ADBDR::setSegmentTime(ADBDRSegments segment,
-                           std::chrono::milliseconds time) {
+void ADBDR::setSegmentTime(ADBDRSegments segment, std::chrono::milliseconds time) {
   _segments[static_cast<int>(segment)]->setDuration(time);
 }
 
 void ADBDR::setSegmentCurve(ADBDRSegments segment, EnvelopeSegmentCurve curve) {
-  _segments[static_cast<int>(segment)]->setGainCurve(
-      SegmentGainFactory::createSegmentGain(curve));
+  _segments[static_cast<int>(segment)]->setGainCurve(SegmentGainFactory::createSegmentGain(curve));
 }
 
 void ADBDR::setBreakLevel(float breakLevel) {

@@ -26,8 +26,7 @@ float MoogFilter::processSample(float sample) {
   float output = 0.f;
 
   // 1. Summation - control of resonance.
-  const auto afterFirstSummation =
-      sample - 4.f * _gRes * (_feedbackSample - sample * _gComp);
+  const auto afterFirstSummation = sample - 4.f * _gRes * (_feedbackSample - sample * _gComp);
 
   // 2. Hyperbolic tangent transfer function.
   const auto transformed = std::tanh(afterFirstSummation);
@@ -67,8 +66,7 @@ void MoogFilter::setResonance(float resonance) {
   calculateGRes();
 }
 
-void MoogFilter::setPassbandAttenuation(
-    PassbandAttenuation passbandAttenuation) {
+void MoogFilter::setPassbandAttenuation(PassbandAttenuation passbandAttenuation) {
   switch (passbandAttenuation) {
     case PassbandAttenuation::dB12:
       _c = 1.f;
@@ -95,10 +93,8 @@ void MoogFilter::setSampleRate(float sampleRate) {
 }
 
 void MoogFilter::calculateGRes() {
-  const auto omega_c = 1 * static_cast<float>(math_constants::PI) *
-                       _cutoffFrequency / _sampleRate;
-  _gRes = _resonance *
-          (1.0029f + 0.0526f * omega_c - 0.0926f * std::pow(omega_c, 2.f) +
-           0.0218f * std::pow(omega_c, 3.f));
+  const auto omega_c = 1 * static_cast<float>(math_constants::PI) * _cutoffFrequency / _sampleRate;
+  _gRes = _resonance * (1.0029f + 0.0526f * omega_c - 0.0926f * std::pow(omega_c, 2.f) +
+                        0.0218f * std::pow(omega_c, 3.f));
 }
 }  // namespace eden::synth::subtractive

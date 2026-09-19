@@ -17,8 +17,7 @@ void WaveshapingTransferFunctionContainer::setTransferFunction(
   _hasChanged.store(true);
 }
 
-std::vector<float> WaveshapingTransferFunctionContainer::getTransferFunction()
-    const {
+std::vector<float> WaveshapingTransferFunctionContainer::getTransferFunction() const {
   return _transferFunction;
 }
 

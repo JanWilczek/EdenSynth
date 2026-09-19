@@ -23,11 +23,9 @@ float Tuner::calculatePitch(int midiNoteNumber, int pitchBendValue) {
 float Tuner::getPitchBendInSemitones(int pitchBendValue) {
   if (pitchBendValue > PITCH_BEND_NEUTRAL_VALUE) {
     return static_cast<float>(pitchBendValue - PITCH_BEND_NEUTRAL_VALUE) /
-           (MAX_PITCH_BEND_VALUE - PITCH_BEND_NEUTRAL_VALUE) *
-           _pitchBendRange.second;
+           (MAX_PITCH_BEND_VALUE - PITCH_BEND_NEUTRAL_VALUE) * _pitchBendRange.second;
   }
   return static_cast<float>(PITCH_BEND_NEUTRAL_VALUE - pitchBendValue) /
-         (PITCH_BEND_NEUTRAL_VALUE - MIN_PITCH_BEND_VALUE) *
-         _pitchBendRange.first;
+         (PITCH_BEND_NEUTRAL_VALUE - MIN_PITCH_BEND_VALUE) * _pitchBendRange.first;
 }
 }  // namespace eden::settings

@@ -20,8 +20,7 @@ void LinearGain::calculateGain(float sampleRate,
                                std::chrono::milliseconds duration,
                                float initialLevel,
                                float finalLevel) {
-  const auto durationInSamples =
-      utility::TimeSampleConverter::timeToSamples(duration, sampleRate);
+  const auto durationInSamples = utility::TimeSampleConverter::timeToSamples(duration, sampleRate);
   _gainPerSample = (finalLevel - initialLevel) / durationInSamples;
 }
 }  // namespace eden::synth::envelope

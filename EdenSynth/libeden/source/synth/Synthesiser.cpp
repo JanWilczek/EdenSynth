@@ -13,14 +13,11 @@
 
 namespace eden::synth {
 Synthesiser::Synthesiser(settings::Settings& settings)
-    : _voiceRenderer(std::make_unique<SynchronousVoiceRenderer>()),
-      _mixer(NB_VOICES) {
+    : _voiceRenderer(std::make_unique<SynchronousVoiceRenderer>()), _mixer(NB_VOICES) {
   addVoices(settings, NB_VOICES);
 }
 
-void Synthesiser::processBlock(AudioBuffer& bufferToFill,
-                               MidiBuffer& midiBuffer,
-                               int numSamples) {
+void Synthesiser::processBlock(AudioBuffer& bufferToFill, MidiBuffer& midiBuffer, int numSamples) {
   processBlock(bufferToFill, midiBuffer, 0, numSamples);
 }
 
@@ -39,9 +36,7 @@ void Synthesiser::processBlock(AudioBuffer& bufferToFill,
   while (numSamples > 0) {
     // 2. Calculate the number of samples to render.
     const auto samplesToNextMidiMessage =
-        midiIterator != midiBuffer.end()
-            ? midiIterator->sampleTimeStamp - startSample
-            : numSamples;
+        midiIterator != midiBuffer.end() ? midiIterator->sampleTimeStamp - startSample : numSamples;
     const auto samplesToRender = std::min(numSamples, samplesToNextMidiMessage);
 
     // 3. Render voices to the end or to the next MIDI message.
@@ -86,31 +81,27 @@ void Synthesiser::setVolume(float volume) {
 
 Synthesiser::IVoiceRenderer::~IVoiceRenderer() {}
 
-void Synthesiser::SynchronousVoiceRenderer::renderVoices(
-    Synthesiser& synthesiser,
-    AudioBuffer& outputBuffer,
-    int startSample,
-    int samplesToProcess) {
+void Synthesiser::SynchronousVoiceRenderer::renderVoices(Synthesiser& synthesiser,
+                                                         AudioBuffer& outputBuffer,
+                                                         int startSample,
+                                                         int samplesToProcess) {
   for (auto i = 0u; i < NB_VOICES; ++i) {
-    synthesiser._mixer[i] =
-        synthesiser._voices[i]->renderBlock(samplesToProcess);
+    synthesiser._mixer[i] = synthesiser._voices[i]->renderBlock(samplesToProcess);
   }
 
   synthesiser._mixer.mixTo(outputBuffer, startSample, samplesToProcess);
 }
 
-void Synthesiser::AsynchronousVoiceRenderer::renderVoices(
-    Synthesiser& synthesiser,
-    AudioBuffer& outputBuffer,
-    int startSample,
-    int samplesToProcess) {
+void Synthesiser::AsynchronousVoiceRenderer::renderVoices(Synthesiser& synthesiser,
+                                                          AudioBuffer& outputBuffer,
+                                                          int startSample,
+                                                          int samplesToProcess) {
   std::atomic<unsigned> voicesRendered = 0u;
 
   // submit sound rendering tasks from all voices to the thread pool
   for (auto i = 0u; i < NB_VOICES; ++i) {
     _threadPool.submit([&, i] {
-      synthesiser._mixer[i] =
-          synthesiser._voices[i]->renderBlock(samplesToProcess);
+      synthesiser._mixer[i] = synthesiser._voices[i]->renderBlock(samplesToProcess);
 
       ++voicesRendered;
     });
@@ -144,18 +135,13 @@ void Synthesiser::handleMidiMessage(MidiMessage& midiMessage) {
   }
 }
 
-void Synthesiser::renderVoices(AudioBuffer& outputBuffer,
-                               int startSample,
-                               int samplesToProcess) {
+void Synthesiser::renderVoices(AudioBuffer& outputBuffer, int startSample, int samplesToProcess) {
   EDEN_ASSERT(samplesToProcess >= 0);
 
-  _voiceRenderer->renderVoices(*this, outputBuffer, startSample,
-                               samplesToProcess);
+  _voiceRenderer->renderVoices(*this, outputBuffer, startSample, samplesToProcess);
 }
 
-void Synthesiser::noteOn(const int midiChannel,
-                         const int midiNoteNumber,
-                         const float velocity) {
+void Synthesiser::noteOn(const int midiChannel, const int midiNoteNumber, const float velocity) {
   // The note may already be playing.
   auto voice = getVoicePlayingNote(midiNoteNumber);
   if (voice) {
@@ -168,9 +154,7 @@ void Synthesiser::noteOn(const int midiChannel,
   }
 }
 
-void Synthesiser::noteOff(const int midiChannel,
-                          const int midiNoteNumber,
-                          const float velocity) {
+void Synthesiser::noteOff(const int midiChannel, const int midiNoteNumber, const float velocity) {
   auto voice = getVoicePlayingNote(midiNoteNumber);
 
   if (voice) {
@@ -178,42 +162,36 @@ void Synthesiser::noteOff(const int midiChannel,
   }
 }
 
-void Synthesiser::pitchBendChange(const int midiChannel,
-                                  const int pitchBendValue) {
+void Synthesiser::pitchBendChange(const int midiChannel, const int pitchBendValue) {
   for (auto& voice : _voices) {
     voice->setPitchBend(pitchBendValue);
   }
 }
 
-void Synthesiser::addVoices(settings::Settings& settings,
-                            unsigned numVoicesToAdd) {
+void Synthesiser::addVoices(settings::Settings& settings, unsigned numVoicesToAdd) {
   for (unsigned i = 0u; i < numVoicesToAdd; ++i) {
     _voices.emplace_back(std::make_unique<Voice>(settings));
   }
 }
 
 Voice* Synthesiser::getFreeVoice() {
-  const auto result = std::find_if_not(
-      _voices.begin(), _voices.end(),
-      [](std::unique_ptr<Voice>& voice) { return voice->isPlaying(); });
+  const auto result =
+      std::find_if_not(_voices.begin(), _voices.end(),
+                       [](std::unique_ptr<Voice>& voice) { return voice->isPlaying(); });
   return result != _voices.end() ? result->get() : nullptr;
 }
 
 Voice* Synthesiser::getVoicePlayingNote(const int midiNoteNumber) {
-  const auto result =
-      std::find_if(_voices.begin(), _voices.end(),
-                   [&midiNoteNumber](std::unique_ptr<Voice>& voice) {
-                     return voice->isPlayingNote(midiNoteNumber);
-                   });
+  const auto result = std::find_if(_voices.begin(), _voices.end(),
+                                   [&midiNoteNumber](std::unique_ptr<Voice>& voice) {
+                                     return voice->isPlayingNote(midiNoteNumber);
+                                   });
   return result != _voices.end() ? result->get() : nullptr;
 }
 
-void Synthesiser::applyVolume(AudioBuffer& bufferToFill,
-                              int startSample,
-                              int numSamples) {
+void Synthesiser::applyVolume(AudioBuffer& bufferToFill, int startSample, int numSamples) {
   bufferToFill.forEachChannel([&](float* channel) {
-    for (auto sample = startSample; sample < startSample + numSamples;
-         ++sample) {
+    for (auto sample = startSample; sample < startSample + numSamples; ++sample) {
       channel[sample] *= _volume;
     }
   });

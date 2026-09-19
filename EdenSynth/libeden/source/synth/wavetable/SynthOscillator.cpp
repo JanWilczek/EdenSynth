@@ -7,9 +7,8 @@
 #include "synth/wavetable/IOscillatorSource.h"
 
 namespace eden::synth::wavetable {
-SynthOscillator::SynthOscillator(
-    OscillatorId id,
-    std::unique_ptr<IOscillatorSource> oscillatorSource)
+SynthOscillator::SynthOscillator(OscillatorId id,
+                                 std::unique_ptr<IOscillatorSource> oscillatorSource)
     : _oscillatorSource(std::move(oscillatorSource)),
       _id(id),
       _octaveShift(0),
@@ -80,8 +79,7 @@ void SynthOscillator::reset() {
   _oscillatorSource->reset();
 }
 
-void SynthOscillator::setSource(
-    std::unique_ptr<IOscillatorSource> oscillatorSource) {
+void SynthOscillator::setSource(std::unique_ptr<IOscillatorSource> oscillatorSource) {
   _oscillatorSource = std::move(oscillatorSource);
   setOscillatorPitch();
 }

@@ -2,8 +2,7 @@
 #include "use_cases/GetPresetsUseCase.h"
 
 namespace eden::plugin {
-GetPresetsUseCase::GetPresetsUseCase(
-    std::shared_ptr<PresetRepository> presetsRepository)
+GetPresetsUseCase::GetPresetsUseCase(std::shared_ptr<PresetRepository> presetsRepository)
     : _presetsRepository{std::move(presetsRepository)} {
   //  EDEN_ASSERT(_presetsRepository);
 }

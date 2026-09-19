@@ -6,11 +6,7 @@
 
 namespace eden::synth::wavetable {
 TriangleVASource::TriangleVASource(float sampleRate)
-    : _sampleRate(sampleRate),
-      _sine(_sampleRate),
-      _z1(0.f),
-      _c(0.f),
-      _isPlaying(false) {}
+    : _sampleRate(sampleRate), _sine(_sampleRate), _z1(0.f), _c(0.f), _isPlaying(false) {}
 
 TriangleVASource::TriangleVASource(const TriangleVASource& other)
     : _sampleRate(other._sampleRate),

@@ -12,13 +12,11 @@ namespace eden::synth::envelope {
 std::unique_ptr<Envelope> EnvelopeFactory::createEnvelope(
     float sampleRate,
     std::shared_ptr<EnvelopeParameters> parameters) {
-  if (const auto adbdrParameters =
-          std::dynamic_pointer_cast<ADBDRParameters>(parameters);
+  if (const auto adbdrParameters = std::dynamic_pointer_cast<ADBDRParameters>(parameters);
       adbdrParameters != nullptr) {
     return createADBDREnvelope(sampleRate, adbdrParameters);
   }
-  if (const auto adsrParameters =
-          std::dynamic_pointer_cast<ADSRParameters>(parameters);
+  if (const auto adsrParameters = std::dynamic_pointer_cast<ADSRParameters>(parameters);
       adsrParameters != nullptr) {
     return createADSREnvelope(sampleRate, adsrParameters);
   }

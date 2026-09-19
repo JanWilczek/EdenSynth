@@ -7,8 +7,7 @@
 #include <cstdlib>
 
 namespace eden {
-std::vector<float> WaveshapingFunctionGeneratorImpl::generateIdentity(
-    const unsigned length) {
+std::vector<float> WaveshapingFunctionGeneratorImpl::generateIdentity(const unsigned length) {
   return generateTransferFunction([](const float x) { return x; }, length);
 }
 
@@ -32,8 +31,7 @@ std::vector<float> WaveshapingFunctionGeneratorImpl::generateTransferFunction(
   return output;
 }
 
-std::vector<float>
-WaveshapingFunctionGeneratorImpl::generateChebyshevPolynomial(
+std::vector<float> WaveshapingFunctionGeneratorImpl::generateChebyshevPolynomial(
     unsigned order,
     const unsigned length) {
   if (order == 0u) {
@@ -66,12 +64,10 @@ WaveshapingFunctionGeneratorImpl::generateChebyshevPolynomial(
   return Tn;
 }
 
-void WaveshapingFunctionGeneratorImpl::spreadValuesRandomly(
-    std::vector<float>& function,
-    float spreadRange) {
+void WaveshapingFunctionGeneratorImpl::spreadValuesRandomly(std::vector<float>& function,
+                                                            float spreadRange) {
   for (auto& value : function) {
-    value += 2.f * spreadRange * std::rand() / static_cast<float>(RAND_MAX) -
-             spreadRange;
+    value += 2.f * spreadRange * std::rand() / static_cast<float>(RAND_MAX) - spreadRange;
     value = std::clamp(value, -1.f, 1.f);
   }
 }

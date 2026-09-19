@@ -24,9 +24,8 @@ void GeneratorSettings::setSampleRate(float sampleRate) {
   }
 }
 
-OscillatorSourceId GeneratorSettings::createGeneratorSource(
-    float sampleRate,
-    WaveformGenerator generatorName) {
+OscillatorSourceId GeneratorSettings::createGeneratorSource(float sampleRate,
+                                                            WaveformGenerator generatorName) {
   std::unique_ptr<synth::wavetable::IOscillatorSource> source;
 
   switch (generatorName) {
@@ -56,9 +55,8 @@ OscillatorSourceId GeneratorSettings::createGeneratorSource(
   return id;
 }
 
-OscillatorSourceId GeneratorSettings::createWaveTableSource(
-    float sampleRate,
-    std::vector<float> waveTable) {
+OscillatorSourceId GeneratorSettings::createWaveTableSource(float sampleRate,
+                                                            std::vector<float> waveTable) {
   const auto id = _firstAvailableSourceId++;
 
   auto source = std::make_unique<synth::wavetable::WaveTableSource>(sampleRate);
@@ -105,34 +103,29 @@ void GeneratorSettings::setOscillatorSource(OscillatorId oscillatorId,
   }
 
   for (auto generator : _signalGenerators) {
-    generator->setOscillatorSource(oscillatorId,
-                                   _oscillatorSources[sourceId]->clone());
+    generator->setOscillatorSource(oscillatorId, _oscillatorSources[sourceId]->clone());
   }
 }
 
-void GeneratorSettings::setOctaveTransposition(OscillatorId oscillatorId,
-                                               int octaveShift) {
+void GeneratorSettings::setOctaveTransposition(OscillatorId oscillatorId, int octaveShift) {
   for (auto generator : _signalGenerators) {
     generator->setOctaveTransposition(oscillatorId, octaveShift);
   }
 }
 
-void GeneratorSettings::setSemitoneTransposition(OscillatorId oscillatorId,
-                                                 int semitoneShift) {
+void GeneratorSettings::setSemitoneTransposition(OscillatorId oscillatorId, int semitoneShift) {
   for (auto generator : _signalGenerators) {
     generator->setSemitoneTransposition(oscillatorId, semitoneShift);
   }
 }
 
-void GeneratorSettings::setCentTransposition(OscillatorId oscillatorId,
-                                             int centShift) {
+void GeneratorSettings::setCentTransposition(OscillatorId oscillatorId, int centShift) {
   for (auto generator : _signalGenerators) {
     generator->setCentTransposition(oscillatorId, centShift);
   }
 }
 
-void GeneratorSettings::setOscillatorVolume(OscillatorId oscillatorId,
-                                            float volume) {
+void GeneratorSettings::setOscillatorVolume(OscillatorId oscillatorId, float volume) {
   for (auto generator : _signalGenerators) {
     generator->setOscillatorVolume(oscillatorId, volume);
   }

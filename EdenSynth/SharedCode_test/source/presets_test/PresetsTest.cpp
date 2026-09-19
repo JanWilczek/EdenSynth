@@ -14,9 +14,8 @@
 
 namespace eden::plugin {
 namespace {
-std::expected<PresetV2, PresetLoadingError> presetFrom(
-    const std::filesystem::path& path,
-    bool isFactory) {
+std::expected<PresetV2, PresetLoadingError> presetFrom(const std::filesystem::path& path,
+                                                       bool isFactory) {
   const auto presetFile = juce::File{path.c_str()};
 
   if (!presetFile.existsAsFile()) {
@@ -64,13 +63,11 @@ public:
     presetMetadata.id = juce::Uuid{}.toDashedString().toStdString();
     presetMetadata.isFactory = false;
 
-    _presetsRepository->savePreset(
-        PresetV2{presetMetadata, parameterIdsAndValues()});
+    _presetsRepository->savePreset(PresetV2{presetMetadata, parameterIdsAndValues()});
   }
 
   void updatePreset(PresetMetadata presetMetadata) {
-    _presetsRepository->updatePreset(
-        PresetV2{std::move(presetMetadata), parameterIdsAndValues()});
+    _presetsRepository->updatePreset(PresetV2{std::move(presetMetadata), parameterIdsAndValues()});
   }
 
   void renamePreset(const std::string& oldName, const std::string& newName) {
@@ -80,14 +77,11 @@ public:
   std::vector<PresetV2> presets() { return _presetsRepository->presets(); }
 
 protected:
-  explicit ProcessorWithPresets(
-      std::unique_ptr<PresetRepository> presetRepository)
+  explicit ProcessorWithPresets(std::unique_ptr<PresetRepository> presetRepository)
       : _presetsRepository{std::move(presetRepository)} {}
 
-  [[nodiscard]] virtual ParameterIdAndValueContainer
-  parameterIdsAndValues() = 0;
-  virtual void updateParameters(
-      const ParameterIdAndValueContainer& parameters) noexcept = 0;
+  [[nodiscard]] virtual ParameterIdAndValueContainer parameterIdsAndValues() = 0;
+  virtual void updateParameters(const ParameterIdAndValueContainer& parameters) noexcept = 0;
 
 private:
   std::unique_ptr<PresetRepository> _presetsRepository;
@@ -97,23 +91,15 @@ private:
 class PluginProcessorWithPresets : public wolfsound::TestAudioProcessorBase,
                                    public ProcessorWithPresets {
 public:
-  explicit PluginProcessorWithPresets(
-      std::unique_ptr<PresetRepository> presetRepository,
-      wolfsound::JuceParameterHolder::Builder builder = {})
+  explicit PluginProcessorWithPresets(std::unique_ptr<PresetRepository> presetRepository,
+                                      wolfsound::JuceParameterHolder::Builder builder = {})
       : ProcessorWithPresets(std::move(presetRepository)),
-        floatParam{builder.add<juce::AudioParameterFloat>(
-            "floatParam",
-            "Float Param",
-            juce::NormalisableRange{1.f, 10.f},
-            5.f)},
-        boolParam{builder.add<juce::AudioParameterBool>("boolParam",
-                                                        "Bool Param",
-                                                        true)},
-        intParam{builder.add<juce::AudioParameterInt>("intParam",
-                                                      "Int Param",
-                                                      5,
-                                                      10,
-                                                      6)},
+        floatParam{builder.add<juce::AudioParameterFloat>("floatParam",
+                                                          "Float Param",
+                                                          juce::NormalisableRange{1.f, 10.f},
+                                                          5.f)},
+        boolParam{builder.add<juce::AudioParameterBool>("boolParam", "Bool Param", true)},
+        intParam{builder.add<juce::AudioParameterInt>("intParam", "Int Param", 5, 10, 6)},
         choiceParam{builder.add<juce::AudioParameterChoice>(
             "choiceParam",
             "Choice Param",
@@ -125,8 +111,7 @@ public:
     return eden::plugin::parameterIdsAndValues(_parameters);
   }
 
-  void updateParameters(
-      const ParameterIdAndValueContainer& parameters) noexcept override {
+  void updateParameters(const ParameterIdAndValueContainer& parameters) noexcept override {
     update(_parameters, parameters);
   }
 
@@ -150,8 +135,7 @@ public:
   virtual void deletePreset(const std::string& name) noexcept = 0;
   virtual bool contains(const PresetId&) = 0;
   virtual bool containsWithName(const std::string& name) noexcept = 0;
-  virtual void renamePreset(const std::string& oldName,
-                            const std::string& newName) noexcept = 0;
+  virtual void renamePreset(const std::string& oldName, const std::string& newName) noexcept = 0;
 };
 
 class FactoryPresetsDataSource {
@@ -162,8 +146,7 @@ public:
 };
 
 namespace {
-std::vector<PresetV2> scanDirectoryForPresets(const auto& directoryPath,
-                                              bool isFactory) {
+std::vector<PresetV2> scanDirectoryForPresets(const auto& directoryPath, bool isFactory) {
   using namespace std::filesystem;
 
   if (!exists(directoryPath) || !is_directory(directoryPath)) {
@@ -173,14 +156,11 @@ std::vector<PresetV2> scanDirectoryForPresets(const auto& directoryPath,
   auto isJson = [](const auto& entry) {
     return entry.is_regular_file() && entry.path().extension() == ".json";
   };
-  auto toPreset = [=](const auto& entry) {
-    return presetFrom(entry.path(), isFactory);
-  };
+  auto toPreset = [=](const auto& entry) { return presetFrom(entry.path(), isFactory); };
   auto hasValue = [](const auto& opt) { return opt.has_value(); };
   auto toValue = [](const auto& opt) { return opt.value(); };
 
-  return std::ranges::subrange(directory_iterator{directoryPath},
-                               directory_iterator{}) |
+  return std::ranges::subrange(directory_iterator{directoryPath}, directory_iterator{}) |
          std::views::filter(isJson) | std::views::transform(toPreset) |
          std::views::filter(hasValue) | std::views::transform(toValue) |
          std::ranges::to<std::vector>();
@@ -209,8 +189,7 @@ private:
 class FileUserPresetsDataSource : public UserPresetsDataSource {
 public:
   static std::string filenameFrom(const std::string& presetName) {
-    auto presetFilename =
-        juce::File::createLegalFileName(presetName).toStdString() + ".json";
+    auto presetFilename = juce::File::createLegalFileName(presetName).toStdString() + ".json";
     auto toLower = [](char c) {
       return static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     };
@@ -230,8 +209,7 @@ public:
   /// Write given preset a a JSON to disk
   /// </summary>
   void createPreset(const PresetV2& preset) override {
-    const juce::File file{
-        (_userPresetsPath / filenameFrom(preset.name())).string()};
+    const juce::File file{(_userPresetsPath / filenameFrom(preset.name())).string()};
 
     if (file.existsAsFile()) {
       // use updatePreset() to update an existing preset
@@ -243,8 +221,7 @@ public:
   }
 
   void updatePreset(const PresetV2& preset) override {
-    const juce::File file{
-        (_userPresetsPath / filenameFrom(preset.name())).string()};
+    const juce::File file{(_userPresetsPath / filenameFrom(preset.name())).string()};
 
     EDEN_ASSERT(file.existsAsFile());
 
@@ -259,25 +236,19 @@ public:
   }
 
   [[nodiscard]] bool contains(const PresetId& presetId) noexcept override {
-    return std::ranges::contains(
-        presets() | std::views::transform(&PresetV2::id), presetId);
+    return std::ranges::contains(presets() | std::views::transform(&PresetV2::id), presetId);
   }
 
-  [[nodiscard]] bool containsWithName(
-      const std::string& name) noexcept override {
+  [[nodiscard]] bool containsWithName(const std::string& name) noexcept override {
     return std::filesystem::directory_iterator{} !=
            std::ranges::find(
-               std::filesystem::directory_iterator{_userPresetsPath},
-               filenameFrom(name), [](const auto& dirEntry) {
-                 return dirEntry.path().filename().string();
-               });
+               std::filesystem::directory_iterator{_userPresetsPath}, filenameFrom(name),
+               [](const auto& dirEntry) { return dirEntry.path().filename().string(); });
   }
 
-  void renamePreset(const std::string& oldName,
-                    const std::string& newName) noexcept override {
+  void renamePreset(const std::string& oldName, const std::string& newName) noexcept override {
     std::error_code errorCode;
-    std::filesystem::rename(_userPresetsPath / oldName,
-                            _userPresetsPath / newName, errorCode);
+    std::filesystem::rename(_userPresetsPath / oldName, _userPresetsPath / newName, errorCode);
     EDEN_ASSERT(!errorCode);
   }
 
@@ -298,10 +269,8 @@ private:
     if (outputStream.openedOk()) {
       juce::JSON::writeToStream(
           outputStream, json,
-          juce::JSON::FormatOptions{}
-              .withIndentLevel(2)
-              .withMaxDecimalPlaces(2)
-              .withSpacing(juce::JSON::Spacing::multiLine));
+          juce::JSON::FormatOptions{}.withIndentLevel(2).withMaxDecimalPlaces(2).withSpacing(
+              juce::JSON::Spacing::multiLine));
 
       outputStream.flush();
     }
@@ -312,9 +281,8 @@ private:
 
 class ProductionPresetsRepository : public PresetRepository {
 public:
-  explicit ProductionPresetsRepository(
-      FactoryPresetsDataSource& factoryPresetsDataSource,
-      std::unique_ptr<UserPresetsDataSource> userPresetsDataSource)
+  explicit ProductionPresetsRepository(FactoryPresetsDataSource& factoryPresetsDataSource,
+                                       std::unique_ptr<UserPresetsDataSource> userPresetsDataSource)
       : _factoryPresets{factoryPresetsDataSource.presets()},
         _userPresetsDataSource{std::move(userPresetsDataSource)} {
     EDEN_ASSERT(_userPresetsDataSource != nullptr);
@@ -323,8 +291,7 @@ public:
   std::optional<PresetV2> findPreset(const PresetId& presetId) override {
     const auto currentPresets = presets();
     const auto presetIt = std::ranges::find_if(
-        currentPresets,
-        [&](const auto& preset) { return preset.id() == presetId; });
+        currentPresets, [&](const auto& preset) { return preset.id() == presetId; });
 
     if (presetIt != currentPresets.end()) {
       return *presetIt;
@@ -348,8 +315,7 @@ public:
   std::vector<PresetV2> presets() override {
     auto presets = _userPresetsDataSource->presets();
     presets.reserve(presets.size() + _factoryPresets.size());
-    presets.insert(presets.end(), _factoryPresets.begin(),
-                   _factoryPresets.end());
+    presets.insert(presets.end(), _factoryPresets.begin(), _factoryPresets.end());
     return presets;
   }
 
@@ -357,8 +323,7 @@ public:
     _userPresetsDataSource->deletePreset(name);
   }
 
-  void renamePreset(const std::string& oldName,
-                    const std::string& newName) noexcept override {
+  void renamePreset(const std::string& oldName, const std::string& newName) noexcept override {
     _userPresetsDataSource->renamePreset(oldName, newName);
   }
 
@@ -379,34 +344,28 @@ class FakeUserPresetsDataSource : public UserPresetsDataSource {
 public:
   std::vector<PresetV2> presets() override { return presetsToReturn; }
 
-  void createPreset(const PresetV2& preset) override {
-    presetsToReturn.push_back(preset);
-  }
+  void createPreset(const PresetV2& preset) override { presetsToReturn.push_back(preset); }
 
   void updatePreset(const PresetV2& preset) override {
     EDEN_ASSERT(contains(preset.id()));
 
     const auto it = std::ranges::find_if(
-        presetsToReturn,
-        [&preset](const auto& p) { return preset.id() == p.id(); });
+        presetsToReturn, [&preset](const auto& p) { return preset.id() == p.id(); });
 
     *it = preset;
   }
 
   bool contains(const PresetId& id) override {
-    return std::ranges::contains(
-        presetsToReturn, id, [](const auto& preset) { return preset.id(); });
+    return std::ranges::contains(presetsToReturn, id,
+                                 [](const auto& preset) { return preset.id(); });
   }
 
   bool containsWithName(const std::string& presetName) noexcept override {
-    return std::ranges::contains(
-        presetsToReturn, presetName,
-        [](const auto& preset) { return preset.name(); });
+    return std::ranges::contains(presetsToReturn, presetName,
+                                 [](const auto& preset) { return preset.name(); });
   }
 
-  void deletePreset(const std::string&) noexcept override {
-    EDEN_ASSERT(false);
-  }
+  void deletePreset(const std::string&) noexcept override { EDEN_ASSERT(false); }
 
   void renamePreset(const std::string&, const std::string&) noexcept override {
     EDEN_ASSERT(false);
@@ -417,10 +376,8 @@ public:
 }  // namespace
 
 TEST(Presets, CanSavePreset) {
-  PluginProcessorWithPresets processor{
-      std::make_unique<ProductionPresetsRepository>(
-          emptyFactoryPresetsDataSource,
-          std::make_unique<FakeUserPresetsDataSource>())};
+  PluginProcessorWithPresets processor{std::make_unique<ProductionPresetsRepository>(
+      emptyFactoryPresetsDataSource, std::make_unique<FakeUserPresetsDataSource>())};
 
   processor.savePreset(PresetMetadata{
       .name = "default",
@@ -433,10 +390,8 @@ TEST(Presets, CanSavePreset) {
 }
 
 TEST(Presets, CanLoadPreset) {
-  PluginProcessorWithPresets processor{
-      std::make_unique<ProductionPresetsRepository>(
-          emptyFactoryPresetsDataSource,
-          std::make_unique<FakeUserPresetsDataSource>())};
+  PluginProcessorWithPresets processor{std::make_unique<ProductionPresetsRepository>(
+      emptyFactoryPresetsDataSource, std::make_unique<FakeUserPresetsDataSource>())};
   processor.floatParam = 1.f;
   processor.boolParam = false;
   processor.intParam = 5;
@@ -458,15 +413,12 @@ TEST(Presets, CanLoadPreset) {
   EXPECT_FLOAT_EQ(1.f, processor.floatParam.get());
   EXPECT_FALSE(processor.boolParam.get());
   EXPECT_EQ(5, processor.intParam.get());
-  EXPECT_EQ("choice 0",
-            processor.choiceParam.getCurrentChoiceName().toStdString());
+  EXPECT_EQ("choice 0", processor.choiceParam.getCurrentChoiceName().toStdString());
 }
 
 TEST(Presets, CannotLoadNonexistingPreset) {
-  PluginProcessorWithPresets processor{
-      std::make_unique<ProductionPresetsRepository>(
-          emptyFactoryPresetsDataSource,
-          std::make_unique<FakeUserPresetsDataSource>())};
+  PluginProcessorWithPresets processor{std::make_unique<ProductionPresetsRepository>(
+      emptyFactoryPresetsDataSource, std::make_unique<FakeUserPresetsDataSource>())};
   processor.floatParam = 1.f;
   processor.boolParam = false;
   processor.intParam = 5;
@@ -477,8 +429,7 @@ TEST(Presets, CannotLoadNonexistingPreset) {
   EXPECT_FLOAT_EQ(1.f, processor.floatParam.get());
   EXPECT_FALSE(processor.boolParam.get());
   EXPECT_EQ(5, processor.intParam.get());
-  EXPECT_EQ("choice 0",
-            processor.choiceParam.getCurrentChoiceName().toStdString());
+  EXPECT_EQ("choice 0", processor.choiceParam.getCurrentChoiceName().toStdString());
 }
 
 namespace {
@@ -495,10 +446,8 @@ const auto& userPresetsPath() {
 
 TEST(Presets, CanLoadFactoryPresetUponStart) {
   FileFactoryPresetsDataSource factoryPresetsDataSource{factoryPresetsPath()};
-  PluginProcessorWithPresets processor{
-      std::make_unique<ProductionPresetsRepository>(
-          factoryPresetsDataSource,
-          std::make_unique<FakeUserPresetsDataSource>())};
+  PluginProcessorWithPresets processor{std::make_unique<ProductionPresetsRepository>(
+      factoryPresetsDataSource, std::make_unique<FakeUserPresetsDataSource>())};
 
   ASSERT_EQ(1u, processor.presets().size());
   EXPECT_TRUE(processor.presets().front().isFactory());
@@ -507,8 +456,7 @@ TEST(Presets, CanLoadFactoryPresetUponStart) {
   EXPECT_FLOAT_EQ(1.f, processor.floatParam.get());
   EXPECT_FALSE(processor.boolParam.get());
   EXPECT_EQ(5, processor.intParam.get());
-  EXPECT_EQ("choice 0",
-            processor.choiceParam.getCurrentChoiceName().toStdString());
+  EXPECT_EQ("choice 0", processor.choiceParam.getCurrentChoiceName().toStdString());
 }
 
 TEST(ProductionPresetsRepository, ScansUserAndFactoryPresetsUponStart) {
@@ -526,18 +474,15 @@ TEST(ProductionPresetsRepository, ScansUserAndFactoryPresetsUponStart) {
           .id = "user-preset-2",
       },
       ParameterIdAndValueContainer{});
-  ProductionPresetsRepository testee{factoryPresetsDataSource,
-                                     std::move(userPresetsDataSource)};
+  ProductionPresetsRepository testee{factoryPresetsDataSource, std::move(userPresetsDataSource)};
 
   const auto& presets = testee.presets();
 
   EXPECT_EQ(3u, presets.size());
-  EXPECT_TRUE(
-      std::ranges::contains(presets, "user-preset-1",
-                            [](const auto& preset) { return preset.id(); }));
-  EXPECT_TRUE(
-      std::ranges::contains(presets, "user-preset-2",
-                            [](const auto& preset) { return preset.id(); }));
+  EXPECT_TRUE(std::ranges::contains(presets, "user-preset-1",
+                                    [](const auto& preset) { return preset.id(); }));
+  EXPECT_TRUE(std::ranges::contains(presets, "user-preset-2",
+                                    [](const auto& preset) { return preset.id(); }));
 }
 
 TEST(ProductionPresetsRepository, SavesAndLoadsNewPreset) {
@@ -545,12 +490,11 @@ TEST(ProductionPresetsRepository, SavesAndLoadsNewPreset) {
   ProductionPresetsRepository testee{emptyFactoryPresetsDataSource,
                                      std::move(userPresetsDataSource)};
 
-  testee.savePreset(
-      PresetV2{PresetMetadata{
-                   .isFactory = false,
-                   .id = "user-preset-1",
-               },
-               ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}});
+  testee.savePreset(PresetV2{PresetMetadata{
+                                 .isFactory = false,
+                                 .id = "user-preset-1",
+                             },
+                             ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}});
 
   ASSERT_EQ(1u, testee.presets().size());
   const auto maybePreset = testee.findPreset("user-preset-1");
@@ -560,22 +504,20 @@ TEST(ProductionPresetsRepository, SavesAndLoadsNewPreset) {
 
 TEST(ProductionPresetsRepository, UpdatesAndLoadsExistingPreset) {
   auto userPresetsDataSource = std::make_unique<FakeUserPresetsDataSource>();
-  auto userPreset =
-      PresetV2{PresetMetadata{
-                   .name = "User Preset 1",
-                   .isFactory = false,
-                   .id = "user-preset-1",
-               },
-               ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}};
+  auto userPreset = PresetV2{PresetMetadata{
+                                 .name = "User Preset 1",
+                                 .isFactory = false,
+                                 .id = "user-preset-1",
+                             },
+                             ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}};
   userPresetsDataSource->presetsToReturn.push_back(userPreset);
   ProductionPresetsRepository testee{emptyFactoryPresetsDataSource,
                                      std::move(userPresetsDataSource)};
 
-  testee.updatePreset(PresetV2{userPreset.metadata(),
-                               ParameterIdAndValueContainer{{
-                                   .id = userPreset.parameters().front().id,
-                                   .value = 1,
-                               }}});
+  testee.updatePreset(PresetV2{userPreset.metadata(), ParameterIdAndValueContainer{{
+                                                          .id = userPreset.parameters().front().id,
+                                                          .value = 1,
+                                                      }}});
 
   ASSERT_EQ(1u, testee.presets().size());
   const auto maybePreset = testee.findPreset("user-preset-1");
@@ -645,15 +587,13 @@ TEST(FileUserPresetsDataSource, DeletesExistingPresetFromDisk) {
 }
 
 TEST(FileUserPresetsDataSource, SanitizesFilename) {
-  EXPECT_EQ("user_preset_1.json",
-            FileUserPresetsDataSource::filenameFrom("User Preset 1"));
-  EXPECT_EQ("user_preset%!$_2.json",
-            FileUserPresetsDataSource::filenameFrom("User Preset%!@#$ 2"));
+  EXPECT_EQ("user_preset_1.json", FileUserPresetsDataSource::filenameFrom("User Preset 1"));
+  EXPECT_EQ("user_preset%!$_2.json", FileUserPresetsDataSource::filenameFrom("User Preset%!@#$ 2"));
 }
 
 TEST(PresetSerialization, CanDeserializeJsonToPresetData) {
-  const auto presetData = juce::FromVar::convert<PresetData>(juce::JSON::parse(
-      juce::File{(factoryPresetsPath() / "min.json").string()}));
+  const auto presetData = juce::FromVar::convert<PresetData>(
+      juce::JSON::parse(juce::File{(factoryPresetsPath() / "min.json").string()}));
   ASSERT_TRUE(presetData.has_value());
   EXPECT_EQ("min-preset-id", presetData->metadata.id);
   EXPECT_EQ("Min (Factory Preset)", presetData->metadata.name);

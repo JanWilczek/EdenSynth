@@ -40,14 +40,13 @@ void ExponentialGain::calculateGain(float sampleRate,
    * log10(finalLevel  / initialLevel)
    */
 
-  const auto durationInSamples =
-      utility::TimeSampleConverter::timeToSamples(duration, sampleRate);
+  const auto durationInSamples = utility::TimeSampleConverter::timeToSamples(duration, sampleRate);
 
   initialLevel = std::max(initialLevel, math_constants::THRESHOLD_OF_HEARING);
   finalLevel = std::max(finalLevel, math_constants::THRESHOLD_OF_HEARING);
 
-  const auto exponent = (1.0 / durationInSamples) *
-                        std::log10(finalLevel / initialLevel);  // = a / 20
+  const auto exponent =
+      (1.0 / durationInSamples) * std::log10(finalLevel / initialLevel);  // = a / 20
   _multiplier = static_cast<float>(std::pow(10, exponent));
 }
 

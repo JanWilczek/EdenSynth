@@ -14,12 +14,10 @@ namespace eden::synth {
 Voice::Voice(settings::Settings& settings)
     : _innerBuffer(1, 480u),
       _signalGenerator(std::make_shared<wavetable::SignalGenerator>()),
-      _subtractiveModule(std::make_shared<subtractive::SubtractiveModule>(
-          settings.sampleRate())),
+      _subtractiveModule(std::make_shared<subtractive::SubtractiveModule>(settings.sampleRate())),
       _waveshapingModule(std::make_shared<waveshaping::WaveshapingModule>()),
       _envelopeGenerator(std::make_shared<envelope::EnvelopeGenerator>(
-          std::make_shared<envelope::ADBDR>(settings.sampleRate(),
-                                            ADBDRParameters{}))),
+          std::make_shared<envelope::ADBDR>(settings.sampleRate(), ADBDRParameters{}))),
       _tuner(settings.tuner()),
       _lastPitchBendValue(settings::Tuner::PITCH_BEND_NEUTRAL_VALUE) {
   _envelopeGenerator->setOnEnvelopeEndedCallback([this]() { finalizeVoice(); });
@@ -48,20 +46,15 @@ const float* Voice::renderBlock(int samplesToRender) {
   prepareToRender(startSample, samplesToRender);
 
   if (isPlaying()) {
-    _signalGenerator->generateSignal(_innerBuffer.getWritePointer(0),
-                                     startSample, samplesToRender);
+    _signalGenerator->generateSignal(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
 
-    _subtractiveModule->process(_innerBuffer.getWritePointer(0), startSample,
-                                samplesToRender);
+    _subtractiveModule->process(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
 
-    applyVelocity(_innerBuffer.getWritePointer(0), startSample,
-                  samplesToRender);
+    applyVelocity(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
 
-    _waveshapingModule->process(_innerBuffer.getWritePointer(0), startSample,
-                                samplesToRender);
+    _waveshapingModule->process(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
 
-    _envelopeGenerator->apply(_innerBuffer.getWritePointer(0), startSample,
-                              samplesToRender);
+    _envelopeGenerator->apply(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
 
     applyGain(_innerBuffer.getWritePointer(0), startSample, samplesToRender);
   }
@@ -103,14 +96,11 @@ void Voice::setPitch(float newPitch) {
   _subtractiveModule->setPitch(newPitch);
 }
 
-void Voice::applyVelocity(float* channel,
-                          int startSample,
-                          int samplesToRender) {
+void Voice::applyVelocity(float* channel, int startSample, int samplesToRender) {
   // TODO: temporary velocity recalculation;
   const auto velocity = (_velocity + 0.5f) / 1.5f;
 
-  for (int sample = startSample; sample < startSample + samplesToRender;
-       ++sample) {
+  for (int sample = startSample; sample < startSample + samplesToRender; ++sample) {
     channel[sample] *= velocity;
 
     // check for clipping
@@ -119,8 +109,7 @@ void Voice::applyVelocity(float* channel,
 }
 
 void Voice::applyGain(float* channel, int startSample, int samplesToRender) {
-  for (int sample = startSample; sample < startSample + samplesToRender;
-       ++sample) {
+  for (int sample = startSample; sample < startSample + samplesToRender; ++sample) {
     channel[sample] *= gainValue();
 
     // check for clipping

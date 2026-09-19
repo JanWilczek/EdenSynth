@@ -6,8 +6,7 @@
 #include <stdexcept>
 
 namespace eden::synth::wavetable {
-PulseVASource::PulseVASource(float sampleRate)
-    : _saw(sampleRate), _sawShifted(sampleRate) {
+PulseVASource::PulseVASource(float sampleRate) : _saw(sampleRate), _sawShifted(sampleRate) {
   // shift the second saw in phase - default is 50 %, a square
   setDutyCycle(0.5f);
 }

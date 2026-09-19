@@ -60,8 +60,7 @@ TEST_F(WhiteNoiseSourceTest, ZeroCorrelationIsGreatest) {
 
   // Then the autocorrelation should be nonzero at zero shift and near to zero
   // elsewhere
-  const auto autocorrelation =
-      TestUtils::correlation(samplesBuffer, samplesBuffer);
+  const auto autocorrelation = TestUtils::correlation(samplesBuffer, samplesBuffer);
 
   const auto zeroShiftIndex = samplesBuffer.size() - 1u;
 
@@ -87,8 +86,7 @@ TEST_F(WhiteNoiseSourceTest, PitchInvariance) {
   // the same
   constexpr auto bufferLength = 480u;
   for (auto i = 0u; i < bufferLength; ++i) {
-    ASSERT_FLOAT_EQ(whiteNoiseSource.getSample(),
-                    whiteNoiseSource2.getSample());
+    ASSERT_FLOAT_EQ(whiteNoiseSource.getSample(), whiteNoiseSource2.getSample());
   }
 }
 }  // namespace libeden_test

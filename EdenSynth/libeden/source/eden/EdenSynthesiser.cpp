@@ -9,13 +9,11 @@
 #include "eden_impl/EdenSynthesiserImpl.h"
 
 namespace eden {
-EdenSynthesiser::EdenSynthesiser()
-    : _impl(std::make_unique<EdenSynthesiserImpl>()) {}
+EdenSynthesiser::EdenSynthesiser() : _impl(std::make_unique<EdenSynthesiserImpl>()) {}
 
 EdenSynthesiser::~EdenSynthesiser() = default;
 
-void EdenSynthesiser::processInputBlock(AudioBuffer& bufferToFill,
-                                        MidiBuffer& midiBuffer) {
+void EdenSynthesiser::processInputBlock(AudioBuffer& bufferToFill, MidiBuffer& midiBuffer) {
   _impl->processInputBlock(bufferToFill, midiBuffer);
 }
 
@@ -39,24 +37,21 @@ void EdenSynthesiser::setFrequencyOfA4(float frequencyOfA4) {
   _impl->setFrequencyOfA4(frequencyOfA4);
 }
 
-void EdenSynthesiser::setPitchBendRange(
-    std::pair<int, int> transposeDownTransposeUp) {
+void EdenSynthesiser::setPitchBendRange(std::pair<int, int> transposeDownTransposeUp) {
   _impl->setPitchBendRange(transposeDownTransposeUp);
 }
 
-std::unique_ptr<OscillatorSource>
-EdenSynthesiser::createRealtimeOscillatorSource(
+std::unique_ptr<OscillatorSource> EdenSynthesiser::createRealtimeOscillatorSource(
     WaveformGenerator generatorName) {
   return _impl->createRealtimeOscillatorSource(generatorName);
 }
 
-std::unique_ptr<OscillatorSource>
-EdenSynthesiser::createWaveTableOscillatorSource(std::vector<float> waveTable) {
+std::unique_ptr<OscillatorSource> EdenSynthesiser::createWaveTableOscillatorSource(
+    std::vector<float> waveTable) {
   return _impl->createWaveTableOscillatorSource(waveTable);
 }
 
-std::unique_ptr<OscillatorSource>
-EdenSynthesiser::createWaveTableOscillatorSource(
+std::unique_ptr<OscillatorSource> EdenSynthesiser::createWaveTableOscillatorSource(
     std::filesystem::path pathToWaveFile) {
   return _impl->createWaveTableOscillatorSource(pathToWaveFile);
 }
@@ -78,8 +73,7 @@ void EdenSynthesiser::setContourAmount(float contourAmount) {
   _impl->setContourAmount(contourAmount);
 }
 
-void EdenSynthesiser::setPassbandAttenuation(
-    PassbandAttenuation passbandAttenuation) {
+void EdenSynthesiser::setPassbandAttenuation(PassbandAttenuation passbandAttenuation) {
   _impl->setPassbandAttenuation(passbandAttenuation);
 }
 
@@ -88,8 +82,7 @@ void EdenSynthesiser::setFilterEnvelopeParameters(
   _impl->setFilterEnvelopeParameters(filterEnvelopeParameters);
 }
 
-void EdenSynthesiser::setWaveshapingTransferFunction(
-    std::vector<float> transferFunction) {
+void EdenSynthesiser::setWaveshapingTransferFunction(std::vector<float> transferFunction) {
   _impl->setWaveshapingTransferFunction(std::move(transferFunction));
 }
 

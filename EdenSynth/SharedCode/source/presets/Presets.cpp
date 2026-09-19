@@ -21,8 +21,7 @@ Preset presetFrom(const std::filesystem::path& presetPath, bool isFactory) {
 }
 }  // namespace
 
-Presets::Presets(std::filesystem::path systemPresetsPath,
-                 std::filesystem::path userPresetsPath)
+Presets::Presets(std::filesystem::path systemPresetsPath, std::filesystem::path userPresetsPath)
     : _systemPresetsPath{std::move(systemPresetsPath)},
       _userPresetsPath{std::move(userPresetsPath)} {}
 
@@ -59,9 +58,8 @@ void Presets::scanForPresets() {
   auto scanDirectory = [&](const auto& directoryPath, bool isFactory) {
     if (exists(directoryPath) && is_directory(directoryPath)) {
       std::transform(directory_iterator{directoryPath}, directory_iterator{},
-                     std::back_inserter(result), [=](const auto& path) {
-                       return presetFrom(path, isFactory);
-                     });
+                     std::back_inserter(result),
+                     [=](const auto& path) { return presetFrom(path, isFactory); });
     }
   };
 

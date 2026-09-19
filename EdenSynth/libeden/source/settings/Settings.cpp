@@ -10,8 +10,7 @@ namespace eden::settings {
 Settings::Settings()
     : _tuner(std::make_shared<Tuner>()),
       _generatorSettings(std::make_unique<GeneratorSettings>()),
-      _subtractiveModuleSettings(
-          std::make_unique<SubtractiveModuleSettings>(_sampleRate)),
+      _subtractiveModuleSettings(std::make_unique<SubtractiveModuleSettings>(_sampleRate)),
       _waveshapingModuleSettings(std::make_unique<WaveshapingModuleSettings>()),
       _envelopeSettings(std::make_unique<EnvelopeSettings>(_sampleRate)) {}
 
@@ -56,18 +55,15 @@ void Settings::registerWaveshapingModule(
   _waveshapingModuleSettings->registerWaveshapingModule(waveshapingModule);
 }
 
-void Settings::registerEnvelope(
-    std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope) {
+void Settings::registerEnvelope(std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope) {
   _envelopeSettings->registerEnvelope(envelope);
 }
 
-OscillatorSourceId Settings::createGeneratorSource(
-    WaveformGenerator generatorName) {
+OscillatorSourceId Settings::createGeneratorSource(WaveformGenerator generatorName) {
   return _generatorSettings->createGeneratorSource(sampleRate(), generatorName);
 }
 
-OscillatorSourceId Settings::createWaveTableSource(
-    std::vector<float> waveTable) {
+OscillatorSourceId Settings::createWaveTableSource(std::vector<float> waveTable) {
   return _generatorSettings->createWaveTableSource(sampleRate(), waveTable);
 }
 
@@ -83,18 +79,15 @@ void Settings::removeOscillator(OscillatorId oscillatorToRemove) {
   _generatorSettings->removeOscillator(oscillatorToRemove);
 }
 
-void Settings::setOscillatorSource(OscillatorId oscillatorId,
-                                   OscillatorSourceId sourceId) {
+void Settings::setOscillatorSource(OscillatorId oscillatorId, OscillatorSourceId sourceId) {
   _generatorSettings->setOscillatorSource(oscillatorId, sourceId);
 }
 
-void Settings::setOctaveTransposition(OscillatorId oscillatorId,
-                                      int octaveShift) {
+void Settings::setOctaveTransposition(OscillatorId oscillatorId, int octaveShift) {
   _generatorSettings->setOctaveTransposition(oscillatorId, octaveShift);
 }
 
-void Settings::setSemitoneTransposition(OscillatorId oscillatorId,
-                                        int semitoneShift) {
+void Settings::setSemitoneTransposition(OscillatorId oscillatorId, int semitoneShift) {
   _generatorSettings->setSemitoneTransposition(oscillatorId, semitoneShift);
 }
 
@@ -131,8 +124,7 @@ void Settings::setFilterEnvelopeParameters(
   _subtractiveModuleSettings->setEnvelopeParameters(filterEnvelopeParameters);
 }
 
-void Settings::setWaveshapingTransferFunction(
-    std::vector<float> transferFunction) {
+void Settings::setWaveshapingTransferFunction(std::vector<float> transferFunction) {
   _waveshapingModuleSettings->setTransferFunction(std::move(transferFunction));
 }
 
@@ -140,8 +132,7 @@ void Settings::setWaveshapingAutoMakeUpGain(bool makeUpGainEnabled) {
   _waveshapingModuleSettings->setAutoMakeUpGain(makeUpGainEnabled);
 }
 
-void Settings::setEnvelopeParameters(
-    std::shared_ptr<EnvelopeParameters> envelopeParameters) {
+void Settings::setEnvelopeParameters(std::shared_ptr<EnvelopeParameters> envelopeParameters) {
   _envelopeSettings->setEnvelopeParameters(envelopeParameters);
 }
 }  // namespace eden::settings

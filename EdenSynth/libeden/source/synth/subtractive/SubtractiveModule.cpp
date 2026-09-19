@@ -9,17 +9,13 @@
 namespace eden::synth::subtractive {
 SubtractiveModule::SubtractiveModule(float sampleRate)
     : _filter(sampleRate),
-      _cutoffFrequencyEnvelope(
-          std::make_shared<envelope::ADSR>(sampleRate, ADSRParameters{})),
+      _cutoffFrequencyEnvelope(std::make_shared<envelope::ADSR>(sampleRate, ADSRParameters{})),
       _cutoff(0.f),
       _contourAmount(1.f),
       _pitch(0.f) {}
 
-void SubtractiveModule::process(float* audioChannel,
-                                int startSample,
-                                int samplesToProcess) {
-  for (auto sample = startSample; sample < startSample + samplesToProcess;
-       ++sample) {
+void SubtractiveModule::process(float* audioChannel, int startSample, int samplesToProcess) {
+  for (auto sample = startSample; sample < startSample + samplesToProcess; ++sample) {
     setCutoffFrequency();
     audioChannel[sample] = _filter.processSample(audioChannel[sample]);
   }
@@ -46,18 +42,15 @@ void SubtractiveModule::setContourAmount(float contourAmount) {
   _contourAmount = contourAmount;
 }
 
-void SubtractiveModule::setPassbandAttenuation(
-    PassbandAttenuation passbandAttenuation) {
+void SubtractiveModule::setPassbandAttenuation(PassbandAttenuation passbandAttenuation) {
   _filter.setPassbandAttenuation(passbandAttenuation);
 }
 
-void SubtractiveModule::setEnvelope(
-    std::shared_ptr<envelope::Envelope> envelope) {
+void SubtractiveModule::setEnvelope(std::shared_ptr<envelope::Envelope> envelope) {
   _cutoffFrequencyEnvelope = envelope;
 }
 
-std::shared_ptr<envelope::Envelope> SubtractiveModule::getEnvelope()
-    const noexcept {
+std::shared_ptr<envelope::Envelope> SubtractiveModule::getEnvelope() const noexcept {
   return _cutoffFrequencyEnvelope;
 }
 

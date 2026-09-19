@@ -15,9 +15,7 @@ protected:
   void SetUp() override {
     _signalGenerator = std::make_unique<SignalGenerator>();
     _signalGenerator->addOscillator(eden::synth::wavetable::SynthOscillator{
-        _oscillatorId,
-        std::make_unique<eden::synth::wavetable::WaveTableSource>(
-            SAMPLE_RATE)});
+        _oscillatorId, std::make_unique<eden::synth::wavetable::WaveTableSource>(SAMPLE_RATE)});
     _signalGenerator->setSampleRate(SAMPLE_RATE);
 
     for (auto i = 0u; i < CHANNEL_LENGTH; ++i) {
@@ -74,8 +72,7 @@ TEST_F(SignalGeneratorTest, RangeAndStopTest) {
 
 TEST_F(SignalGeneratorTest, WaveTableManipulation) {
   const std::vector<float> waveTable = {float(1.0), float(0.0)};
-  auto source =
-      std::make_unique<eden::synth::wavetable::WaveTableSource>(SAMPLE_RATE);
+  auto source = std::make_unique<eden::synth::wavetable::WaveTableSource>(SAMPLE_RATE);
   source->setWaveTable(waveTable);
   _signalGenerator->setOscillatorSource(_oscillatorId, std::move(source));
   _signalGenerator->setSampleRate(10.f);

@@ -54,8 +54,7 @@ void SubtractiveModuleSettings::setContourAmount(float contourAmount) {
   }
 }
 
-void SubtractiveModuleSettings::setPassbandAttenuation(
-    PassbandAttenuation passbandAttenuation) {
+void SubtractiveModuleSettings::setPassbandAttenuation(PassbandAttenuation passbandAttenuation) {
   if (passbandAttenuation != _passbandAttenuation) {
     _passbandAttenuation = passbandAttenuation;
     for (auto subtractiveModule : _subtractiveModules) {

@@ -19,8 +19,7 @@ protected:
     _voice = std::make_unique<eden::synth::Voice>(_settings);
     _buffer.fill(0.f);
 
-    _sourceId =
-        _settings.createWaveTableSource(eden::synth::wavetable::SineWaveTable);
+    _sourceId = _settings.createWaveTableSource(eden::synth::wavetable::SineWaveTable);
     _oscId = _settings.addOscillator(_sourceId);
   }
 
@@ -45,10 +44,8 @@ TEST_F(VoiceTest, StartStopNote) {
   constexpr int noteNumber = 69;
 
   _settings.setEnvelopeParameters(std::make_shared<eden::ADBDRParameters>(
-      10ms, eden::EnvelopeSegmentCurve::Linear, 10ms,
-      eden::EnvelopeSegmentCurve::Linear, 100000ms,
-      eden::EnvelopeSegmentCurve::Linear, 1ms,
-      eden::EnvelopeSegmentCurve::Linear, float(0.9)));
+      10ms, eden::EnvelopeSegmentCurve::Linear, 10ms, eden::EnvelopeSegmentCurve::Linear, 100000ms,
+      eden::EnvelopeSegmentCurve::Linear, 1ms, eden::EnvelopeSegmentCurve::Linear, float(0.9)));
   _voice->startNote(noteNumber, 1.0f);
 
   EXPECT_TRUE(_voice->isPlaying());
@@ -57,8 +54,8 @@ TEST_F(VoiceTest, StartStopNote) {
   _buffer.fill(float(0));
   _buffer.mix(0, _voice->renderBlock(BUFFER_LENGTH), 0, BUFFER_LENGTH);
 
-  const auto detectedFrequency = TestUtils::detectFrequency(
-      _buffer.getReadPointer(0), BUFFER_LENGTH, SAMPLE_RATE);
+  const auto detectedFrequency =
+      TestUtils::detectFrequency(_buffer.getReadPointer(0), BUFFER_LENGTH, SAMPLE_RATE);
   EXPECT_NEAR(440.0, detectedFrequency, 1.f);
 
   _voice->stopNote(0.f);
@@ -77,9 +74,7 @@ TEST_F(VoiceTest, CalculatePitch) {
   constexpr auto A4 = 440.f;
 
   tuner->setFrequencyOfA4(A4);
-  EXPECT_FLOAT_EQ(tuner->calculatePitch(
-                      69, eden::settings::Tuner::PITCH_BEND_NEUTRAL_VALUE),
-                  A4);
+  EXPECT_FLOAT_EQ(tuner->calculatePitch(69, eden::settings::Tuner::PITCH_BEND_NEUTRAL_VALUE), A4);
 }
 
 TEST_F(VoiceTest, VariousParameters) {
@@ -93,9 +88,8 @@ TEST_F(VoiceTest, VariousParameters) {
   _voice->setBlockLength(250u);
   _settings.setEnvelopeParameters(std::make_shared<eden::ADBDRParameters>(
       segmentTime, eden::EnvelopeSegmentCurve::Linear, segmentTime,
-      eden::EnvelopeSegmentCurve::Linear, segmentTime,
-      eden::EnvelopeSegmentCurve::Linear, segmentTime,
-      eden::EnvelopeSegmentCurve::Linear, breakLevel));
+      eden::EnvelopeSegmentCurve::Linear, segmentTime, eden::EnvelopeSegmentCurve::Linear,
+      segmentTime, eden::EnvelopeSegmentCurve::Linear, breakLevel));
   auto sourceId = _settings.createWaveTableSource({1.f, 1.f});
   _settings.setOscillatorSource(_oscId, sourceId);
 

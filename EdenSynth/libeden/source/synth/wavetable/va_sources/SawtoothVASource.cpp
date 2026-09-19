@@ -7,11 +7,7 @@
 
 namespace eden::synth::wavetable {
 SawtoothVASource::SawtoothVASource(float sampleRate)
-    : _sampleRate(sampleRate),
-      _phase(0.f),
-      _z1(0.f),
-      _z2(0.f),
-      _phaseShift(0.f) {}
+    : _sampleRate(sampleRate), _phase(0.f), _z1(0.f), _z2(0.f), _phaseShift(0.f) {}
 
 SawtoothVASource::SawtoothVASource(const SawtoothVASource& other)
     : _sampleRate(other._sampleRate),

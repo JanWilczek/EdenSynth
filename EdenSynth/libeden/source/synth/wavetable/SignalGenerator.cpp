@@ -7,11 +7,8 @@
 #include "synth/wavetable/SineWaveTable.h"
 
 namespace eden::synth::wavetable {
-void SignalGenerator::generateSignal(float* audioChannel,
-                                     int startSample,
-                                     int samplesToGenerate) {
-  for (int sample = startSample; sample < startSample + samplesToGenerate;
-       ++sample) {
+void SignalGenerator::generateSignal(float* audioChannel, int startSample, int samplesToGenerate) {
+  for (int sample = startSample; sample < startSample + samplesToGenerate; ++sample) {
     generateSample(audioChannel, sample);
   }
 }
@@ -40,29 +37,24 @@ void SignalGenerator::removeOscillator(OscillatorId oscillatorToRemove) {
   }
 }
 
-void SignalGenerator::setOscillatorSource(
-    OscillatorId oscillatorId,
-    std::unique_ptr<IOscillatorSource> source) {
+void SignalGenerator::setOscillatorSource(OscillatorId oscillatorId,
+                                          std::unique_ptr<IOscillatorSource> source) {
   _oscillators[oscillatorId].setSource(std::move(source));
 }
 
-void SignalGenerator::setOctaveTransposition(OscillatorId oscillatorId,
-                                             int octaveShift) {
+void SignalGenerator::setOctaveTransposition(OscillatorId oscillatorId, int octaveShift) {
   _oscillators[oscillatorId].setOctaveTransposition(octaveShift);
 }
 
-void SignalGenerator::setSemitoneTransposition(OscillatorId oscillatorId,
-                                               int semitoneShift) {
+void SignalGenerator::setSemitoneTransposition(OscillatorId oscillatorId, int semitoneShift) {
   _oscillators[oscillatorId].setSemitoneTransposition(semitoneShift);
 }
 
-void SignalGenerator::setCentTransposition(OscillatorId oscillatorId,
-                                           int centShift) {
+void SignalGenerator::setCentTransposition(OscillatorId oscillatorId, int centShift) {
   _oscillators[oscillatorId].setCentTransposition(centShift);
 }
 
-void SignalGenerator::setOscillatorVolume(OscillatorId oscillatorId,
-                                          float volume) {
+void SignalGenerator::setOscillatorVolume(OscillatorId oscillatorId, float volume) {
   _oscillators[oscillatorId].setVolume(volume);
 }
 

@@ -21,11 +21,8 @@ void Envelope::apply(float& sample) {
   }
 }
 
-void Envelope::applyInRange(float* samples,
-                            int startSample,
-                            int samplesToApply) {
-  for (auto sample = startSample; sample < startSample + samplesToApply;
-       ++sample) {
+void Envelope::applyInRange(float* samples, int startSample, int samplesToApply) {
+  for (auto sample = startSample; sample < startSample + samplesToApply; ++sample) {
     apply(samples[sample]);
   }
 }

@@ -19,8 +19,7 @@ float OnePoleLowPassFilter::processSample(const float sample) {
   constexpr float multiplyCoeff = 1.f / 1.3f;
   constexpr float feedforwardCoeff = 0.3f / 1.3f;
 
-  const auto firstStageSample =
-      sample * multiplyCoeff + _feedforwardSample * feedforwardCoeff;
+  const auto firstStageSample = sample * multiplyCoeff + _feedforwardSample * feedforwardCoeff;
 
   _feedforwardSample = sample;
 
@@ -46,9 +45,8 @@ void OnePoleLowPassFilter::setSampleRate(float sampleRate) {
 }
 
 void OnePoleLowPassFilter::calculateG() {
-  const auto omega_c = 2 * static_cast<float>(math_constants::PI) *
-                       _cutoffFrequency / _sampleRate;
-  _g = 0.9892f * omega_c - 0.4342f * std::pow(omega_c, 2.f) +
-       0.1381f * std::pow(omega_c, 3.f) - 0.0202f * std::pow(omega_c, 4.f);
+  const auto omega_c = 2 * static_cast<float>(math_constants::PI) * _cutoffFrequency / _sampleRate;
+  _g = 0.9892f * omega_c - 0.4342f * std::pow(omega_c, 2.f) + 0.1381f * std::pow(omega_c, 3.f) -
+       0.0202f * std::pow(omega_c, 4.f);
 }
 }  // namespace eden::synth::subtractive

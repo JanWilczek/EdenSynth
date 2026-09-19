@@ -9,8 +9,7 @@ unsigned MidiBuffer::getNumEvents() const noexcept {
   return static_cast<unsigned>(_messages.size());
 }
 
-void MidiBuffer::addEvent(const MidiMessage& messageToAdd,
-                          int messageSamplePosition) {
+void MidiBuffer::addEvent(const MidiMessage& messageToAdd, int messageSamplePosition) {
   _messages.push_back({messageToAdd, messageSamplePosition});
 }
 

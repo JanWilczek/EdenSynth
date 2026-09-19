@@ -11,8 +11,7 @@ void WaveshapingModuleSettings::registerWaveshapingModule(
   _waveshapingModules.push_back(waveshapingModule);
 }
 
-void WaveshapingModuleSettings::setTransferFunction(
-    std::vector<float> transferFunction) {
+void WaveshapingModuleSettings::setTransferFunction(std::vector<float> transferFunction) {
   for (auto waveshapingModule : _waveshapingModules) {
     waveshapingModule->setTransferFunction(transferFunction);
   }

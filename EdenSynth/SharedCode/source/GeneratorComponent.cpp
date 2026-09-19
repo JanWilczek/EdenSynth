@@ -5,11 +5,9 @@
 #include "GeneratorComponent.h"
 #include "WaveTablePathProvider.h"
 
-GeneratorComponent::GeneratorComponent(
-    const eden::plugin::ParameterRefs& parameters,
-    const eden::plugin::WaveTablePathProvider& pathProvider)
-    : _oscillators(parameters.oscillators, pathProvider),
-      _envelopeComponent(parameters) {
+GeneratorComponent::GeneratorComponent(const eden::plugin::ParameterRefs& parameters,
+                                       const eden::plugin::WaveTablePathProvider& pathProvider)
+    : _oscillators(parameters.oscillators, pathProvider), _envelopeComponent(parameters) {
   addAndMakeVisible(_oscillators);
   addAndMakeVisible(_envelopeComponent);
 }

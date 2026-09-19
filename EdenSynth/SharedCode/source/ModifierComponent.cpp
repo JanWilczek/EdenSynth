@@ -4,12 +4,10 @@
 ///
 #include "ModifierComponent.h"
 
-ModifierComponent::ModifierComponent(
-    const eden::plugin::ParameterRefs& parameters,
-    const eden::plugin::EdenAdapter& adapter)
+ModifierComponent::ModifierComponent(const eden::plugin::ParameterRefs& parameters,
+                                     const eden::plugin::EdenAdapter& adapter)
     : _filterComponent(parameters),
-      _waveshaperComponent(parameters,
-                           adapter.getWaveshapingTransferFunction()) {
+      _waveshaperComponent(parameters, adapter.getWaveshapingTransferFunction()) {
   addAndMakeVisible(_filterComponent);
   addAndMakeVisible(_waveshaperComponent);
 }

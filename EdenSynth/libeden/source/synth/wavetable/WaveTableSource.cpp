@@ -10,8 +10,7 @@
 namespace eden::synth::wavetable {
 WaveTableSource::WaveTableSource(float sampleRate)
     : _sampleRate(sampleRate),
-      _waveform(SineWaveTable,
-                std::make_shared<interpolation::LinearInterpolator>()),
+      _waveform(SineWaveTable, std::make_shared<interpolation::LinearInterpolator>()),
       _omega(0.f),
       _phaseDeltaPerSample(0.f),
       _currentPhase(0.f) {}

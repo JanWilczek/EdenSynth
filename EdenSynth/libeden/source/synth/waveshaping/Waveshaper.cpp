@@ -16,8 +16,7 @@ Waveshaper::Waveshaper()
 
 float Waveshaper::transform(float sample) {
   const auto halfShapingFunctionLength = (_transferFunction.size() - 1u) / 2.f;
-  const auto index =
-      sample * halfShapingFunctionLength + halfShapingFunctionLength;
+  const auto index = sample * halfShapingFunctionLength + halfShapingFunctionLength;
 
   auto output = _interpolator->interpolate(_transferFunction, index);
 
@@ -32,10 +31,8 @@ void Waveshaper::setTransferFunction(std::vector<float> transferFunction) {
   _transferFunction = std::move(transferFunction);
 
   _makeUpGainFactor =
-      1.f / std::min(*std::max_element(_transferFunction.begin(),
-                                       _transferFunction.end()),
-                     *std::min_element(_transferFunction.begin(),
-                                       _transferFunction.end()));
+      1.f / std::min(*std::max_element(_transferFunction.begin(), _transferFunction.end()),
+                     *std::min_element(_transferFunction.begin(), _transferFunction.end()));
 }
 
 void Waveshaper::setAutoMakeUpGain(bool makeUpGainEnabled) {

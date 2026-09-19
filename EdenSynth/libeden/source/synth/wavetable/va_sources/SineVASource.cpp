@@ -7,11 +7,7 @@
 
 namespace eden::synth::wavetable {
 SineVASource::SineVASource(float sampleRate)
-    : _sampleRate(sampleRate),
-      _pitch(0.f),
-      _phase(0.f),
-      _delta(0.f),
-      _sign(1.f) {}
+    : _sampleRate(sampleRate), _pitch(0.f), _phase(0.f), _delta(0.f), _sign(1.f) {}
 
 SineVASource::SineVASource(const SineVASource& other)
     : _sampleRate(other._sampleRate),

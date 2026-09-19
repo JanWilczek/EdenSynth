@@ -12,19 +12,16 @@ const float*& Mixer::operator[](size_t voice) {
   return _renderedVoices[voice];
 }
 
-void Mixer::mixTo(AudioBuffer& outputBuffer,
-                  int startSample,
-                  int samplesToMix) {
-  outputBuffer.forEachChannel(
-      [this, &startSample, &samplesToMix](float* channel) {
-        for (auto renderedVoice : _renderedVoices) {
-          if (renderedVoice)  // the voice may have been inactive
-          {
-            for (auto sample = 0; sample < samplesToMix; ++sample) {
-              channel[sample + startSample] += renderedVoice[sample];
-            }
-          }
+void Mixer::mixTo(AudioBuffer& outputBuffer, int startSample, int samplesToMix) {
+  outputBuffer.forEachChannel([this, &startSample, &samplesToMix](float* channel) {
+    for (auto renderedVoice : _renderedVoices) {
+      if (renderedVoice)  // the voice may have been inactive
+      {
+        for (auto sample = 0; sample < samplesToMix; ++sample) {
+          channel[sample + startSample] += renderedVoice[sample];
         }
-      });
+      }
+    }
+  });
 }
 }  // namespace eden::synth

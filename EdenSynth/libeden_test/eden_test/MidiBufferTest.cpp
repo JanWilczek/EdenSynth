@@ -8,15 +8,13 @@
 
 namespace libeden_test {
 TEST(MidiBufferTest, SingleMessage) {
-  const eden::MidiMessage message(
-      0, eden::MidiMessage::MidiMessageType::Aftertouch);
+  const eden::MidiMessage message(0, eden::MidiMessage::MidiMessageType::Aftertouch);
   eden::MidiBuffer buffer;
 
   buffer.addEvent(message, 2);
 
   ASSERT_EQ(buffer.getNumEvents(), 1);
-  ASSERT_EQ(buffer.begin()->message.getType(),
-            eden::MidiMessage::MidiMessageType::Aftertouch);
+  ASSERT_EQ(buffer.begin()->message.getType(), eden::MidiMessage::MidiMessageType::Aftertouch);
 }
 
 TEST(MidiBufferTest, MultipleNoteOnMessages) {
@@ -35,8 +33,7 @@ TEST(MidiBufferTest, MultipleNoteOnMessages) {
   auto iterator = buffer.begin();
 
   auto messageCheck = [&](int timeStamp) {
-    EXPECT_EQ(iterator->message.getType(),
-              eden::MidiMessage::MidiMessageType::NoteOn);
+    EXPECT_EQ(iterator->message.getType(), eden::MidiMessage::MidiMessageType::NoteOn);
     EXPECT_FLOAT_EQ(iterator->message.getVelocity(), 0.5f);
     EXPECT_EQ(iterator->message.getChannel(), 0);
     EXPECT_EQ(iterator->sampleTimeStamp, timeStamp);

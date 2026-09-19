@@ -50,7 +50,6 @@ void EnvelopeSegment::setSampleRate(float sampleRate) {
 }
 
 void EnvelopeSegment::calculateGain() {
-  _envelopeGain->calculateGain(_sampleRate, _duration, _initialLevel,
-                               _finalLevel);
+  _envelopeGain->calculateGain(_sampleRate, _duration, _initialLevel, _finalLevel);
 }
 }  // namespace eden::synth::envelope

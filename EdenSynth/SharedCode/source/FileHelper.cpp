@@ -8,14 +8,12 @@ constexpr auto presetsFolderName = "presets";
 
 void createDirectoryIfNotExists(const std::filesystem::path& directory) {
   if (!std::filesystem::exists(directory)) {
-    [[maybe_unused]] const auto creationResult =
-        std::filesystem::create_directories(directory);
+    [[maybe_unused]] const auto creationResult = std::filesystem::create_directories(directory);
     jassert(creationResult);
   }
 }
 
-std::filesystem::path pluginSubfolderIn(
-    const juce::File& systemOrUserDataFolder) {
+std::filesystem::path pluginSubfolderIn(const juce::File& systemOrUserDataFolder) {
   return systemOrUserDataFolder.getChildFile(JucePlugin_Manufacturer)
       .getChildFile(JucePlugin_Name)
       .getFullPathName()
@@ -23,9 +21,8 @@ std::filesystem::path pluginSubfolderIn(
 }
 
 std::filesystem::path userDataPath() {
-  static const auto directory =
-      pluginSubfolderIn(juce::File::getSpecialLocation(
-          juce::File::SpecialLocationType::userDocumentsDirectory));
+  static const auto directory = pluginSubfolderIn(
+      juce::File::getSpecialLocation(juce::File::SpecialLocationType::userDocumentsDirectory));
 
   createDirectoryIfNotExists(directory);
 
@@ -34,9 +31,8 @@ std::filesystem::path userDataPath() {
 }  // namespace
 
 std::filesystem::path FileHelper::assetsPath() {
-  static const auto pluginDirectory =
-      pluginSubfolderIn(juce::File::getSpecialLocation(
-          juce::File::SpecialLocationType::commonApplicationDataDirectory));
+  static const auto pluginDirectory = pluginSubfolderIn(juce::File::getSpecialLocation(
+      juce::File::SpecialLocationType::commonApplicationDataDirectory));
   jassert(std::filesystem::exists(pluginDirectory));
   return pluginDirectory;
 }

@@ -13,11 +13,7 @@ Decay::Decay(float sampleRate,
              std::chrono::milliseconds duration,
              float initialLevel,
              float finalLevel)
-    : EnvelopeSegment(sampleRate,
-                      std::move(envelopeGain),
-                      duration,
-                      initialLevel,
-                      finalLevel) {
+    : EnvelopeSegment(sampleRate, std::move(envelopeGain), duration, initialLevel, finalLevel) {
   EDEN_ASSERT(initialLevel >= finalLevel);
 }
 

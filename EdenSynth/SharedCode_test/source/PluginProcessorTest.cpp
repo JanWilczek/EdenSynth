@@ -28,8 +28,8 @@ TEST(PluginProcessor, SetStateInformationRestoresStateCorrectly) {
   std::unique_ptr<juce::AudioProcessor> newAudioProcessor{createPluginFilter()};
 
   // deserialize state
-  newAudioProcessor->setStateInformation(
-      serializedState.getData(), static_cast<int>(serializedState.getSize()));
+  newAudioProcessor->setStateInformation(serializedState.getData(),
+                                         static_cast<int>(serializedState.getSize()));
 
   // ensure that parameters have equal values
   ASSERT_EQ(parameters.size(), newAudioProcessor->getParameters().size());
@@ -44,8 +44,7 @@ TEST(PluginProcessor, CreateEditor) {
   std::unique_ptr<juce::AudioProcessor> audioProcessor{createPluginFilter()};
 
   ASSERT_TRUE(audioProcessor->hasEditor());
-  std::unique_ptr<juce::AudioProcessorEditor> editor{
-      audioProcessor->createEditor()};
+  std::unique_ptr<juce::AudioProcessorEditor> editor{audioProcessor->createEditor()};
 
   // trigger resizing callbacks
   editor->resized();

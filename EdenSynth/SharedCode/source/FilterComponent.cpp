@@ -11,15 +11,13 @@ FilterComponent::FilterComponent(const eden::plugin::ParameterRefs& parameters)
 }
 
 void FilterComponent::paint(Graphics& g) {
-  g.setColour(
-      getLookAndFeel().findColour(Slider::ColourIds::textBoxOutlineColourId));
+  g.setColour(getLookAndFeel().findColour(Slider::ColourIds::textBoxOutlineColourId));
   g.drawRect(getBounds(), 5);
 }
 
 void FilterComponent::resized() {
   _filterControls.setBounds(5, 5, getWidth() - 10, (getHeight() - 10) / 2);
-  _filterEnvelope.setBounds(
-      _filterControls.getX(),
-      _filterControls.getY() + _filterControls.getHeight(),
-      _filterControls.getWidth(), _filterControls.getHeight());
+  _filterEnvelope.setBounds(_filterControls.getX(),
+                            _filterControls.getY() + _filterControls.getHeight(),
+                            _filterControls.getWidth(), _filterControls.getHeight());
 }

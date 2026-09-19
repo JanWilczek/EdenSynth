@@ -30,18 +30,14 @@ protected:
     fillChannel(1.f);
     _data = GetParam();
     eden::ADBDRParameters envelopeParameters(
-        _data.attackTime, eden::EnvelopeSegmentCurve::Exponential,
-        _data.decay1Time, eden::EnvelopeSegmentCurve::Exponential,
-        _data.decay2Time, eden::EnvelopeSegmentCurve::Exponential,
-        _data.releaseTime, eden::EnvelopeSegmentCurve::Exponential,
-        _data.breakLevel);
-    _envelope = std::make_unique<eden::synth::envelope::ADBDR>(
-        SAMPLE_RATE, envelopeParameters);
+        _data.attackTime, eden::EnvelopeSegmentCurve::Exponential, _data.decay1Time,
+        eden::EnvelopeSegmentCurve::Exponential, _data.decay2Time,
+        eden::EnvelopeSegmentCurve::Exponential, _data.releaseTime,
+        eden::EnvelopeSegmentCurve::Exponential, _data.breakLevel);
+    _envelope = std::make_unique<eden::synth::envelope::ADBDR>(SAMPLE_RATE, envelopeParameters);
   }
 
-  void fillChannel(const float value) {
-    fillChannel(value, 0, NUM_SAMPLES - 1);
-  }
+  void fillChannel(const float value) { fillChannel(value, 0, NUM_SAMPLES - 1); }
 
   void fillChannel(const float value, unsigned fromSample, unsigned toSample) {
     for (; fromSample <= toSample; ++fromSample) {
@@ -72,8 +68,7 @@ protected:
     const auto initialSamplesToProcess = NUM_SAMPLES - fromSample;
 
     fillChannel(float(1.0), fromSample, NUM_SAMPLES - 1);
-    _envelope->applyInRange(_channel.get(), fromSample,
-                            initialSamplesToProcess);
+    _envelope->applyInRange(_channel.get(), fromSample, initialSamplesToProcess);
 
     processedSamples += initialSamplesToProcess;
     toSample -= NUM_SAMPLES;
@@ -100,14 +95,12 @@ protected:
     }
 
     // test for exponential shape of the envelope
-    const unsigned middleSample =
-        static_cast<unsigned>((endSample + startSample) / 2);
+    const unsigned middleSample = static_cast<unsigned>((endSample + startSample) / 2);
     const auto startSampleLevel = 20 * std::log10(_channel[startSample]);
     const auto middleSampleLevel = 20 * std::log10(_channel[middleSample]);
     const auto lastSampleLevel = 20 * std::log10(_channel[endSample]);
 
-    EXPECT_NEAR(middleSampleLevel, (startSampleLevel + lastSampleLevel) / 2,
-                0.2);
+    EXPECT_NEAR(middleSampleLevel, (startSampleLevel + lastSampleLevel) / 2, 0.2);
   }
 
   template <typename Predicate>
@@ -130,17 +123,16 @@ protected:
 TEST_P(ADBDRTest, AttackDecayTest) {
   _envelope->keyOn();
 
-  const auto attackSamples = eden::utility::TimeSampleConverter::timeToSamples(
-                                 _data.attackTime, SAMPLE_RATE) +
-                             1;
+  const auto attackSamples =
+      eden::utility::TimeSampleConverter::timeToSamples(_data.attackTime, SAMPLE_RATE) + 1;
   auto attackEndSample = attackSamples;
 
   processSamplesRange(0, attackEndSample);
   ASSERT_TRUE(attackEndSample < NUM_SAMPLES - 1);
   EXPECT_NEAR(_channel[attackEndSample], float(1.0), 2e-3);
 
-  const auto decay1Samples = eden::utility::TimeSampleConverter::timeToSamples(
-      _data.decay1Time, SAMPLE_RATE);
+  const auto decay1Samples =
+      eden::utility::TimeSampleConverter::timeToSamples(_data.decay1Time, SAMPLE_RATE);
   auto breakSample = decay1Samples + attackEndSample;
   processSamplesRange(attackEndSample + 1, breakSample);
 
@@ -149,9 +141,8 @@ TEST_P(ADBDRTest, AttackDecayTest) {
 
   auto endChannel = NUM_SAMPLES - 1;
   processSamplesRange(breakSample + 1, endChannel);
-  const auto endSample = findFirstSample(breakSample, [](float sample) {
-    return std::abs(sample - float(0.0)) < 1e-6;
-  });
+  const auto endSample = findFirstSample(
+      breakSample, [](float sample) { return std::abs(sample - float(0.0)) < 1e-6; });
 
   shapeTest(breakSample, endSample > 0u ? endSample : NUM_SAMPLES - 1);
 }
@@ -159,10 +150,9 @@ TEST_P(ADBDRTest, AttackDecayTest) {
 TEST_P(ADBDRTest, ReleaseTest) {
   _envelope->keyOn();
 
-  const auto attackDecay1Samples =
-      eden::utility::TimeSampleConverter::timeToSamples(
-          _data.attackTime + _data.decay1Time, SAMPLE_RATE) +
-      1;
+  const auto attackDecay1Samples = eden::utility::TimeSampleConverter::timeToSamples(
+                                       _data.attackTime + _data.decay1Time, SAMPLE_RATE) +
+                                   1;
   auto decay1EndSample = attackDecay1Samples;
   processSamplesRange(0, decay1EndSample);
   _envelope->keyOff();
@@ -188,8 +178,7 @@ TEST_P(ADBDRTest, ReleaseTest) {
   }
 
   auto foundEndSample = findFirstSample(
-      releaseStartOnChannel,
-      [](float sample) { return std::abs(sample - float(0.0)) < 1e-6; });
+      releaseStartOnChannel, [](float sample) { return std::abs(sample - float(0.0)) < 1e-6; });
   EXPECT_LE(foundEndSample, endSample);
 
   shapeTest(releaseStartOnChannel, foundEndSample - 1);
@@ -203,6 +192,5 @@ constexpr ADBDRTestData testData[] = {
 
 INSTANTIATE_TEST_SUITE_P(Envelope,
                          ADBDRTest,
-                         ::testing::ValuesIn(std::begin(testData),
-                                             std::end(testData)));
+                         ::testing::ValuesIn(std::begin(testData), std::end(testData)));
 }  // namespace libeden_test

@@ -27,27 +27,23 @@ EdenSynthAudioProcessor::EdenSynthAudioProcessor(
 #endif
                          ),
 #endif
-      _edenAdapter(_edenSynthesiser,
-                   parameterBuilder,
-                   FileHelper::assetsPath()),
+      _edenAdapter(_edenSynthesiser, parameterBuilder, FileHelper::assetsPath()),
       _pluginParameters{std::move(parameterBuilder).build(*this)},
-      _presetManager{std::make_unique<ProductionPresetManager>(
-          ProductionPresetManager::Args{
-              .systemPresetsPath = FileHelper::systemPresetsPath(),
-              .userPresetsPath = FileHelper::userPresetsPath(),
-              .getSerializedState =
-                  [this]() {
-                    const auto parameters =
-                        wolfsound::SerializedParameters::from(
-                            wolfsound::toVarArray(_pluginParameters));
-                    EDEN_ASSERT(parameters.has_value());
-                    return parameters.value();
-                  },
-              .setSerializedState =
-                  [this](const wolfsound::SerializedParameters& p) {
-                    wolfsound::update(_pluginParameters, p.toVarArray());
-                  },
-          })} {
+      _presetManager{std::make_unique<ProductionPresetManager>(ProductionPresetManager::Args{
+          .systemPresetsPath = FileHelper::systemPresetsPath(),
+          .userPresetsPath = FileHelper::userPresetsPath(),
+          .getSerializedState =
+              [this]() {
+                const auto parameters =
+                    wolfsound::SerializedParameters::from(wolfsound::toVarArray(_pluginParameters));
+                EDEN_ASSERT(parameters.has_value());
+                return parameters.value();
+              },
+          .setSerializedState =
+              [this](const wolfsound::SerializedParameters& p) {
+                wolfsound::update(_pluginParameters, p.toVarArray());
+              },
+      })} {
 }
 
 //==============================================================================
@@ -99,12 +95,10 @@ const String EdenSynthAudioProcessor::getProgramName(int /*index*/) {
   return {};
 }
 
-void EdenSynthAudioProcessor::changeProgramName(int /*index*/,
-                                                const String& /*newName*/) {}
+void EdenSynthAudioProcessor::changeProgramName(int /*index*/, const String& /*newName*/) {}
 
 //==============================================================================
-void EdenSynthAudioProcessor::prepareToPlay(double sampleRate,
-                                            int samplesPerBlock) {
+void EdenSynthAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock) {
   _edenSynthesiser.setSampleRate(static_cast<float>(sampleRate));
   _edenSynthesiser.setBlockLength(samplesPerBlock);
 }
@@ -112,8 +106,7 @@ void EdenSynthAudioProcessor::prepareToPlay(double sampleRate,
 void EdenSynthAudioProcessor::releaseResources() {}
 
 #ifndef JucePlugin_PreferredChannelConfigurations
-bool EdenSynthAudioProcessor::isBusesLayoutSupported(
-    const BusesLayout& layouts) const {
+bool EdenSynthAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
 #if JucePlugin_IsMidiEffect
   ignoreUnused(layouts);
   return true;
@@ -142,12 +135,10 @@ void EdenSynthAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
 
   _edenAdapter.updateEdenParameters();
 
-  eden::AudioBuffer edenAudioBuffer(
-      const_cast<float**>(buffer.getArrayOfWritePointers()),
-      getTotalNumOutputChannels(),
-      static_cast<unsigned>(buffer.getNumSamples()));
-  eden::MidiBuffer edenMidiBuffer =
-      EdenAdapter::convertToEdenMidi(midiMessages);
+  eden::AudioBuffer edenAudioBuffer(const_cast<float**>(buffer.getArrayOfWritePointers()),
+                                    getTotalNumOutputChannels(),
+                                    static_cast<unsigned>(buffer.getNumSamples()));
+  eden::MidiBuffer edenMidiBuffer = EdenAdapter::convertToEdenMidi(midiMessages);
 
   _edenSynthesiser.processInputBlock(edenAudioBuffer, edenMidiBuffer);
 }
@@ -171,15 +162,12 @@ void EdenSynthAudioProcessor::getStateInformation(MemoryBlock& destData) {
   }
 }
 
-void EdenSynthAudioProcessor::setStateInformation(const void* data,
-                                                  int sizeInBytes) {
-  juce::MemoryInputStream inputStream{data, static_cast<size_t>(sizeInBytes),
-                                      false};
+void EdenSynthAudioProcessor::setStateInformation(const void* data, int sizeInBytes) {
+  juce::MemoryInputStream inputStream{data, static_cast<size_t>(sizeInBytes), false};
   const auto deserializedParameters = juce::JSON::parse(inputStream);
   const auto parameters = juce::FromVar::convert<ParameterIdAndValueContainer>(
-      deserializedParameters.hasProperty("parameters")
-          ? deserializedParameters["parameters"]
-          : deserializedParameters);
+      deserializedParameters.hasProperty("parameters") ? deserializedParameters["parameters"]
+                                                       : deserializedParameters);
   if (parameters.has_value()) {
     update(_pluginParameters, parameters.value());
   }

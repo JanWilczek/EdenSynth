@@ -5,14 +5,11 @@
 #include "EnvelopeSegmentComponent.h"
 #include "EnvelopeComponent.h"
 
-EnvelopeSegmentComponent::EnvelopeSegmentComponent(
-    String segmentLabel,
-    juce::AudioParameterFloat& timeParameter,
-    juce::AudioParameterFloat& curveParameter)
-    : _segmentName(segmentLabel.toLowerCase().removeCharacters(" "),
-                   segmentLabel),
-      _time(Slider::SliderStyle::LinearVertical,
-            Slider::TextEntryBoxPosition::NoTextBox),
+EnvelopeSegmentComponent::EnvelopeSegmentComponent(String segmentLabel,
+                                                   juce::AudioParameterFloat& timeParameter,
+                                                   juce::AudioParameterFloat& curveParameter)
+    : _segmentName(segmentLabel.toLowerCase().removeCharacters(" "), segmentLabel),
+      _time(Slider::SliderStyle::LinearVertical, Slider::TextEntryBoxPosition::NoTextBox),
       _curve("EnvelopeSegmentCurve") {
   _segmentName.setJustificationType(Justification::horizontallyCentred);
   addAndMakeVisible(_segmentName);
@@ -24,8 +21,7 @@ EnvelopeSegmentComponent::EnvelopeSegmentComponent(
   _curve.addItem("Linear", 1);
   _curve.addItem("Exponential", 2);
   addAndMakeVisible(_curve);
-  _curveAttachment =
-      std::make_unique<ComboBoxAttachment>(curveParameter, _curve);
+  _curveAttachment = std::make_unique<ComboBoxAttachment>(curveParameter, _curve);
 }
 
 void EnvelopeSegmentComponent::resized() {

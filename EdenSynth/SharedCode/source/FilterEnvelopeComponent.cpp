@@ -4,8 +4,7 @@
 ///
 #include "FilterEnvelopeComponent.h"
 
-FilterEnvelopeComponent::FilterEnvelopeComponent(
-    const eden::plugin::ParameterRefs& parameters)
+FilterEnvelopeComponent::FilterEnvelopeComponent(const eden::plugin::ParameterRefs& parameters)
     : _attack{parameters.filterAttackTime, "Attack"},
       _decay{parameters.filterDecayTime, "Decay"},
       _sustain{parameters.filterSustainLevel, "Sustain"},
@@ -21,8 +20,6 @@ void FilterEnvelopeComponent::resized() {
 
   _attack.setBounds(0, 0, segmentWidth, getHeight());
   _decay.setBounds(_attack.getX() + segmentWidth, 0, segmentWidth, getHeight());
-  _sustain.setBounds(_decay.getX() + segmentWidth, 0, segmentWidth,
-                     getHeight());
-  _release.setBounds(_sustain.getX() + segmentWidth, 0, segmentWidth,
-                     getHeight());
+  _sustain.setBounds(_decay.getX() + segmentWidth, 0, segmentWidth, getHeight());
+  _release.setBounds(_sustain.getX() + segmentWidth, 0, segmentWidth, getHeight());
 }

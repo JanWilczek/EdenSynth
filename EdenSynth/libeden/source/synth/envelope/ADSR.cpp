@@ -23,16 +23,11 @@ ADSR::ADSR(float sampleRate, ADSRParameters parameters)
                parameters.releaseTime,
                parameters.sustainLevel,
                0.f) {
-  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Attack),
-                   &_attack);
-  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Decay),
-                   &_decay);
-  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Sustain),
-                   &_sustain);
-  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Release),
-                   &_release);
-  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Silence),
-                   &_silence);
+  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Attack), &_attack);
+  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Decay), &_decay);
+  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Sustain), &_sustain);
+  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Release), &_release);
+  _segments.insert(_segments.begin() + static_cast<int>(ADSRSegments::Silence), &_silence);
 }
 
 void ADSR::keyOn() {
@@ -43,14 +38,12 @@ void ADSR::keyOff() {
   switchToSegment(static_cast<int>(ADSRSegments::Release));
 }
 
-void ADSR::setSegmentTime(ADSRSegments segment,
-                          std::chrono::milliseconds time) {
+void ADSR::setSegmentTime(ADSRSegments segment, std::chrono::milliseconds time) {
   _segments[static_cast<int>(segment)]->setDuration(time);
 }
 
 void ADSR::setSegmentCurve(ADSRSegments segment, EnvelopeSegmentCurve curve) {
-  _segments[static_cast<int>(segment)]->setGainCurve(
-      SegmentGainFactory::createSegmentGain(curve));
+  _segments[static_cast<int>(segment)]->setGainCurve(SegmentGainFactory::createSegmentGain(curve));
 }
 
 void ADSR::setSustainLevel(float sustainLevel) {

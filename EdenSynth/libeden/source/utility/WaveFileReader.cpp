@@ -25,8 +25,7 @@ int WaveFileReader::sampleRate() const noexcept {
 
 int WaveFileReader::getNumSamples() const {
   // Subchunk2Size = NumSamples * NumChannels * BitsPerSample/8
-  return _header.Subchunk2Size * 8 /
-         (_header.NumChannels * _header.BitsPerSample);
+  return _header.Subchunk2Size * 8 / (_header.NumChannels * _header.BitsPerSample);
 }
 
 std::vector<float> WaveFileReader::readSamples() {
@@ -37,8 +36,7 @@ std::vector<float> WaveFileReader::readSamples() {
   int readSample;
   const auto numSamples = getNumSamples();
   for (auto i = 0; i < numSamples; ++i) {
-    _fileStream.read(reinterpret_cast<char*>(&readSample),
-                     _header.BitsPerSample / 8);
+    _fileStream.read(reinterpret_cast<char*>(&readSample), _header.BitsPerSample / 8);
     addSample(readSample);
   }
 
@@ -62,20 +60,20 @@ void WaveFileReader::readHeader() {
 void WaveFileReader::addSample(int sample) {
   switch (_header.BitsPerSample) {
     case 8:
-      _samples.push_back(static_cast<float>(static_cast<double>(sample) /
-                                            std::numeric_limits<char>::max()));
+      _samples.push_back(
+          static_cast<float>(static_cast<double>(sample) / std::numeric_limits<char>::max()));
       break;
     case 16:
-      _samples.push_back(static_cast<float>(static_cast<double>(sample) /
-                                            std::numeric_limits<short>::max()));
+      _samples.push_back(
+          static_cast<float>(static_cast<double>(sample) / std::numeric_limits<short>::max()));
       break;
     case 32:
-      _samples.push_back(static_cast<float>(static_cast<double>(sample) /
-                                            std::numeric_limits<int>::max()));
+      _samples.push_back(
+          static_cast<float>(static_cast<double>(sample) / std::numeric_limits<int>::max()));
       break;
     case 64:
-      _samples.push_back(static_cast<float>(static_cast<double>(sample) /
-                                            std::numeric_limits<long>::max()));
+      _samples.push_back(
+          static_cast<float>(static_cast<double>(sample) / std::numeric_limits<long>::max()));
       break;
     default:
       throw std::runtime_error(
