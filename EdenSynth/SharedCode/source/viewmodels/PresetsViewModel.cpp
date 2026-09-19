@@ -8,7 +8,8 @@
 
 namespace eden::plugin::viewmodels {
 PresetsViewModel::PresetsViewModel(Args&& args)
-    : _presetManager{args.presetManager}, _getPresetsUseCase{std::move(args.getPresetsUseCase)} {
+    : _presetManager{std::addressof(args.presetManager)},
+      _getPresetsUseCase{std::move(args.getPresetsUseCase)} {
   refreshPresetList();
 }
 
@@ -17,7 +18,7 @@ void PresetsViewModel::onSavePresetClicked() {
 }
 
 void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
-  const auto result = _presetManager.saveCurrentPreset(presetName);
+  const auto result = _presetManager->saveCurrentPreset(presetName);
   handleSavingResult(result, presetName);
   _onPresetNameInputDialogVisibilityChangedHandler(Visibility::Gone);
 }
@@ -25,7 +26,7 @@ void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
 void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
   _displayedPresetId = selectedPresetIndex;
   const auto& preset = _presetList.at(getDisplayedPresetId());
-  const auto result = _presetManager.loadPreset(preset);
+  const auto result = _presetManager->loadPreset(preset);
   handleLoadingResult(result);
 }
 
@@ -34,7 +35,7 @@ void PresetsViewModel::setOnPresetListChangedListener(PresetListChangedListener 
 }
 
 void PresetsViewModel::onOverwritePresetClicked(const std::string& presetToOverwriteName) {
-  const auto result = _presetManager.saveOrOverwriteCurrentPreset(presetToOverwriteName);
+  const auto result = _presetManager->saveOrOverwriteCurrentPreset(presetToOverwriteName);
   handleSavingResult(result, presetToOverwriteName);
 }
 
@@ -72,7 +73,7 @@ void PresetsViewModel::handleSavingResult(PresetSavingResult result,
 void PresetsViewModel::refreshPresetList() {
   _presetList.clear();
   constexpr auto requiredFirstElementId = 1;
-  std::ranges::for_each(_presetManager.presets(),
+  std::ranges::for_each(_presetManager->presets(),
                         [this, i = requiredFirstElementId](const auto& preset) mutable {
                           _presetList.insert(std::make_pair(i, preset));
                           i++;

@@ -36,6 +36,8 @@ public:
 
   explicit PresetsViewModel(Args&&);
 
+  PresetsViewModel() = default;
+
   void onSavePresetClicked();
   void onPresetNameGiven(const std::string& presetName);
   void onSelectedPresetChanged(int selectedPresetIndex);
@@ -60,7 +62,7 @@ private:
   void handleSavingResult(PresetSavingResult result, const std::string& presetName);
   void showErrorDialogWithMessage(std::string message);
 
-  PresetManager& _presetManager;
+  PresetManager* _presetManager;  // TODO: Remove
   std::function<std::vector<PresetV2>()> _getPresetsUseCase;
   PresetList _presetList;
   int _displayedPresetId{0};
