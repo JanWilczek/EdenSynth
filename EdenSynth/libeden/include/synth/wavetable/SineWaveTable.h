@@ -17,4 +17,4 @@ const std::vector<float> SineWaveTable = []() {
 
   return result;
 }();
-}
+}  // namespace eden::synth::wavetable

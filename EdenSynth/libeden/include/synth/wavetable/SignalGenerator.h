@@ -30,9 +30,7 @@ public:
   /// <param name="audioChannel">channel to fill in specified range</param>
   /// <param name="startSample">the first index to fill</param>
   /// <param name="samplesToGenerate">number of samples to generate</param>
-  void generateSignal(float* audioChannel,
-                      int startSample,
-                      int samplesToGenerate);
+  void generateSignal(float* audioChannel, int startSample, int samplesToGenerate);
 
   /// <summary>
   /// Stops generating the signal - all subsequent calls to
@@ -67,8 +65,7 @@ public:
   /// </summary>
   /// <param name="oscillatorId"></param>
   /// <param name="source"></param>
-  void setOscillatorSource(OscillatorId oscillatorId,
-                           std::unique_ptr<IOscillatorSource> source);
+  void setOscillatorSource(OscillatorId oscillatorId, std::unique_ptr<IOscillatorSource> source);
 
   /// <summary>
   /// Sets octave transposition of the oscillator with the given id.

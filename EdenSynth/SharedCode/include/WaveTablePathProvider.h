@@ -10,8 +10,7 @@ namespace eden::plugin {
 class WaveTablePathProvider {
 public:
   typedef std::map<std::string, std::filesystem::path> path_container;
-  typedef std::map<std::string, std::filesystem::path>::iterator
-      path_container_iterator;
+  typedef std::map<std::string, std::filesystem::path>::iterator path_container_iterator;
   typedef std::map<std::string, std::filesystem::path>::const_iterator
       path_container_const_iterator;
 

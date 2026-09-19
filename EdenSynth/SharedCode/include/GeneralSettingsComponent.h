@@ -14,17 +14,13 @@ public:
   void paint(Graphics& g) override;
 
 private:
-  Label _pitchBendSemitonesUpLabel{"pitchBendSemitonesUpLabel",
-                                   "Pitch bend up"};
+  Label _pitchBendSemitonesUpLabel{"pitchBendSemitonesUpLabel", "Pitch bend up"};
   Slider _pitchBendSemitonesUp;
-  std::unique_ptr<juce::SliderParameterAttachment>
-      _pitchBendSemitonesUpAttachment;
+  std::unique_ptr<juce::SliderParameterAttachment> _pitchBendSemitonesUpAttachment;
 
-  Label _pitchBendSemitonesDownLabel{"pitchBendSemitonesDownLabel",
-                                     "Pitch bend down"};
+  Label _pitchBendSemitonesDownLabel{"pitchBendSemitonesDownLabel", "Pitch bend down"};
   Slider _pitchBendSemitonesDown;
-  std::unique_ptr<juce::SliderParameterAttachment>
-      _pitchBendSemitonesDownAttachment;
+  std::unique_ptr<juce::SliderParameterAttachment> _pitchBendSemitonesDownAttachment;
 
   Label _a4FrequencyLabel{"a4FrequencyLabel", "A4 frequency"};
   Slider _a4Frequency;

@@ -14,8 +14,7 @@ class Presets {
 public:
   using Container = std::vector<Preset>;
 
-  explicit Presets(std::filesystem::path systemPresetsPath,
-                   std::filesystem::path userPresetsPath);
+  explicit Presets(std::filesystem::path systemPresetsPath, std::filesystem::path userPresetsPath);
 
   [[nodiscard]] const Container& presets();
   [[nodiscard]] bool containsUserPreset(const std::string& presetName);

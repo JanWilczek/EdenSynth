@@ -21,13 +21,7 @@ namespace eden::synth::envelope {
 /// </summary>
 class ADBDR : public Envelope {
 public:
-  enum class ADBDRSegments {
-    Attack = 0,
-    Decay1 = 1,
-    Decay2 = 2,
-    Release = 3,
-    Silence = 4
-  };
+  enum class ADBDRSegments { Attack = 0, Decay1 = 1, Decay2 = 2, Release = 3, Silence = 4 };
 
   ADBDR(float sampleRate, ADBDRParameters parameters);
   ~ADBDR() override = default;

@@ -8,12 +8,10 @@ namespace eden::plugin::viewmodels {
 class PresetsViewModel;
 }
 
-class PresetsComponent : public juce::Component,
-                         public eden::plugin::ErrorDialogListener {
+class PresetsComponent : public juce::Component, public eden::plugin::ErrorDialogListener {
 public:
   explicit PresetsComponent(
-      std::unique_ptr<eden::plugin::viewmodels::PresetsViewModel>
-          presetsViewModel);
+      std::unique_ptr<eden::plugin::viewmodels::PresetsViewModel> presetsViewModel);
 
   void paint(juce::Graphics&) override;
   void resized() override;
@@ -22,8 +20,7 @@ public:
 
 private:
   void refreshPresetList();
-  void onPresetNameInputDialogVisibilityChanged(
-      eden::plugin::Visibility visibility);
+  void onPresetNameInputDialogVisibilityChanged(eden::plugin::Visibility visibility);
   void showPresetNameInputDialog();
   void hidePresetNameInputDialog();
 

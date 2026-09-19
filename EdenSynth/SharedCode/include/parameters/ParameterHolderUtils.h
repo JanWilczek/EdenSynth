@@ -4,15 +4,13 @@
 
 namespace eden::plugin {
 class UpdatingParameterVisitor : public wolfsound::JuceParameterVisitor {
-  [[nodiscard]] decltype(auto) findParameterWithId(
-      const std::string& id) const noexcept {
-    return std::ranges::find_if(
-        _parameters, [&](const ParameterIdAndValue& p) { return p.id == id; });
+  [[nodiscard]] decltype(auto) findParameterWithId(const std::string& id) const noexcept {
+    return std::ranges::find_if(_parameters,
+                                [&](const ParameterIdAndValue& p) { return p.id == id; });
   }
 
 public:
-  explicit UpdatingParameterVisitor(
-      const ParameterIdAndValueContainer& parameters)
+  explicit UpdatingParameterVisitor(const ParameterIdAndValueContainer& parameters)
       : _parameters{parameters} {}
 
   void visit(AudioParameterBool& p) override { visitImpl<bool>(p); }
@@ -22,8 +20,7 @@ public:
   void visit(AudioParameterInt& p) override { visitImpl<int>(p); }
 
   void visit(AudioParameterChoice& parameter) override {
-    const auto it =
-        findParameterWithId(parameter.getParameterID().toStdString());
+    const auto it = findParameterWithId(parameter.getParameterID().toStdString());
     if (it != _parameters.end()) {
       if (const auto* const choiceName = get_if<std::string>(&(it->value))) {
         const auto choiceIndex = parameter.choices.indexOf(*choiceName);
@@ -38,8 +35,7 @@ public:
 private:
   template <typename T>
   void visitImpl(auto& parameter) const {
-    const auto it =
-        findParameterWithId(parameter.getParameterID().toStdString());
+    const auto it = findParameterWithId(parameter.getParameterID().toStdString());
     if (it != _parameters.end()) {
       if (const auto value = get_if<T>(&(it->value))) {
         parameter = *value;
@@ -70,9 +66,7 @@ public:
     visitImpl(parameter, parameter.get());
   }
 
-  void visit(juce::AudioParameterInt& parameter) override {
-    visitImpl(parameter, parameter.get());
-  }
+  void visit(juce::AudioParameterInt& parameter) override { visitImpl(parameter, parameter.get()); }
 
   void visit(juce::AudioParameterChoice& parameter) override {
     visitImpl(parameter, parameter.getCurrentChoiceName().toStdString());
@@ -83,8 +77,7 @@ public:
 private:
   template <class P, class V>
   void visitImpl(const P& parameter, V&& value) {
-    _result.emplace_back(parameter.getParameterID().toStdString(),
-                         std::forward<V>(value));
+    _result.emplace_back(parameter.getParameterID().toStdString(), std::forward<V>(value));
   }
 
   ParameterIdAndValueContainer _result;
@@ -92,8 +85,7 @@ private:
   JUCE_DECLARE_NON_MOVEABLE(ParameterValuesExtractor)
 };
 
-inline ParameterIdAndValueContainer parameterIdsAndValues(
-    wolfsound::JuceParameterHolder& ph) {
+inline ParameterIdAndValueContainer parameterIdsAndValues(wolfsound::JuceParameterHolder& ph) {
   ParameterValuesExtractor visitor;
   ph.accept(visitor);
   return visitor.result();

@@ -13,13 +13,7 @@ public:
   /// <summary>
   /// Type of the message.
   /// </summary>
-  enum class MidiMessageType {
-    NoteOn,
-    NoteOff,
-    Aftertouch,
-    ControlChange,
-    PitchBendChange
-  };
+  enum class MidiMessageType { NoteOn, NoteOff, Aftertouch, ControlChange, PitchBendChange };
 
   /// <summary>
   /// Converts MIDI note number to frequency expressed in Hz.
@@ -27,8 +21,7 @@ public:
   /// <param name="midiNoteNumber"></param>
   /// <param name="frequencyOfA"></param>
   /// <returns>calculated frequency in Hz</returns>
-  static float getMidiNoteInHertz(int midiNoteNumber,
-                                  const float frequencyOfA = 440.0) noexcept;
+  static float getMidiNoteInHertz(int midiNoteNumber, const float frequencyOfA = 440.0) noexcept;
 
   MidiMessage() = default;
 

@@ -15,8 +15,7 @@ namespace eden::synth::wavetable {
 class SynthOscillator {
 public:
   SynthOscillator() = default;
-  SynthOscillator(OscillatorId id,
-                  std::unique_ptr<IOscillatorSource> oscillatorSource);
+  SynthOscillator(OscillatorId id, std::unique_ptr<IOscillatorSource> oscillatorSource);
   SynthOscillator(const SynthOscillator&);
   SynthOscillator(SynthOscillator&&) noexcept;
   SynthOscillator& operator=(const SynthOscillator&);

@@ -25,9 +25,7 @@ public:
   /// <param name="dataToUse">preallocated data</param>
   /// <param name="numChannelsToUse">number of channels to use</param>
   /// <param name="numSamplesToUse">length of buffer to use</param>
-  AudioBuffer(float** dataToUse,
-              int numChannelsToUse,
-              unsigned numSamplesToUse);
+  AudioBuffer(float** dataToUse, int numChannelsToUse, unsigned numSamplesToUse);
 
   AudioBuffer(AudioBuffer&&) noexcept;
   AudioBuffer& operator=(AudioBuffer&&) noexcept;
@@ -74,10 +72,7 @@ public:
   /// <param name="valueToAdd"></param>
   void addSample(int destChannel, unsigned destSample, float valueToAdd);
 
-  void mix(int destChannel,
-           const float* samples,
-           unsigned startSample,
-           unsigned numSamples);
+  void mix(int destChannel, const float* samples, unsigned startSample, unsigned numSamples);
 
   /// <summary>
   /// Fills whole currently used buffer with the given value.

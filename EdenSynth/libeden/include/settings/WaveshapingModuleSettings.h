@@ -21,7 +21,6 @@ public:
   void setAutoMakeUpGain(bool makeUpGainEnabled);
 
 private:
-  std::vector<std::shared_ptr<synth::waveshaping::WaveshapingModule>>
-      _waveshapingModules;
+  std::vector<std::shared_ptr<synth::waveshaping::WaveshapingModule>> _waveshapingModules;
 };
 }  // namespace eden::settings

@@ -17,8 +17,8 @@ public:
   explicit EdenWaveshapingParameters(eden::EdenSynthesiser&);
 
   void updateWaveshapingParameters();
-  std::shared_ptr<WaveshapingTransferFunctionContainer>
-  getTransferFunctionContainer() const noexcept;
+  std::shared_ptr<WaveshapingTransferFunctionContainer> getTransferFunctionContainer()
+      const noexcept;
 
 private:
   eden::EdenSynthesiser& _synthesiser;

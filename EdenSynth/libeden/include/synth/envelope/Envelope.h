@@ -30,9 +30,7 @@ public:
   /// <param name="sample"></param>
   virtual void apply(float& sample);
 
-  virtual void applyInRange(float* samples,
-                            int startSample,
-                            int samplesToApply);
+  virtual void applyInRange(float* samples, int startSample, int samplesToApply);
 
   /// <summary>
   /// Handles note on event - typically starts attack segment.

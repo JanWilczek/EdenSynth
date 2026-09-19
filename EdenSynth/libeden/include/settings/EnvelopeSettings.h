@@ -26,8 +26,7 @@ public:
   /// Registers an envelope for settings' control.
   /// </summary>
   /// <param name="envelope"></param>
-  void registerEnvelope(
-      std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope);
+  void registerEnvelope(std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope);
 
   /// <summary>
   /// Sets sample rate of all registered envelopes.
@@ -39,8 +38,7 @@ public:
   /// Sets envelope parameters of all registered envelopes.
   /// </summary>
   /// <param name="envelopeParameters"></param>
-  void setEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> envelopeParameters);
+  void setEnvelopeParameters(std::shared_ptr<EnvelopeParameters> envelopeParameters);
 
 private:
   /// <summary>
@@ -60,14 +58,12 @@ private:
   /// <summary>
   /// All registered envelopes.
   /// </summary>
-  std::vector<std::shared_ptr<synth::envelope::IEnvelopeHolder>>
-      _envelopeGenerators;
+  std::vector<std::shared_ptr<synth::envelope::IEnvelopeHolder>> _envelopeGenerators;
 
   /// <summary>
   /// Currently set envelope parameters.
   /// </summary>
-  std::variant<ADBDRParameters, ADSRParameters> _currentParameters{
-      ADBDRParameters{}};
+  std::variant<ADBDRParameters, ADSRParameters> _currentParameters{ADBDRParameters{}};
 
   EnvelopeType _currentType{EnvelopeType::ADBDR};
 

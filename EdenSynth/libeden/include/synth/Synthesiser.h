@@ -36,9 +36,7 @@ public:
   /// <param name="bufferToFill"></param>
   /// <param name="midiBuffer"></param>
   /// <param name="numSamples"></param>
-  void processBlock(AudioBuffer& bufferToFill,
-                    MidiBuffer& midiBuffer,
-                    int numSamples);
+  void processBlock(AudioBuffer& bufferToFill, MidiBuffer& midiBuffer, int numSamples);
 
   /// <summary>
   /// Fills the given audio buffer with samples from <paramref
@@ -111,9 +109,7 @@ private:
   /// <param name="outputBuffer"></param>
   /// <param name="startSample"></param>
   /// <param name="samplesToProcess"></param>
-  void renderVoices(AudioBuffer& outputBuffer,
-                    int startSample,
-                    int samplesToProcess);
+  void renderVoices(AudioBuffer& outputBuffer, int startSample, int samplesToProcess);
 
   /// <summary>
   /// Handle note on event.
@@ -121,9 +117,7 @@ private:
   /// <param name="midiChannel"></param>
   /// <param name="midiNoteNumber"></param>
   /// <param name="velocity"></param>
-  void noteOn(const int midiChannel,
-              const int midiNoteNumber,
-              const float velocity);
+  void noteOn(const int midiChannel, const int midiNoteNumber, const float velocity);
 
   /// <summary>
   /// Handle note off event.
@@ -131,9 +125,7 @@ private:
   /// <param name="midiChannel"></param>
   /// <param name="midiNoteNumber"></param>
   /// <param name="velocity"></param>
-  void noteOff(const int midiChannel,
-               const int midiNoteNumber,
-               const float velocity);
+  void noteOff(const int midiChannel, const int midiNoteNumber, const float velocity);
 
   /// <summary>
   /// Handles changes of value of the pitch bend wheel.

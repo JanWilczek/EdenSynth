@@ -11,8 +11,7 @@
 namespace eden::plugin {
 class EdenSynthAudioProcessor : public juce::AudioProcessor {
 public:
-  explicit EdenSynthAudioProcessor(
-      wolfsound::JuceParameterHolder::Builder parameterBuilder = {});
+  explicit EdenSynthAudioProcessor(wolfsound::JuceParameterHolder::Builder parameterBuilder = {});
 
   void prepareToPlay(double sampleRate, int samplesPerBlock) override;
   void releaseResources() override;

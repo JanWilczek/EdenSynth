@@ -16,13 +16,7 @@ struct ADSRParameters;
 namespace eden::synth::envelope {
 class ADSR : public Envelope {
 public:
-  enum class ADSRSegments {
-    Attack = 0,
-    Decay = 1,
-    Sustain = 2,
-    Release = 3,
-    Silence = 4
-  };
+  enum class ADSRSegments { Attack = 0, Decay = 1, Sustain = 2, Release = 3, Silence = 4 };
 
   ADSR(float sampleRate, ADSRParameters parameters);
   ~ADSR() override = default;

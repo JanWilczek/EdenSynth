@@ -29,9 +29,7 @@ public:
   /// <param name="audioChannel"></param>
   /// <param name="startSample"></param>
   /// <param name="samplesToProcess"></param>
-  void process(float* audioChannel,
-               int startSample,
-               int samplesToProcess) override;
+  void process(float* audioChannel, int startSample, int samplesToProcess) override;
 
   /// <summary>
   /// Signal the key on event.

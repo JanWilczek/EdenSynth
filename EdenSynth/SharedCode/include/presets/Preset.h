@@ -37,8 +37,7 @@ struct PresetData {
 // serialization
 template <>
 struct juce::SerialisationTraits<eden::plugin::PresetMetadata> {
-  static constexpr auto marshallingVersion =
-      eden::plugin::PresetMetadata::currentPresetVersion;
+  static constexpr auto marshallingVersion = eden::plugin::PresetMetadata::currentPresetVersion;
 
   template <class Archive, class T>
   static void serialise(Archive& archive, T& metadata) {
@@ -107,8 +106,7 @@ namespace eden::plugin {
 class PresetV2 {
 public:
   explicit PresetV2(PresetData data)
-      : _metadata{std::move(data.metadata)},
-        _parameters{std::move(data.parameters)} {}
+      : _metadata{std::move(data.metadata)}, _parameters{std::move(data.parameters)} {}
 
   PresetV2(PresetMetadata metadata, ParameterIdAndValueContainer parameters)
       : _metadata{std::move(metadata)}, _parameters{std::move(parameters)} {}
@@ -125,17 +123,14 @@ public:
     return {.metadata = _metadata, .parameters = _parameters};
   }
 
-  [[nodiscard]] const ParameterIdAndValueContainer& parameters()
-      const noexcept {
+  [[nodiscard]] const ParameterIdAndValueContainer& parameters() const noexcept {
     return _parameters;
   }
 
   [[nodiscard]] const std::string& name() const { return _metadata.name; }
   [[nodiscard]] bool isFactory() const noexcept { return _metadata.isFactory; }
   [[nodiscard]] const PresetId& id() const noexcept { return _metadata.id; }
-  [[nodiscard]] const PresetMetadata& metadata() const noexcept {
-    return _metadata;
-  }
+  [[nodiscard]] const PresetMetadata& metadata() const noexcept { return _metadata; }
 
 private:
   PresetMetadata _metadata;

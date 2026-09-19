@@ -13,9 +13,8 @@ class WaveTablePathProvider;
 
 class OscillatorsComponent : public Component {
 public:
-  OscillatorsComponent(
-      const eden::plugin::OscillatorParametersContainer& parameters,
-      const eden::plugin::WaveTablePathProvider& pathProvider);
+  OscillatorsComponent(const eden::plugin::OscillatorParametersContainer& parameters,
+                       const eden::plugin::WaveTablePathProvider& pathProvider);
 
   void paint(Graphics& g) override;
   void resized() override;

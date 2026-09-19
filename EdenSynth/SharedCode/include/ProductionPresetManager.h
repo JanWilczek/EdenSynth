@@ -19,8 +19,7 @@ namespace eden::plugin {
 class ProductionPresetManager : public PresetManager {
 public:
   using GetSerializedState = std::function<wolfsound::SerializedParameters()>;
-  using SetSerializedState =
-      std::function<void(const wolfsound::SerializedParameters&)>;
+  using SetSerializedState = std::function<void(const wolfsound::SerializedParameters&)>;
 
   struct Args {
     /// <summary>
@@ -50,12 +49,9 @@ public:
 
   explicit ProductionPresetManager(Args&&);
 
-  [[nodiscard]] PresetSavingResult saveCurrentPreset(
-      const std::string& name) override;
-  [[nodiscard]] PresetSavingResult saveOrOverwriteCurrentPreset(
-      const std::string& name) override;
-  [[nodiscard]] PresetLoadingResult loadPreset(
-      const eden::plugin::Preset& preset) override;
+  [[nodiscard]] PresetSavingResult saveCurrentPreset(const std::string& name) override;
+  [[nodiscard]] PresetSavingResult saveOrOverwriteCurrentPreset(const std::string& name) override;
+  [[nodiscard]] PresetLoadingResult loadPreset(const eden::plugin::Preset& preset) override;
   [[nodiscard]] const eden::plugin::Presets::Container& presets() override;
 
 private:

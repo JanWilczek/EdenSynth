@@ -21,7 +21,6 @@ public:
   /// <param name="segmentCurve"></param>
   /// <returns>pointer to a concrete ISegmentGain object - e.g. to a LinearGain
   /// object when <paramref name="segmentCurve"/> is linear</returns>
-  static std::unique_ptr<ISegmentGain> createSegmentGain(
-      EnvelopeSegmentCurve segmentCurve);
+  static std::unique_ptr<ISegmentGain> createSegmentGain(EnvelopeSegmentCurve segmentCurve);
 };
 }  // namespace eden::synth::envelope

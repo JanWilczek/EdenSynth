@@ -79,8 +79,7 @@ public:
   /// generator in settings.
   /// </summary>
   /// <param name="signalGenerator"></param>
-  void registerSignalGenerator(
-      std::shared_ptr<synth::wavetable::SignalGenerator> signalGenerator);
+  void registerSignalGenerator(std::shared_ptr<synth::wavetable::SignalGenerator> signalGenerator);
 
   /// <summary>
   /// Registers a SubtractiveModule. Each voice should register its subtractive
@@ -103,8 +102,7 @@ public:
   /// settings.
   /// </summary>
   /// <param name="envelope"></param>
-  void registerEnvelope(
-      std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope);
+  void registerEnvelope(std::shared_ptr<synth::envelope::IEnvelopeHolder> envelope);
 
   /// <summary>
   /// Creates and registers a realtime oscillator source.
@@ -147,8 +145,7 @@ public:
   /// </summary>
   /// <param name="oscillatorId"></param>
   /// <param name="sourceId"></param>
-  void setOscillatorSource(OscillatorId oscillatorId,
-                           OscillatorSourceId sourceId);
+  void setOscillatorSource(OscillatorId oscillatorId, OscillatorSourceId sourceId);
 
   /// <summary>
   /// Sets octave transposition of the given oscillator. E.g. -1 means that the
@@ -230,8 +227,7 @@ public:
   /// </summary>
   /// <param name="filterEnvelopeParameters">parameters of the filter's envelope
   /// to set - <c>ADSRParameters</c> struct instance for example</param>
-  void setFilterEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
+  void setFilterEnvelopeParameters(std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
 
   void setWaveshapingTransferFunction(std::vector<float> transferFunction);
 
@@ -243,8 +239,7 @@ public:
   /// argument represents.
   /// </summary>
   /// <param name="envelopeParameters"></param>
-  void setEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> envelopeParameters);
+  void setEnvelopeParameters(std::shared_ptr<EnvelopeParameters> envelopeParameters);
 
 private:
   /// <summary>

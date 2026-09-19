@@ -31,15 +31,14 @@ public:
   /// </summary>
   /// <param name="juceMidiBuffer">buffer to get messages from</param>
   /// <param name="edenMidiBuffer">buffer to pass messages to</param>
-  static eden::MidiBuffer convertToEdenMidi(
-      const juce::MidiBuffer& juceMidiBuffer);
+  static eden::MidiBuffer convertToEdenMidi(const juce::MidiBuffer& juceMidiBuffer);
 
   void updateEdenParameters();
   const ParameterRefs& parameterRefs();
 
   const WaveTablePathProvider& getPathProvider() const;
-  std::shared_ptr<WaveshapingTransferFunctionContainer>
-  getWaveshapingTransferFunction() const noexcept;
+  std::shared_ptr<WaveshapingTransferFunctionContainer> getWaveshapingTransferFunction()
+      const noexcept;
 
 private:
   eden::EdenSynthesiser& _synthesiser;

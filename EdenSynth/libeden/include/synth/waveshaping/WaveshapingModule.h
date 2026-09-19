@@ -11,9 +11,7 @@ class WaveshapingModule : public IMonoModule {
 public:
   ~WaveshapingModule() override = default;
 
-  void process(float* audioChannel,
-               int startSample,
-               int samplesToProcess) override;
+  void process(float* audioChannel, int startSample, int samplesToProcess) override;
 
   void setTransferFunction(std::vector<float> transferFunction);
 

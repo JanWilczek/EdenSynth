@@ -76,8 +76,7 @@ private:
   /// <summary>
   /// Subtractive modules registered for settings' updates.
   /// </summary>
-  std::vector<std::shared_ptr<synth::subtractive::SubtractiveModule>>
-      _subtractiveModules;
+  std::vector<std::shared_ptr<synth::subtractive::SubtractiveModule>> _subtractiveModules;
   float _cutoff = 100.f;
   float _resonance = 0.f;
   float _contourAmount = 0.f;

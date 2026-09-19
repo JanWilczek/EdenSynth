@@ -14,7 +14,6 @@ class LinearInterpolator : public IInterpolator {
 public:
   ~LinearInterpolator() override;
 
-  float interpolate(const std::vector<float>& discreteValues,
-                    float index) override;
+  float interpolate(const std::vector<float>& discreteValues, float index) override;
 };
 }  // namespace eden::interpolation

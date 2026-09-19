@@ -9,8 +9,7 @@
 
 class FilterEnvelopeComponent : public Component {
 public:
-  explicit FilterEnvelopeComponent(
-      const eden::plugin::ParameterRefs& parameters);
+  explicit FilterEnvelopeComponent(const eden::plugin::ParameterRefs& parameters);
 
   void resized() override;
 

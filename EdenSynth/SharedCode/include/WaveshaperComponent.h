@@ -15,8 +15,7 @@ class WaveshaperComponent : public Component,
 public:
   WaveshaperComponent(
       const eden::plugin::ParameterRefs& parameters,
-      std::shared_ptr<eden::plugin::WaveshapingTransferFunctionContainer>
-          transferFunction);
+      std::shared_ptr<eden::plugin::WaveshapingTransferFunctionContainer> transferFunction);
 
   void paint(Graphics& g) override;
   void resized() override;
@@ -33,16 +32,14 @@ private:
   };
 
   void setTransferFunction();
-  static std::vector<float> generateCurve(
-      AvailableCurves curveName,
-      unsigned length,
-      float spread,
-      unsigned long chebyshevPolynomialOrder);
+  static std::vector<float> generateCurve(AvailableCurves curveName,
+                                          unsigned length,
+                                          float spread,
+                                          unsigned long chebyshevPolynomialOrder);
 
   void timerCallback() override;
 
-  std::shared_ptr<eden::plugin::WaveshapingTransferFunctionContainer>
-      _transferFunction;
+  std::shared_ptr<eden::plugin::WaveshapingTransferFunctionContainer> _transferFunction;
 
   WaveshapingCanvas _canvas;
 
@@ -55,7 +52,6 @@ private:
   juce::AudioParameterInt& _chebyshevPolynomialOrderParameter;
 
   Label _spreadLabel{"spreadlabel", "Spread"};
-  Slider _spread{Slider::SliderStyle::LinearVertical,
-                 Slider::TextEntryBoxPosition::NoTextBox};
+  Slider _spread{Slider::SliderStyle::LinearVertical, Slider::TextEntryBoxPosition::NoTextBox};
   juce::AudioParameterFloat& _spreadValueParameter;
 };

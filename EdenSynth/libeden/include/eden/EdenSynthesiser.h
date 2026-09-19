@@ -78,8 +78,7 @@ public:
   /// </summary>
   /// <param name="generatorName">name of the generator to base this source
   /// on</param> <returns>handle to the source</returns>
-  std::unique_ptr<OscillatorSource> createRealtimeOscillatorSource(
-      WaveformGenerator generatorName);
+  std::unique_ptr<OscillatorSource> createRealtimeOscillatorSource(WaveformGenerator generatorName);
 
   /// <summary>
   /// Creates an oscillator source which generates samples by interpolating
@@ -87,8 +86,7 @@ public:
   /// </summary>
   /// <param name="waveTable">one cycle of a waveform to be replayed</param>
   /// <returns>handle to the source</returns>
-  std::unique_ptr<OscillatorSource> createWaveTableOscillatorSource(
-      std::vector<float> waveTable);
+  std::unique_ptr<OscillatorSource> createWaveTableOscillatorSource(std::vector<float> waveTable);
 
   /// <summary>
   /// Creates an oscillator source which generates samples by interpolating
@@ -146,8 +144,7 @@ public:
   /// </summary>
   /// <param name="filterEnvelopeParameters">parameters of the filter's envelope
   /// to set - <c>ADSRParameters</c> struct instance for example</param>
-  void setFilterEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
+  void setFilterEnvelopeParameters(std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
 
   void setWaveshapingTransferFunction(std::vector<float> transferFunction);
 
@@ -159,8 +156,7 @@ public:
   /// </summary>
   /// <param name="envelopeParameters">parameters of the envelope to set -
   /// <c>ADBDRParameters</c> struct instance for example</param>
-  void setEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> envelopeParameters);
+  void setEnvelopeParameters(std::shared_ptr<EnvelopeParameters> envelopeParameters);
 
 private:
   /// <summary>

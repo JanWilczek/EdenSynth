@@ -8,13 +8,7 @@ namespace eden {
 /// <summary>
 /// Currently available realtime generators.
 /// </summary>
-enum class WaveformGenerator {
-  SawtoothRampUp,
-  Square,
-  Triangle,
-  Sine,
-  WhiteNoise
-};
+enum class WaveformGenerator { SawtoothRampUp, Square, Triangle, Sine, WhiteNoise };
 
 /// <summary>
 /// Global identifier of an oscillator.

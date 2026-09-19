@@ -14,8 +14,7 @@ class Settings;
 
 class OscillatorImpl {
 public:
-  OscillatorImpl(settings::Settings& settings,
-                 std::unique_ptr<OscillatorSource> source);
+  OscillatorImpl(settings::Settings& settings, std::unique_ptr<OscillatorSource> source);
   ~OscillatorImpl();
 
   OscillatorId getId() const noexcept;

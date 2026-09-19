@@ -16,8 +16,7 @@ class Waveform {
 public:
   /// <param name="waveTable">discrete values to interpolate from</param>
   /// <param name="interpolator">interpolation method to use</param>
-  Waveform(WaveTable waveTable,
-           std::shared_ptr<interpolation::IInterpolator> interpolator);
+  Waveform(WaveTable waveTable, std::shared_ptr<interpolation::IInterpolator> interpolator);
   Waveform(const Waveform&);
 
   /// <param name="phase"></param>
@@ -31,8 +30,7 @@ public:
 
   /// <param name="interpolator">interpolation method to use - linear,
   /// polynomial, spline etc.</param>
-  void setInterpolator(
-      std::shared_ptr<interpolation::IInterpolator> interpolator);
+  void setInterpolator(std::shared_ptr<interpolation::IInterpolator> interpolator);
 
 private:
   /// <summary>

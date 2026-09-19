@@ -22,8 +22,7 @@ public:
   /// <param name="discreteValues"></param>
   /// <param name="index"></param>
   /// <returns>approximated value</returns>
-  virtual float interpolate(const std::vector<float>& discreteValues,
-                            float index) = 0;
+  virtual float interpolate(const std::vector<float>& discreteValues, float index) = 0;
 };
 
 inline IInterpolator::~IInterpolator() {}

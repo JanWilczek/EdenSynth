@@ -7,8 +7,7 @@
 
 class WaveshapingCanvas : public Component {
 public:
-  std::function<void(std::vector<float>)> OnTransferFunctionChanged =
-      [](std::vector<float>) {};
+  std::function<void(std::vector<float>)> OnTransferFunctionChanged = [](std::vector<float>) {};
 
   void paint(Graphics& g) override;
 

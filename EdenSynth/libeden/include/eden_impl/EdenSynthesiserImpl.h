@@ -37,11 +37,9 @@ public:
 
   void setPitchBendRange(std::pair<int, int> transposeDownTransposeUp);
 
-  std::unique_ptr<OscillatorSource> createRealtimeOscillatorSource(
-      WaveformGenerator generatorName);
+  std::unique_ptr<OscillatorSource> createRealtimeOscillatorSource(WaveformGenerator generatorName);
 
-  std::unique_ptr<OscillatorSource> createWaveTableOscillatorSource(
-      std::vector<float> waveTable);
+  std::unique_ptr<OscillatorSource> createWaveTableOscillatorSource(std::vector<float> waveTable);
 
   std::unique_ptr<OscillatorSource> createWaveTableOscillatorSource(
       std::filesystem::path pathToWaveFile);
@@ -57,15 +55,13 @@ public:
 
   void setPassbandAttenuation(PassbandAttenuation passbandAttenuation);
 
-  void setFilterEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
+  void setFilterEnvelopeParameters(std::shared_ptr<EnvelopeParameters> filterEnvelopeParameters);
 
   void setWaveshapingTransferFunction(std::vector<float> transferFunction);
 
   void setWaveshapingAutoMakeUpGain(bool makeUpGainEnabled);
 
-  void setEnvelopeParameters(
-      std::shared_ptr<EnvelopeParameters> envelopeParameters);
+  void setEnvelopeParameters(std::shared_ptr<EnvelopeParameters> envelopeParameters);
 
 private:
   /// <summary>

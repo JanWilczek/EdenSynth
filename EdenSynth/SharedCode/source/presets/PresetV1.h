@@ -17,9 +17,7 @@ public:
 
   [[nodiscard]] bool isFactory() const noexcept { return _isFactory; }
 
-  [[nodiscard]] const std::filesystem::path& absolutePath() const noexcept {
-    return _absolutePath;
-  }
+  [[nodiscard]] const std::filesystem::path& absolutePath() const noexcept { return _absolutePath; }
 
 private:
   std::string _name;

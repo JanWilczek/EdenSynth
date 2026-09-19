@@ -25,8 +25,7 @@ public:
   /// Registers given <paramref name="signalGenerator"/> for control.
   /// </summary>
   /// <param name="signalGenerator"></param>
-  void registerSignalGenerator(
-      std::shared_ptr<synth::wavetable::SignalGenerator> signalGenerator);
+  void registerSignalGenerator(std::shared_ptr<synth::wavetable::SignalGenerator> signalGenerator);
 
   /// <summary>
   /// Sets sample rate of all registered generators.
@@ -41,8 +40,7 @@ public:
   /// <param name="sampleRate"></param>
   /// <param name="generatorName"></param>
   /// <returns>unique id of the created source</returns>
-  OscillatorSourceId createGeneratorSource(float sampleRate,
-                                           WaveformGenerator generatorName);
+  OscillatorSourceId createGeneratorSource(float sampleRate, WaveformGenerator generatorName);
 
   /// <summary>
   /// Creates a new wavetable oscillator source with a unique id.
@@ -52,8 +50,7 @@ public:
   /// <param name="sampleRate"></param>
   /// <param name="waveTable"></param>
   /// <returns>unique id of the created source</returns>
-  OscillatorSourceId createWaveTableSource(float sampleRate,
-                                           std::vector<float> waveTable);
+  OscillatorSourceId createWaveTableSource(float sampleRate, std::vector<float> waveTable);
 
   /// <summary>
   /// Removes oscillator source with the given <paramref name="sourceId"/>.
@@ -82,8 +79,7 @@ public:
   /// </summary>
   /// <param name="oscillatorId">id of the oscillator to set the source
   /// of</param> <param name="sourceId">id of the source to set</param>
-  void setOscillatorSource(OscillatorId oscillatorId,
-                           OscillatorSourceId sourceId);
+  void setOscillatorSource(OscillatorId oscillatorId, OscillatorSourceId sourceId);
 
   /// <summary>
   /// Sets octave transposition of the oscillator with the given id.
@@ -125,8 +121,7 @@ private:
   /// <summary>
   /// Registered signal generators.
   /// </summary>
-  std::vector<std::shared_ptr<synth::wavetable::SignalGenerator>>
-      _signalGenerators;
+  std::vector<std::shared_ptr<synth::wavetable::SignalGenerator>> _signalGenerators;
 
   /// <summary>
   /// Each new oscillator source creation will assign this value as the source's
@@ -137,8 +132,7 @@ private:
   /// <summary>
   /// All created oscillator sources.
   /// </summary>
-  std::map<OscillatorSourceId,
-           std::unique_ptr<synth::wavetable::IOscillatorSource>>
+  std::map<OscillatorSourceId, std::unique_ptr<synth::wavetable::IOscillatorSource>>
       _oscillatorSources;
 
   /// <summary>

@@ -8,8 +8,7 @@ namespace eden::plugin::parameter_id {
 EDEN_MACRO_MAKE_PARAMETER(waveshaperSpreadValue, "waveshaper.spread.value")
 EDEN_MACRO_MAKE_PARAMETER(waveshaperSpreadSeed, "waveshaper.spread.seed")
 EDEN_MACRO_MAKE_PARAMETER(waveshaperCurve, "waveshaper.curve")
-EDEN_MACRO_MAKE_PARAMETER(waveshaperChebyshevPolynomialOrder,
-                          "waveshaper.cheb.order")
+EDEN_MACRO_MAKE_PARAMETER(waveshaperChebyshevPolynomialOrder, "waveshaper.cheb.order")
 
 #undef EDEN_MAKE_PARAMETER
 }  // namespace eden::plugin::parameter_id

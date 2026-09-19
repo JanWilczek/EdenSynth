@@ -19,8 +19,7 @@ public:
                       WaveTablePathProvider pathProvider,
                       unsigned numOscillators);
 
-  void updateOscillatorParameters(
-      const eden::plugin::OscillatorParametersContainer& parameters);
+  void updateOscillatorParameters(const eden::plugin::OscillatorParametersContainer& parameters);
 
   const WaveTablePathProvider& getPathProvider() const;
 

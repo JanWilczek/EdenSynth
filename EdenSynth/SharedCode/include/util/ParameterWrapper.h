@@ -16,9 +16,8 @@ public:
 
 private:
   template <typename... Args>
-  static ParameterT* createAndAddParameter(
-      juce::AudioProcessorValueTreeState& apvts,
-      Args... args) {
+  static ParameterT* createAndAddParameter(juce::AudioProcessorValueTreeState& apvts,
+                                           Args... args) {
     auto parameter = std::make_unique<ParameterT>(std::forward<Args>(args)...);
     auto* ptr = parameter.get();
     apvts.createAndAddParameter(std::move(parameter));

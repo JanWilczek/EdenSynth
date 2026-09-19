@@ -10,6 +10,5 @@ enum class PresetSavingError {
   InvalidPresetName
 };
 
-using PresetSavingResult =
-    std::expected<PresetSavingSuccess, PresetSavingError>;
+using PresetSavingResult = std::expected<PresetSavingSuccess, PresetSavingError>;
 }  // namespace eden::plugin
