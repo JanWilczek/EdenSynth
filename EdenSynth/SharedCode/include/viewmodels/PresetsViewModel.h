@@ -11,6 +11,7 @@
 #include "Visibility.h"
 #include "../source/presets/PresetV1.h"
 #include "presets/Preset.h"
+#include "util/LiveObservableProperty.hpp"
 
 namespace eden::plugin {
 class PresetManager;
@@ -54,6 +55,8 @@ public:
   }
   void onPresetNameInputDialogCancelClicked();
   void onOverwritePresetClicked(const std::string& presetToOverwriteName);
+
+  LIVE_OBSERVABLE_PROPERTY(presetNameInputDialogVisibility, Visibility)
 
 private:
   void refreshPresetList();
