@@ -162,6 +162,7 @@ User presets folder:
 - [ ] There is no GUI control for waveshaping module's "auto make-up gain" parameter
 - [ ] Add logging
 - [ ] Improve the `EDEN_ASSERT()`
+- [ ] Update to JUCE 9
 
 ## Migration to CMake
 
@@ -182,6 +183,7 @@ JUCE Assertion failure in juce_LeakedObjectDetector.h:104
 *** Leaked objects detected: 1 instance(s) of class StringArray
 JUCE Assertion failure in juce_LeakedObjectDetector.h:104
 ```
+
 
 
 ## New UI Design
