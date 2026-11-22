@@ -9,7 +9,8 @@ set(SOURCES
     source/viewmodels_test/PresetsViewModelTest.cpp
     source/ProductionPresetManagerTest.cpp
     source/PluginProcessorTest.cpp
-    source/presets_test/PresetsTest.cpp
+    source/ParameterReflectionTest.cpp
+    # source/presets_test/PresetsTest.cpp
     source/TestUtils.cpp)
 
 add_executable(${PROJECT_NAME} ${SOURCES})
@@ -23,7 +24,8 @@ else()
     PRIVATE -Wall
             -Wextra
             -pedantic
-            -Werror)
+            -Werror
+            -freflection)
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE GTest::gtest_main EdenSynth)

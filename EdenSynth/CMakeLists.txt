@@ -4,7 +4,7 @@ project(eden)
 
 enable_testing()
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 
 add_subdirectory(libeden)
 add_subdirectory(libeden_test)
