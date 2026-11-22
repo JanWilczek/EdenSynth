@@ -97,7 +97,7 @@ private:
 class PluginProcessorWithPresets : public wolfsound::TestAudioProcessorBase,
                                    public ProcessorWithPresets {
 public:
-  explicit PluginProcessorWithPresets(
+  PluginProcessorWithPresets(
       std::unique_ptr<PresetRepository> presetRepository,
       wolfsound::JuceParameterHolder::Builder builder = {})
       : ProcessorWithPresets(std::move(presetRepository)),
@@ -443,7 +443,8 @@ TEST(Presets, CanLoadPreset) {
   processor.intParam = 5;
   processor.choiceParam = 0;
 
-  processor.savePreset(PresetMetadata{.name = "min", .id = "foo", .isFactory = false});
+  processor.savePreset(
+      PresetMetadata{.name = "min", .id = "foo", .isFactory = false});
 
   processor.floatParam = 10.f;
   processor.boolParam = true;
