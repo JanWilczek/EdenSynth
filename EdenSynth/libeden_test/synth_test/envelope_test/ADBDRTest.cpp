@@ -6,6 +6,7 @@
 #include "eden/EnvelopeParameters.h"
 #include "synth/envelope/ADBDR.h"
 #include "utility/TimeSampleConverter.h"
+#include <cmath>
 
 namespace libeden_test {
 using ms = std::chrono::milliseconds;

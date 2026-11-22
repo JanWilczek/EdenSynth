@@ -131,6 +131,8 @@ add_library(libeden STATIC ${SOURCES})
 
 target_include_directories(libeden PUBLIC include)
 
+set_target_properties(libeden PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
 if(MSVC)
   target_compile_options(libeden PRIVATE /W3 /WX /sdl)
 endif()

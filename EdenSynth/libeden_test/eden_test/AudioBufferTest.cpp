@@ -4,6 +4,7 @@
 ///
 
 #include "eden/AudioBuffer.h"
+#include <cmath>
 
 namespace libeden_test {
 TEST(AudioBufferTest, PassMemoryBlock) {
