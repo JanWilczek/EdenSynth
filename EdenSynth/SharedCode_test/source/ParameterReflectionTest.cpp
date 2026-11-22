@@ -4,6 +4,13 @@
 #include <meta>
 
 namespace {
+template <typename T>
+struct ParameterValueExtractor {
+  eden::plugin::ParameterValue extract(const T& parameter) {
+    return parameter.get();
+  }
+};
+
 /** @brief transform parameter references in the argument to parameter IDs and
  * values */
 template <typename T>
@@ -13,7 +20,19 @@ eden::plugin::ParameterIdAndValueContainer parameterIdsAndValues(
 
   template for (constexpr auto member :
                 std::define_static_array(std::meta::members_of(
-                    ^^T, std::meta::access_context::current()))) {}
+                    ^^T, std::meta::access_context::current()))) {
+    if constexpr (std::meta::is_base_of_type(^^juce::AudioProcessorParameter,
+                                             std::meta::type_of(member))) {
+      result.emplace_back(
+          parameterHolder.[:member:]
+              .getParameterID()
+              .toStdString(),
+              ParameterValueExtractor<
+                  typename[:std::meta::remove_reference(std::meta::type_of(
+                                member)):]>::extract(parameterHolder
+                                                         .[:member:]));
+    }
+  }
 
   return result;
 }
