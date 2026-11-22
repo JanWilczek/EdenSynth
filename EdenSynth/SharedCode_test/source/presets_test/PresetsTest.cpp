@@ -424,6 +424,7 @@ TEST(Presets, CanSavePreset) {
 
   processor.savePreset(PresetMetadata{
       .name = "default",
+      .id = "foo",
       .isFactory = false,
   });
 
@@ -442,7 +443,7 @@ TEST(Presets, CanLoadPreset) {
   processor.intParam = 5;
   processor.choiceParam = 0;
 
-  processor.savePreset(PresetMetadata{.name = "min", .isFactory = false});
+  processor.savePreset(PresetMetadata{.name = "min", .id = "foo", .isFactory = false});
 
   processor.floatParam = 10.f;
   processor.boolParam = true;
@@ -472,7 +473,7 @@ TEST(Presets, CannotLoadNonexistingPreset) {
   processor.intParam = 5;
   processor.choiceParam = 0;
 
-  processor.loadPreset(PresetV2{PresetMetadata{}, {}});
+  processor.loadPreset(PresetV2{PresetMetadata{.name = "", .id = ""}, {}});
 
   EXPECT_FLOAT_EQ(1.f, processor.floatParam.get());
   EXPECT_FALSE(processor.boolParam.get());
@@ -516,14 +517,16 @@ TEST(ProductionPresetsRepository, ScansUserAndFactoryPresetsUponStart) {
   auto userPresetsDataSource = std::make_unique<FakeUserPresetsDataSource>();
   userPresetsDataSource->presetsToReturn.emplace_back(
       PresetMetadata{
-          .isFactory = false,
+          .name = "",
           .id = "user-preset-1",
+          .isFactory = false,
       },
       ParameterIdAndValueContainer{});
   userPresetsDataSource->presetsToReturn.emplace_back(
       PresetMetadata{
-          .isFactory = false,
+          .name = "",
           .id = "user-preset-2",
+          .isFactory = false,
       },
       ParameterIdAndValueContainer{});
   ProductionPresetsRepository testee{factoryPresetsDataSource,
@@ -547,8 +550,9 @@ TEST(ProductionPresetsRepository, SavesAndLoadsNewPreset) {
 
   testee.savePreset(
       PresetV2{PresetMetadata{
-                   .isFactory = false,
+                   .name = "",
                    .id = "user-preset-1",
+                   .isFactory = false,
                },
                ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}});
 
@@ -563,8 +567,8 @@ TEST(ProductionPresetsRepository, UpdatesAndLoadsExistingPreset) {
   auto userPreset =
       PresetV2{PresetMetadata{
                    .name = "User Preset 1",
-                   .isFactory = false,
                    .id = "user-preset-1",
+                   .isFactory = false,
                },
                ParameterIdAndValueContainer{{.id = "parameter1", .value = 0}}};
   userPresetsDataSource->presetsToReturn.push_back(userPreset);
@@ -595,8 +599,8 @@ TEST(FileUserPresetsDataSource, SavesAndLoadsPresetsToDisk) {
 
   const PresetV2 presetToSave{PresetMetadata{
                                   .name = "User Preset 1",
-                                  .isFactory = false,
                                   .id = "user-preset-1",
+                                  .isFactory = false,
                               },
                               {{.id = "param1", .value = 10}}};
   {
@@ -630,8 +634,8 @@ TEST(FileUserPresetsDataSource, DeletesExistingPresetFromDisk) {
 
   const PresetV2 presetToSave{PresetMetadata{
                                   .name = "User Preset 1",
-                                  .isFactory = false,
                                   .id = "user-preset-1",
+                                  .isFactory = false,
                               },
                               {{.id = "param1", .value = 10}}};
   {
