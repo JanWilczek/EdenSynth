@@ -2,6 +2,7 @@
 #include <wolfsound/test/wolfsound_TestAudioProcessorBase.hpp>
 #include "presets/Preset.h"
 #include <meta>
+#include <print>
 
 namespace {
 template <typename T>
@@ -21,7 +22,8 @@ eden::plugin::ParameterIdAndValueContainer parameterIdsAndValues(
   template for (constexpr auto member :
                 std::define_static_array(std::meta::members_of(
                     ^^T, std::meta::access_context::current()))) {
-    if constexpr (std::meta::is_base_of_type(^^juce::AudioProcessorParameter,
+    if constexpr (std::meta::is_mutable_member(member) &&
+                  std::meta::is_base_of_type(^^juce::AudioProcessorParameter,
                                              std::meta::type_of(member))) {
       result.emplace_back(
           parameterHolder.[:member:]
@@ -73,6 +75,33 @@ public:
             juce::StringArray{"choice 0", "choice 1", "choice 2"},
             1)} {}
 
+  void getStateInformation(MemoryBlock& destData) override {
+    const auto parameters = parameterIdsAndValues(*this);
+    const auto serializedParameters = juce::ToVar::convert(parameters);
+    if (serializedParameters.has_value()) {
+      std::println("{}",
+                   juce::JSON::toString(*serializedParameters).toStdString());
+      juce::MemoryOutputStream memory{destData, true};
+      juce::JSON::writeToStream(memory, serializedParameters.value());
+    }
+  }
+
+  void setStateInformation(const void* data, int sizeInBytes) override {
+    juce::MemoryInputStream inputStream{data, static_cast<size_t>(sizeInBytes),
+                                        false};
+    const auto deserializedParameters = juce::JSON::parse(inputStream);
+    const auto parameters =
+        juce::FromVar::convert<eden::plugin::ParameterIdAndValueContainer>(
+            deserializedParameters.hasProperty("parameters")
+                ? deserializedParameters["parameters"]
+                : deserializedParameters);
+    std::println("{}",
+                 juce::JSON::toString(deserializedParameters).toStdString());
+    if (parameters.has_value()) {
+      // update(*, parameters.value());
+    }
+  }
+
   juce::AudioParameterFloat& floatParam;
   juce::AudioParameterBool& boolParam;
   juce::AudioParameterInt& intParam;
@@ -80,37 +109,32 @@ public:
 };
 }  // namespace
 
-TEST(PluginProcessor, SetStateInformationRestoresStateCorrectly) {
-  std::unique_ptr<juce::AudioProcessor> audioProcessor =
-      std::make_unique<PluginProcessorWithReflectedParameters>();
-  const auto& parameters = audioProcessor->getParameters();
-
-  // set parameters to random values and save them
-  juce::Random random{42};
-  std::vector<float> parameterValues;
-  parameterValues.reserve(static_cast<size_t>(parameters.size()));
-  for (auto* parameter : parameters) {
-    ASSERT_FALSE(parameter->getName(100).isEmpty());
-    parameter->setValueNotifyingHost(random.nextFloat());
-    parameterValues.push_back(parameter->getValue());
-  }
+TEST(PluginProcessorWithReflectedParameters,
+     SetStateInformationRestoresStateCorrectly) {
+  PluginProcessorWithReflectedParameters processor;
+  processor.floatParam = 1.f;
+  processor.boolParam = false;
+  processor.intParam = 5;
+  processor.choiceParam = 0;
 
   // serialize state
   juce::MemoryBlock serializedState;
-  audioProcessor->getStateInformation(serializedState);
+  processor.getStateInformation(serializedState);
 
-  // create a new plugin instance
-  std::unique_ptr<juce::AudioProcessor> newAudioProcessor =
-      std::make_unique<PluginProcessorWithReflectedParameters>();
+  // reset params
+  processor.floatParam = 10.f;
+  processor.boolParam = true;
+  processor.intParam = 10;
+  processor.choiceParam = 2;
 
   // deserialize state
-  newAudioProcessor->setStateInformation(
-      serializedState.getData(), static_cast<int>(serializedState.getSize()));
+  processor.setStateInformation(serializedState.getData(),
+                                static_cast<int>(serializedState.getSize()));
 
   // ensure that parameters have equal values
-  ASSERT_EQ(parameters.size(), newAudioProcessor->getParameters().size());
-  for (const auto& [parameter, value] :
-       std::views::zip(newAudioProcessor->getParameters(), parameterValues)) {
-    EXPECT_FLOAT_EQ(parameter->getValue(), value) << parameter->getName(100);
-  }
+  EXPECT_FLOAT_EQ(1.f, processor.floatParam.get());
+  EXPECT_FALSE(processor.boolParam.get());
+  EXPECT_EQ(5, processor.intParam.get());
+  EXPECT_EQ("choice 0",
+            processor.choiceParam.getCurrentChoiceName().toStdString());
 }
