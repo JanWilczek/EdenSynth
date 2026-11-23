@@ -7,8 +7,16 @@
 namespace {
 template <typename T>
 struct ParameterValueExtractor {
-  eden::plugin::ParameterValue extract(const T& parameter) {
+  static eden::plugin::ParameterValue extract(const T& parameter) {
     return parameter.get();
+  }
+};
+
+template <>
+struct ParameterValueExtractor<juce::AudioParameterChoice> {
+  static eden::plugin::ParameterValue extract(
+      const juce::AudioParameterChoice& parameter) {
+    return parameter.getCurrentChoiceName().toStdString();
   }
 };
 
@@ -17,22 +25,22 @@ struct ParameterValueExtractor {
 template <typename T>
 eden::plugin::ParameterIdAndValueContainer parameterIdsAndValues(
     const T& parameterHolder) {
+  using namespace std::meta;
+
   eden::plugin::ParameterIdAndValueContainer result;
 
   template for (constexpr auto member :
-                std::define_static_array(std::meta::members_of(
-                    ^^T, std::meta::access_context::current()))) {
-    if constexpr (std::meta::is_mutable_member(member) &&
-                  std::meta::is_base_of_type(^^juce::AudioProcessorParameter,
-                                             std::meta::type_of(member))) {
+                std::define_static_array(nonstatic_data_members_of(
+                    ^^T, access_context::current()))) {
+    if constexpr (is_base_of_type(^^juce::AudioProcessorParameter,
+                                  remove_reference(type_of(member)))) {
       result.emplace_back(
           parameterHolder.[:member:]
               .getParameterID()
               .toStdString(),
               ParameterValueExtractor<
-                  typename[:std::meta::remove_reference(std::meta::type_of(
-                                member)):]>::extract(parameterHolder
-                                                         .[:member:]));
+                  typename[:remove_reference(type_of(member)):]>::
+                  extract(parameterHolder.[:member:]));
     }
   }
 
