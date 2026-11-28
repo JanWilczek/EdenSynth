@@ -21,6 +21,7 @@ public:
 #endif
 
   void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+  using juce::AudioProcessor::processBlock;
 
   //==============================================================================
   AudioProcessorEditor* createEditor() override;

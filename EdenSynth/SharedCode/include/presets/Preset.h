@@ -10,8 +10,8 @@ struct PresetMetadata {
   static constexpr auto currentPresetVersion = 1;
 
   std::string name;
-  bool isFactory = false;
   PresetId id;
+  bool isFactory = false;
   int presetVersion = currentPresetVersion;
 };
 

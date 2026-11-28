@@ -5,6 +5,7 @@
 ///
 #include <memory>
 #include <mutex>
+#include <condition_variable>
 
 namespace eden::utility::threading {
 /// <summary>
