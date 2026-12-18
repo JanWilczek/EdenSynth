@@ -12,6 +12,7 @@
 #include "../source/presets/PresetV1.h"
 #include "presets/Preset.h"
 #include "util/LiveObservableProperty.hpp"
+#include "presets/PresetRepository.h"
 
 namespace eden::plugin {
 class PresetManager;
@@ -37,7 +38,8 @@ public:
 
   explicit PresetsViewModel(Args&&);
 
-  PresetsViewModel() = default;
+  PresetsViewModel(std::shared_ptr<PresetRepository> presetRepository)
+      : _presetRepository{std::move(presetRepository)} {}
 
   void onSavePresetClicked();
   void onPresetNameGiven(const std::string& presetName);
@@ -74,6 +76,8 @@ private:
   OnShouldOverridePresetDialogVisibilityChanged
       _onShouldOverridePresetDialogVisibilityChangedHandler;
   OnPresetNameInputDialogVisibilityChanged _onPresetNameInputDialogVisibilityChangedHandler;
+
+  std::shared_ptr<PresetRepository> _presetRepository;
 };
 }  // namespace viewmodels
 }  // namespace eden::plugin

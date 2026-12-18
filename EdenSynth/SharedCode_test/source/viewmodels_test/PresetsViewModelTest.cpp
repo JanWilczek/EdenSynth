@@ -1,13 +1,43 @@
+#include <optional>
 #include "gtest/gtest.h"
 #include "viewmodels/PresetsViewModel.h"
 
 namespace eden::plugin::viewmodels {
-TEST(PresetsViewModel, SavesNewPreset) {
-  PresetsViewModel testee;
+namespace {
+struct FakePresetRepository : PresetRepository {
+  FakePresetRepository() = default;
 
-  testee.onSavePresetClicked();
+  std::optional<PresetV2> findPreset(const PresetId&) override { return {}; }
+  void savePreset(PresetV2 p) override { savePresetArg = std::move(p); }
+  void updatePreset(PresetV2) override {}
+  std::vector<PresetV2> presets() override { return {}; }
+  void deletePreset(const std::string&) override {}
+  void renamePreset(const std::string&, const std::string&) noexcept override {}
+
+  std::optional<PresetV2> savePresetArg;
+};
+}  // namespace
+
+TEST(PresetsViewModel, SavesNewPreset) {
+  auto presetRepository = std::make_shared<FakePresetRepository>();
+  PresetsViewModel testee{presetRepository};
+
+  Visibility visibility;
+  const auto connection = testee.presetNameInputDialogVisibility().observe(
+      [&visibility](const auto& v) { visibility = v; });
+
+  testee.onSavePresetClicked();  // TODO: throws bad_function_call
+  EXPECT_EQ(Visibility::Visible, visibility);
+  testee.onPresetNameGiven("f");
+  testee.onPresetNameGiven("fo");
   testee.onPresetNameGiven("foo");
+  testee.onSavePresetClicked();
+  EXPECT_EQ(Visibility::Gone, visibility);
 
   // preset saved to storage with concrete parameters
+  ASSERT_TRUE(presetRepository->savePresetArg.has_value());
+  EXPECT_EQ("foo", presetRepository->savePresetArg->name());
+  EXPECT_FALSE(presetRepository->savePresetArg->isFactory());
+  EXPECT_GT(0, presetRepository->savePresetArg->id().length());
 }
 }  // namespace eden::plugin::viewmodels
