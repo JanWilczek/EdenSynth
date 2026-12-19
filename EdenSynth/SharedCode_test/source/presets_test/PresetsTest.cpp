@@ -288,7 +288,7 @@ public:
     EDEN_ASSERT(_userPresetsDataSource != nullptr);
   }
 
-  std::optional<PresetV2> findPreset(const PresetId& presetId) override {
+  std::optional<PresetV2> findPreset(const PresetId& presetId) const override {
     const auto currentPresets = presets();
     const auto presetIt = std::ranges::find_if(
         currentPresets, [&](const auto& preset) { return preset.id() == presetId; });
@@ -312,7 +312,7 @@ public:
     _userPresetsDataSource->updatePreset(preset);
   }
 
-  std::vector<PresetV2> presets() override {
+  std::vector<PresetV2> presets() const override {
     auto presets = _userPresetsDataSource->presets();
     presets.reserve(presets.size() + _factoryPresets.size());
     presets.insert(presets.end(), _factoryPresets.begin(), _factoryPresets.end());

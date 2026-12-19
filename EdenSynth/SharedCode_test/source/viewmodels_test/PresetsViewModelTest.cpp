@@ -7,10 +7,10 @@ namespace {
 struct FakePresetRepository : PresetRepository {
   FakePresetRepository() = default;
 
-  std::optional<PresetV2> findPreset(const PresetId&) override { return {}; }
+  std::optional<PresetV2> findPreset(const PresetId&) const override { return {}; }
   void savePreset(PresetV2 p) override { savePresetArg = std::move(p); }
   void updatePreset(PresetV2) override {}
-  std::vector<PresetV2> presets() override { return {}; }
+  std::vector<PresetV2> presets() const override { return {}; }
   void deletePreset(const std::string&) override {}
   void renamePreset(const std::string&, const std::string&) noexcept override {}
 
