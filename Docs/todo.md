@@ -162,6 +162,17 @@ User presets folder:
 - [ ] There is no GUI control for waveshaping module's "auto make-up gain" parameter
 - [ ] Add logging
 - [ ] Improve the `EDEN_ASSERT()`
+
+```cpp
+#define EDEN_ASSERT(cond) \
+    if (!cond) { \
+        while (!std::debugger_attached()) { \
+            std::yield; \
+        } \
+        std::breakpoint(); \
+    }
+```
+
 - [ ] Update to JUCE 9
 
 ## Migration to CMake
