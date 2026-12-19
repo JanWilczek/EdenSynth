@@ -13,6 +13,8 @@ a. User preset with the given name already exists
     a-1. Plugin asks user whether they want to overwrite it
 b. Factory preset with the given name already exists
     b-1. Disable saving with appropriate message ("Cannot overwrite factory presets")
+c. User cancels saving
+    c-1. The saving dialog is closed
 
 Notes:
 1. The name must be user friendly
