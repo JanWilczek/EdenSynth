@@ -29,7 +29,6 @@ public:
   using PresetListChangedListener = std::function<void()>;
   using OnShouldOverridePresetDialogVisibilityChanged =
       std::function<void(Visibility, const std::string&)>;
-  using OnPresetNameInputDialogVisibilityChanged = std::function<void(Visibility)>;
 
   struct Args {
     std::function<std::vector<PresetV2>()> getPresetsUseCase;
@@ -52,9 +51,6 @@ public:
       OnShouldOverridePresetDialogVisibilityChanged handler) {
     _onShouldOverridePresetDialogVisibilityChangedHandler = std::move(handler);
   }
-  void onPresetNameInputDialogVisibilityChanged(OnPresetNameInputDialogVisibilityChanged handler) {
-    _onPresetNameInputDialogVisibilityChangedHandler = std::move(handler);
-  }
   void onPresetNameInputDialogCancelClicked();
   void onOverwritePresetClicked(const std::string& presetToOverwriteName);
 
@@ -75,7 +71,6 @@ private:
   juce::ListenerList<ErrorDialogListener> _errorDialogListeners;
   OnShouldOverridePresetDialogVisibilityChanged
       _onShouldOverridePresetDialogVisibilityChangedHandler;
-  OnPresetNameInputDialogVisibilityChanged _onPresetNameInputDialogVisibilityChangedHandler;
 
   std::shared_ptr<PresetRepository> _presetRepository;
 };

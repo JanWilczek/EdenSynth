@@ -40,8 +40,10 @@ PresetsComponent::PresetsComponent(
 
   _viewModel->addErrorDialogListener(this);
 
-  _viewModel->onPresetNameInputDialogVisibilityChanged(std::bind(
-      &PresetsComponent::onPresetNameInputDialogVisibilityChanged, this, std::placeholders::_1));
+  _presetNameInputDialogVisibilityConnection =
+      _viewModel->presetNameInputDialogVisibility().observe(
+          std::bind(&PresetsComponent::onPresetNameInputDialogVisibilityChanged, this,
+                    std::placeholders::_1));
 
   _viewModel->onShouldOverridePresetDialogVisibilityChanged(
       [this](eden::plugin::Visibility visibility, const std::string& presetToOverwriteName) {

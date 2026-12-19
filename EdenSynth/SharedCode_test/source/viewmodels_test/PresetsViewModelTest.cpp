@@ -26,9 +26,9 @@ TEST(PresetsViewModel, SavesNewPreset) {
   const auto connection = testee.presetNameInputDialogVisibility().observe(
       [&visibility](const auto& v) { visibility = v; });
 
-  testee.onSavePresetClicked();  // TODO: throws bad_function_call
+  testee.onSavePresetClicked();
   EXPECT_EQ(Visibility::Visible, visibility);
-  testee.onPresetNameGiven("f");
+  testee.onPresetNameGiven("f");  // TODO: nullptr PresetManager
   testee.onPresetNameGiven("fo");
   testee.onPresetNameGiven("foo");
   testee.onSavePresetClicked();

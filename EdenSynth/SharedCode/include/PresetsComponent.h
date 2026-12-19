@@ -3,6 +3,7 @@
 #include "JuceHeader.h"
 #include "ErrorDialogListener.h"
 #include "Visibility.h"
+#include "util/signals.hpp"
 
 namespace eden::plugin::viewmodels {
 class PresetsViewModel;
@@ -29,6 +30,9 @@ private:
   Label _presetLabel{"presetLabel", "Preset: "};
   ComboBox _preset;
   TextButton _savePresetButton;
+
+  eden::plugin::util::scoped_connection _presetNameInputDialogVisibilityConnection;
+
   std::unique_ptr<AlertWindow> _presetNameInputDialog;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PresetsComponent)

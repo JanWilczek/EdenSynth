@@ -3,7 +3,6 @@
 #include "PresetManager.h"
 #include <algorithm>
 #include <iterator>
-#include <tuple>
 #include <utility/EdenAssert.h>
 
 namespace eden::plugin::viewmodels {
@@ -14,13 +13,13 @@ PresetsViewModel::PresetsViewModel(Args&& args)
 }
 
 void PresetsViewModel::onSavePresetClicked() {
-  _onPresetNameInputDialogVisibilityChangedHandler(Visibility::Visible);
+  presetNameInputDialogVisibility_.setValue(Visibility::Visible);
 }
 
 void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
   const auto result = _presetManager->saveCurrentPreset(presetName);
   handleSavingResult(result, presetName);
-  _onPresetNameInputDialogVisibilityChangedHandler(Visibility::Gone);
+  presetNameInputDialogVisibility_.setValue(Visibility::Gone);
 }
 
 void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
@@ -125,6 +124,6 @@ void PresetsViewModel::addErrorDialogListener(ErrorDialogListener* listener) {
 }
 
 void PresetsViewModel::onPresetNameInputDialogCancelClicked() {
-  _onPresetNameInputDialogVisibilityChangedHandler(Visibility::Gone);
+  presetNameInputDialogVisibility_.setValue(Visibility::Gone);
 }
 }  // namespace eden::plugin::viewmodels
