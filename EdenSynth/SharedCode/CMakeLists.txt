@@ -132,6 +132,7 @@ set(SOURCES
     source/presets/PresetV1.h
     source/presets/Presets.cpp
     source/presets/Presets.h
+    source/presets/ProcessorWithPresets.cpp
     source/use_cases/GetPresetsUseCase.cpp
     source/WaveshapingTransferFunctionContainer.cpp
     source/WaveTablePathProvider.cpp)

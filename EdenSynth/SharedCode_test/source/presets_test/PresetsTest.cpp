@@ -7,6 +7,7 @@
 #include <wolfsound/common/wolfsound_WhenLeavingScopeExecute.hpp>
 #include "presets/Preset.h"
 #include "presets/PresetRepository.h"
+#include "presets/ProcessorWithPresets.h"
 #include "parameters/ParameterHolderUtils.h"
 #include <PresetLoadingResult.h>
 #include <utility/EdenAssert.h>
@@ -40,52 +41,6 @@ std::expected<PresetV2, PresetLoadingError> presetFrom(const std::filesystem::pa
 
   return PresetV2{std::move(presetData.value())};
 }
-
-class ProcessorWithPresets {
-public:
-  virtual ~ProcessorWithPresets() = default;
-
-  void loadPreset(const PresetV2& preset) {
-    const auto& parameters = preset.parameters();
-
-    EDEN_ASSERT(1 == preset.version());  // no migrations needed
-    updateParameters(parameters);
-
-    // _currentPresetName = preset.name();
-    // _isPresetModified = false; // should add an asterisk in UI if true
-  }
-
-  void savePreset(PresetMetadata presetMetadata) {
-    // check if parameter with same name exists?
-
-    // as this is a brand-new preset, create an ID for it
-    // to overwrite existing presets use updatePreset()
-    presetMetadata.id = juce::Uuid{}.toDashedString().toStdString();
-    presetMetadata.isFactory = false;
-
-    _presetsRepository->savePreset(PresetV2{presetMetadata, parameterIdsAndValues()});
-  }
-
-  void updatePreset(PresetMetadata presetMetadata) {
-    _presetsRepository->updatePreset(PresetV2{std::move(presetMetadata), parameterIdsAndValues()});
-  }
-
-  void renamePreset(const std::string& oldName, const std::string& newName) {
-    _presetsRepository->renamePreset(oldName, newName);
-  }
-
-  std::vector<PresetV2> presets() { return _presetsRepository->presets(); }
-
-protected:
-  explicit ProcessorWithPresets(std::unique_ptr<PresetRepository> presetRepository)
-      : _presetsRepository{std::move(presetRepository)} {}
-
-  [[nodiscard]] virtual ParameterIdAndValueContainer parameterIdsAndValues() = 0;
-  virtual void updateParameters(const ParameterIdAndValueContainer& parameters) noexcept = 0;
-
-private:
-  std::unique_ptr<PresetRepository> _presetsRepository;
-};
 }  // namespace
 
 class PluginProcessorWithPresets : public wolfsound::TestAudioProcessorBase,
@@ -107,11 +62,11 @@ public:
             1)},
         _parameters{std::move(builder).build(*this)} {}
 
-  [[nodiscard]] ParameterIdAndValueContainer parameterIdsAndValues() override {
+  [[nodiscard]] ParameterIdAndValueContainer parameterIdsAndValues() & noexcept override {
     return eden::plugin::parameterIdsAndValues(_parameters);
   }
 
-  void updateParameters(const ParameterIdAndValueContainer& parameters) noexcept override {
+  void updateParameters(const ParameterIdAndValueContainer& parameters) & noexcept override {
     update(_parameters, parameters);
   }
 
