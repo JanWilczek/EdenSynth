@@ -28,10 +28,13 @@ TEST(PresetsViewModel, SavesNewPreset) {
 
   testee.onSavePresetClicked();
   EXPECT_EQ(Visibility::Visible, visibility);
-  testee.onPresetNameGiven("f");  // TODO: nullptr PresetManager
+  testee.onPresetNameGiven("f");
+  EXPECT_FALSE(testee.presetNameTaken().value());
   testee.onPresetNameGiven("fo");
+  EXPECT_FALSE(testee.presetNameTaken().value());
   testee.onPresetNameGiven("foo");
-  testee.onSavePresetClicked();
+  EXPECT_FALSE(testee.presetNameTaken().value());
+  testee.onSavePresetClicked();  // TODO: change to confirmPresetName()
   EXPECT_EQ(Visibility::Gone, visibility);
 
   // preset saved to storage with concrete parameters

@@ -55,6 +55,7 @@ public:
   void onOverwritePresetClicked(const std::string& presetToOverwriteName);
 
   LIVE_OBSERVABLE_PROPERTY(presetNameInputDialogVisibility, Visibility)
+  LIVE_OBSERVABLE_PROPERTY(presetNameTaken, bool)
 
 private:
   void refreshPresetList();

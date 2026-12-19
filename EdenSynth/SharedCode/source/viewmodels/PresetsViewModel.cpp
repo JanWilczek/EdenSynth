@@ -17,9 +17,7 @@ void PresetsViewModel::onSavePresetClicked() {
 }
 
 void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
-  const auto result = _presetManager->saveCurrentPreset(presetName);
-  handleSavingResult(result, presetName);
-  presetNameInputDialogVisibility_.setValue(Visibility::Gone);
+  presetNameTaken_.setValue(_presetRepository->contains(presetName));
 }
 
 void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
