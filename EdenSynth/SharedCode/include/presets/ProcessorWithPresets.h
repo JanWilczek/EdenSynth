@@ -16,7 +16,11 @@ public:
 
   void renamePreset(const std::string& oldName, const std::string& newName) &;
 
-  std::vector<PresetV2> presets() &;
+  [[nodiscard]] std::vector<PresetV2> presets() const& noexcept;
+
+  [[nodiscard]] bool contains(const std::string& presetName) const& noexcept {
+    return std::ranges::contains(presets(), presetName, &PresetV2::name);
+  }
 
 protected:
   explicit ProcessorWithPresets(std::unique_ptr<PresetRepository> presetRepository);

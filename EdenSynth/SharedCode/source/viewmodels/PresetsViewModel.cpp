@@ -6,18 +6,12 @@
 #include <utility/EdenAssert.h>
 
 namespace eden::plugin::viewmodels {
-PresetsViewModel::PresetsViewModel(Args&& args)
-    : _presetManager{std::addressof(args.presetManager)},
-      _getPresetsUseCase{std::move(args.getPresetsUseCase)} {
-  refreshPresetList();
-}
-
 void PresetsViewModel::onSavePresetClicked() {
   presetNameInputDialogVisibility_.setValue(Visibility::Visible);
 }
 
 void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
-  presetNameTaken_.setValue(_presetRepository->contains(presetName));
+  presetNameTaken_.setValue(_processor.contains(presetName));
 }
 
 void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {

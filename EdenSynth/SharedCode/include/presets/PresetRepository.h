@@ -15,9 +15,6 @@ public:
 
   virtual std::vector<PresetV2> presets() const = 0;
   virtual std::optional<PresetV2> findPreset(const PresetId& presetId) const = 0;
-  [[nodiscard]] bool contains(const PresetId& presetId) const {
-    return findPreset(presetId).has_value();
-  }
 
   virtual void savePreset(PresetV2) = 0;
   virtual void updatePreset(PresetV2) = 0;

@@ -6,10 +6,11 @@
 #include "WaveTablePathProvider.h"
 #include "PresetManager.h"
 #include "parameters/ParameterRefs.h"
+#include "presets/ProcessorWithPresets.h"
 #include <wolfsound/juce/wolfsound_ParameterHolder.hpp>
 
 namespace eden::plugin {
-class EdenSynthAudioProcessor : public juce::AudioProcessor {
+class EdenSynthAudioProcessor : public juce::AudioProcessor, public ProcessorWithPresets {
 public:
   explicit EdenSynthAudioProcessor(wolfsound::JuceParameterHolder::Builder parameterBuilder = {});
 
@@ -49,6 +50,10 @@ public:
   //==============================================================================
   [[nodiscard]] PresetManager& getPresetManager() noexcept;
   [[nodiscard]] const ParameterRefs& pluginParametersV2();
+
+protected:
+  [[nodiscard]] ParameterIdAndValueContainer parameterIdsAndValues() & noexcept final;
+  void updateParameters(const ParameterIdAndValueContainer& parameters) & noexcept final;
 
 private:
   //==============================================================================

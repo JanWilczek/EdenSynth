@@ -11,7 +11,15 @@
 #include <ranges>
 #include <utility/EdenAssert.h>
 #include "presets/Preset.h"
+#include "presets/ProductionPresetRepository.h"
 #include "parameters/ParameterHolderUtils.h"
+
+namespace {
+static const std::filesystem::path userHomeDirectory{
+    juce::File::getSpecialLocation(juce::File::SpecialLocationType::userHomeDirectory)
+        .getFullPathName()
+        .toStdString()};
+}
 
 namespace eden::plugin {
 EdenSynthAudioProcessor::EdenSynthAudioProcessor(
@@ -27,6 +35,9 @@ EdenSynthAudioProcessor::EdenSynthAudioProcessor(
 #endif
                          ),
 #endif
+      ProcessorWithPresets(std::make_unique<ProductionPresetsRepository>(
+          FileFactoryPresetsDataSource{userHomeDirectory},
+          std::make_unique<FileUserPresetsDataSource>(userHomeDirectory))),
       _edenAdapter(_edenSynthesiser, parameterBuilder, FileHelper::assetsPath()),
       _pluginParameters{std::move(parameterBuilder).build(*this)},
       _presetManager{std::make_unique<ProductionPresetManager>(ProductionPresetManager::Args{
@@ -154,7 +165,7 @@ AudioProcessorEditor* EdenSynthAudioProcessor::createEditor() {
 
 //==============================================================================
 void EdenSynthAudioProcessor::getStateInformation(MemoryBlock& destData) {
-  const auto parameters = parameterIdsAndValues(_pluginParameters);
+  const auto parameters = eden::plugin::parameterIdsAndValues(_pluginParameters);
   const auto serializedParameters = juce::ToVar::convert(parameters);
   if (serializedParameters.has_value()) {
     juce::MemoryOutputStream memory{destData, true};
@@ -179,6 +190,15 @@ PresetManager& EdenSynthAudioProcessor::getPresetManager() noexcept {
 
 const ParameterRefs& EdenSynthAudioProcessor::pluginParametersV2() {
   return _edenAdapter.parameterRefs();
+}
+
+ParameterIdAndValueContainer EdenSynthAudioProcessor::parameterIdsAndValues() & noexcept {
+  return eden::plugin::parameterIdsAndValues(_pluginParameters);
+}
+
+void EdenSynthAudioProcessor::updateParameters(
+    const ParameterIdAndValueContainer& parameters) & noexcept {
+  update(_pluginParameters, parameters);
 }
 }  // namespace eden::plugin
 

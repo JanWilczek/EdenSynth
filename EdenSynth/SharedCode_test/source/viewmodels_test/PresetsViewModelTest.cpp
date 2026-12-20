@@ -1,5 +1,6 @@
 #include <optional>
 #include "gtest/gtest.h"
+#include "../presets_test/TestProcessorWithPresets.h"
 #include "viewmodels/PresetsViewModel.h"
 
 namespace eden::plugin::viewmodels {
@@ -19,8 +20,10 @@ struct FakePresetRepository : PresetRepository {
 }  // namespace
 
 TEST(PresetsViewModel, SavesNewPreset) {
-  auto presetRepository = std::make_shared<FakePresetRepository>();
-  PresetsViewModel testee{presetRepository};
+  auto presetRepositoryPtr = std::make_unique<FakePresetRepository>();
+  auto& presetRepository = *presetRepositoryPtr;
+  PluginProcessorWithPresets processor{std::move(presetRepositoryPtr)};
+  PresetsViewModel testee{processor};
 
   Visibility visibility;
   const auto connection = testee.presetNameInputDialogVisibility().observe(
@@ -34,13 +37,13 @@ TEST(PresetsViewModel, SavesNewPreset) {
   EXPECT_FALSE(testee.presetNameTaken().value());
   testee.onPresetNameGiven("foo");
   EXPECT_FALSE(testee.presetNameTaken().value());
-  testee.onSavePresetClicked();  // TODO: change to confirmPresetName()
+  testee.onPresetNameConfirmed("foo");
   EXPECT_EQ(Visibility::Gone, visibility);
 
   // preset saved to storage with concrete parameters
-  ASSERT_TRUE(presetRepository->savePresetArg.has_value());
-  EXPECT_EQ("foo", presetRepository->savePresetArg->name());
-  EXPECT_FALSE(presetRepository->savePresetArg->isFactory());
-  EXPECT_GT(0, presetRepository->savePresetArg->id().length());
+  ASSERT_TRUE(presetRepository.savePresetArg.has_value());
+  EXPECT_EQ("foo", presetRepository.savePresetArg->name());
+  EXPECT_FALSE(presetRepository.savePresetArg->isFactory());
+  EXPECT_GT(presetRepository.savePresetArg->id().length(), 0);
 }
 }  // namespace eden::plugin::viewmodels

@@ -28,11 +28,7 @@ EdenSynthAudioProcessorEditor::EdenSynthAudioProcessorEditor(EdenSynthAudioProce
       _generatorComponent(p.pluginParametersV2(), adapter.getPathProvider()),
       _modifierComponent(p.pluginParametersV2(), adapter),
       _outputSettingsComponent(p.pluginParametersV2()),
-      _presetsComponent{
-          std::make_unique<viewmodels::PresetsViewModel>(viewmodels::PresetsViewModel::Args{
-              .getPresetsUseCase = GetPresetsUseCase{nullptr},
-              .presetManager = p.getPresetManager(),
-          })} {
+      _presetsComponent{std::make_unique<viewmodels::PresetsViewModel>(p)} {
   setSize(EDITOR_WIDTH, EDITOR_HEIGHT);
 
   addAndMakeVisible(_generalSettingsComponent);

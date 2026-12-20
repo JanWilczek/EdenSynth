@@ -11,6 +11,7 @@
 #include "Visibility.h"
 #include "../source/presets/PresetV1.h"
 #include "presets/Preset.h"
+#include "presets/ProcessorWithPresets.h"
 #include "util/LiveObservableProperty.hpp"
 #include "presets/PresetRepository.h"
 
@@ -30,17 +31,17 @@ public:
   using OnShouldOverridePresetDialogVisibilityChanged =
       std::function<void(Visibility, const std::string&)>;
 
-  struct Args {
-    std::function<std::vector<PresetV2>()> getPresetsUseCase;
-    PresetManager& presetManager;
-  };
-
-  explicit PresetsViewModel(Args&&);
-
-  PresetsViewModel(std::shared_ptr<PresetRepository> presetRepository)
-      : _presetRepository{std::move(presetRepository)} {}
+  PresetsViewModel(ProcessorWithPresets& processorWithPresets) : _processor{processorWithPresets} {}
 
   void onSavePresetClicked();
+  void onPresetNameConfirmed(const std::string& presetName) & noexcept {
+    if (presetNameTaken_.value()) {
+      // TODO: Do you really want to overwrite?
+    } else {
+      _processor.savePreset(PresetMetadata{.name = presetName});
+      presetNameInputDialogVisibility_.setValue(Visibility::Gone);
+    }
+  }
   void onPresetNameGiven(const std::string& presetName);
   void onSelectedPresetChanged(int selectedPresetIndex);
   void setOnPresetListChangedListener(PresetListChangedListener listener);
@@ -73,7 +74,7 @@ private:
   OnShouldOverridePresetDialogVisibilityChanged
       _onShouldOverridePresetDialogVisibilityChangedHandler;
 
-  std::shared_ptr<PresetRepository> _presetRepository;
+  ProcessorWithPresets& _processor;
 };
 }  // namespace viewmodels
 }  // namespace eden::plugin

@@ -31,7 +31,7 @@ void ProcessorWithPresets::renamePreset(const std::string& oldName, const std::s
   _presetsRepository->renamePreset(oldName, newName);
 }
 
-std::vector<PresetV2> ProcessorWithPresets::presets() & {
+[[nodiscard]] std::vector<PresetV2> ProcessorWithPresets::presets() const& noexcept {
   return _presetsRepository->presets();
 }
 
