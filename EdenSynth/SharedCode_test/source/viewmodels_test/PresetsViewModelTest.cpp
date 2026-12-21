@@ -12,14 +12,13 @@ struct FakePresetRepository : PresetRepository {
   std::optional<PresetV2> findPreset(const PresetId&) const override { return {}; }
   void savePreset(PresetV2 p) override { savePresetArg = std::move(p); }
   void updatePreset(PresetV2) override {}
-  std::vector<PresetV2> presets() const override { return {}; }
+  std::vector<PresetV2> presets() const override { return _presets; }
   void deletePreset(const std::string&) override {}
   void renamePreset(const std::string&, const std::string&) noexcept override {}
 
   std::optional<PresetV2> savePresetArg = std::nullopt;
 
-  std::vector<PresetV2> _presets{
-      PresetV2{"user-preset-1", PresetMetadata{.name = "user-preset-1"}, {}}};
+  std::vector<PresetV2> _presets{PresetV2{"user-preset-1", PresetMetadata{.name = "bar"}, {}}};
 };
 }  // namespace
 
