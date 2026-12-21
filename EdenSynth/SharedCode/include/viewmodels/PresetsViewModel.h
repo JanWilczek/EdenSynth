@@ -26,12 +26,16 @@ namespace viewmodels {
 class PresetsViewModel : public ViewModel {
 public:
   using PresetNameList = std::map<int, std::string>;
+  using PresetNameListV2 = std::vector<std::string>;
   using PresetList = std::map<int, eden::plugin::Preset>;
   using PresetListChangedListener = std::function<void()>;
   using OnShouldOverridePresetDialogVisibilityChanged =
       std::function<void(Visibility, const std::string&)>;
 
-  PresetsViewModel(ProcessorWithPresets& processorWithPresets) : _processor{processorWithPresets} {}
+  explicit PresetsViewModel(ProcessorWithPresets& processorWithPresets)
+      : _processor{processorWithPresets} {
+    refreshPresetList();
+  }
 
   // new interface
   void onSavePresetClicked();
@@ -41,6 +45,7 @@ public:
     } else {
       _processor.savePreset(PresetMetadata{.name = presetName});
       presetNameInputDialogVisibility_.setValue(Visibility::Gone);
+      refreshPresetList();
     }
   }
   void onPresetNameGiven(const std::string& presetName);
@@ -61,6 +66,8 @@ public:
   LIVE_OBSERVABLE_PROPERTY(presetNameInputDialogVisibility, Visibility)
   LIVE_OBSERVABLE_PROPERTY(presetNameTaken, bool)
   LIVE_OBSERVABLE_PROPERTY(overwritePresetConfirmationDialogVisibility, Visibility)
+  LIVE_OBSERVABLE_PROPERTY(presetNameList, PresetNameListV2)
+  LIVE_OBSERVABLE_PROPERTY(displayedPresetIndex, int)
 
 private:
   void refreshPresetList();

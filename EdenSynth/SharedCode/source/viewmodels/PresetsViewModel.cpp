@@ -15,10 +15,10 @@ void PresetsViewModel::onPresetNameGiven(const std::string& presetName) {
 }
 
 void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
-  _displayedPresetId = selectedPresetIndex;
-  const auto& preset = _presetList.at(getDisplayedPresetId());
-  const auto result = _presetManager->loadPreset(preset);
-  handleLoadingResult(result);
+  EDEN_ASSERT(0 <= selectedPresetIndex);
+  EDEN_ASSERT(selectedPresetIndex < static_cast<int>(presetNameList_.value().size()));
+  displayedPresetIndex_.setValue(selectedPresetIndex);
+  // TODO: load the preset
 }
 
 void PresetsViewModel::setOnPresetListChangedListener(PresetListChangedListener listener) {
@@ -63,13 +63,10 @@ void PresetsViewModel::handleSavingResult(PresetSavingResult result,
 }
 
 void PresetsViewModel::refreshPresetList() {
-  _presetList.clear();
-  constexpr auto requiredFirstElementId = 1;
-  std::ranges::for_each(_presetManager->presets(),
-                        [this, i = requiredFirstElementId](const auto& preset) mutable {
-                          _presetList.insert(std::make_pair(i, preset));
-                          i++;
-                        });
+  PresetNameListV2 presetNameList;
+  std::ranges::transform(_processor.presets(), std::back_inserter(presetNameList),
+                         [](const auto& preset) { return preset.name(); });
+  presetNameList_.setValue(std::move(presetNameList));
 }
 
 void PresetsViewModel::presetListChangedEvent() {
