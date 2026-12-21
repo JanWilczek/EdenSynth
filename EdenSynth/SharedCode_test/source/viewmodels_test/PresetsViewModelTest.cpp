@@ -11,12 +11,13 @@ struct FakePresetRepository : PresetRepository {
 
   std::optional<PresetV2> findPreset(const PresetId&) const override { return {}; }
   void savePreset(PresetV2 p) override { savePresetArg = std::move(p); }
-  void updatePreset(PresetV2) override {}
+  void updatePreset(PresetV2 p) override { updatePresetArg = std::move(p); }
   std::vector<PresetV2> presets() const override { return _presets; }
   void deletePreset(const std::string&) override {}
   void renamePreset(const std::string&, const std::string&) noexcept override {}
 
   std::optional<PresetV2> savePresetArg = std::nullopt;
+  std::optional<PresetV2> updatePresetArg = std::nullopt;
 
   std::vector<PresetV2> _presets{PresetV2{"user-preset-1", PresetMetadata{.name = "bar"}, {}}};
 };
@@ -52,6 +53,7 @@ TEST(PresetsViewModel, SavesNewPreset) {
 
 TEST(PresetsViewModel, OverwriteExistingPreset) {
   auto presetRepositoryPtr = std::make_unique<FakePresetRepository>();
+  auto& presetRepository = *presetRepositoryPtr;
   PluginProcessorWithPresets processor{std::move(presetRepositoryPtr)};
   PresetsViewModel testee{processor};
 
@@ -61,6 +63,10 @@ TEST(PresetsViewModel, OverwriteExistingPreset) {
   testee.onPresetNameConfirmed("bar");
   EXPECT_EQ(Visibility::Visible, testee.overwritePresetConfirmationDialogVisibility().value());
   testee.onOverwritePresetConfirmed("bar");
-  // TODO: Test further properties
+  EXPECT_EQ(Visibility::Gone, testee.overwritePresetConfirmationDialogVisibility().value());
+  EXPECT_EQ(Visibility::Gone, testee.presetNameInputDialogVisibility().value());
+  ASSERT_TRUE(presetRepository.updatePresetArg.has_value());
+  EXPECT_EQ("bar", presetRepository.updatePresetArg->name());
+  EXPECT_NE("user-preset-1", presetRepository.updatePresetArg->id());  // id should update
 }
 }  // namespace eden::plugin::viewmodels

@@ -28,6 +28,7 @@ void PresetsViewModel::setOnPresetListChangedListener(PresetListChangedListener 
 void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOverwriteName) {
   _processor.updatePreset(PresetMetadata{.name = presetToOverwriteName});
   overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Gone);
+  presetNameInputDialogVisibility_.setValue(Visibility::Gone);
 }
 
 void PresetsViewModel::handleSavingResult(PresetSavingResult result,
