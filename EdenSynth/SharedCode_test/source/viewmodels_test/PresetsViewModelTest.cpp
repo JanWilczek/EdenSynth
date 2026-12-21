@@ -18,7 +18,8 @@ struct FakePresetRepository : PresetRepository {
 
   std::optional<PresetV2> savePresetArg = std::nullopt;
 
-  std::vector<PresetV2> _presets{PresetV2{PresetMetadata{.name = "user-preset-1"}, {}}};
+  std::vector<PresetV2> _presets{
+      PresetV2{"user-preset-1", PresetMetadata{.name = "user-preset-1"}, {}}};
 };
 }  // namespace
 

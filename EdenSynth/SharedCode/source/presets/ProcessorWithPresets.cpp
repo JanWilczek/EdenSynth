@@ -15,16 +15,17 @@ void ProcessorWithPresets::loadPreset(const PresetV2& preset) & {
 void ProcessorWithPresets::savePreset(PresetMetadata presetMetadata) & {
   // check if parameter with same name exists?
 
-  // as this is a brand-new preset, create an ID for it
-  // to overwrite existing presets use updatePreset()
-  presetMetadata.id = juce::Uuid{}.toDashedString().toStdString();
   presetMetadata.isFactory = false;
 
-  _presetsRepository->savePreset(PresetV2{presetMetadata, parameterIdsAndValues()});
+  // as this is a brand-new preset, create an ID for it
+  // to overwrite existing presets use updatePreset()
+  _presetsRepository->savePreset(PresetV2{/*id*/ juce::Uuid{}.toDashedString().toStdString(),
+                                          presetMetadata, parameterIdsAndValues()});
 }
 
 void ProcessorWithPresets::updatePreset(PresetMetadata presetMetadata) & {
-  _presetsRepository->updatePreset(PresetV2{std::move(presetMetadata), parameterIdsAndValues()});
+  _presetsRepository->updatePreset(PresetV2{/*id*/ juce::Uuid{}.toDashedString().toStdString(),
+                                            std::move(presetMetadata), parameterIdsAndValues()});
 }
 
 void ProcessorWithPresets::renamePreset(const std::string& oldName, const std::string& newName) & {
