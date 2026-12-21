@@ -50,9 +50,9 @@ public:
   }
   void onPresetNameGiven(const std::string& presetName);
   void onOverwritePresetConfirmed(const std::string& presetToOverwriteName);
+  void onSelectedPresetChanged(int selectedPresetIndex);
 
   // old interface
-  void onSelectedPresetChanged(int selectedPresetIndex);
   void setOnPresetListChangedListener(PresetListChangedListener listener);
   int getDisplayedPresetId() const noexcept { return _displayedPresetId; }
   PresetNameList getPresetList() const noexcept;
@@ -71,12 +71,8 @@ public:
 
 private:
   void refreshPresetList();
-  void presetListChangedEvent();
-  void handleLoadingResult(PresetLoadingResult result);
-  void handleSavingResult(PresetSavingResult result, const std::string& presetName);
   void showErrorDialogWithMessage(std::string message);
 
-  PresetManager* _presetManager;  // TODO: Remove
   std::function<std::vector<PresetV2>()> _getPresetsUseCase;
   PresetList _presetList;
   int _displayedPresetId{0};

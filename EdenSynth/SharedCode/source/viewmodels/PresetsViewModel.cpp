@@ -31,68 +31,11 @@ void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOve
   presetNameInputDialogVisibility_.setValue(Visibility::Gone);
 }
 
-void PresetsViewModel::handleSavingResult(PresetSavingResult result,
-                                          const std::string& presetName) {
-  if (result.has_value()) {
-    refreshPresetList();
-    if (const auto it = std::ranges::find_if(
-            _presetList,
-            [&presetName](const auto& entry) { return entry.second.name() == presetName; });
-        it != _presetList.end()) {
-      _displayedPresetId = it->first;
-      presetListChangedEvent();
-    } else {
-      EDEN_ASSERT(false);
-    }
-  } else {
-    switch (result.error()) {
-      case PresetSavingError::InvalidPresetName:
-        showErrorDialogWithMessage("Invalid preset name.");
-        break;
-      case PresetSavingError::PresetWithNameExists:
-        _onShouldOverridePresetDialogVisibilityChangedHandler(Visibility::Visible, presetName);
-        break;
-      case PresetSavingError::FailedToWritePresetFile:
-        showErrorDialogWithMessage("Failed to save the preset file.");
-        break;
-      case PresetSavingError::FailedToCreatePresetFile:
-        showErrorDialogWithMessage("Failed to create the preset file.");
-        break;
-    }
-  }
-}
-
 void PresetsViewModel::refreshPresetList() {
   PresetNameListV2 presetNameList;
   std::ranges::transform(_processor.presets(), std::back_inserter(presetNameList),
                          [](const auto& preset) { return preset.name(); });
   presetNameList_.setValue(std::move(presetNameList));
-}
-
-void PresetsViewModel::presetListChangedEvent() {
-  _presetListChangedListener();
-}
-
-void PresetsViewModel::handleLoadingResult(PresetLoadingResult result) {
-  if (result) {
-    return;
-  }
-
-  using enum PresetLoadingError;
-
-  switch (result.error()) {
-    case DoesNotExist:
-      showErrorDialogWithMessage("Failed to load preset: preset does not exist.");
-      break;
-    case FailedToReadFile:
-      showErrorDialogWithMessage("Failed to read the preset file");
-      break;
-    case NoPermission:
-      showErrorDialogWithMessage("Failed to load preset: no permission to read the preset file");
-    case InvalidFile:
-      showErrorDialogWithMessage("Failed to load preset: invalid file structure");
-      break;
-  }
 }
 
 void PresetsViewModel::showErrorDialogWithMessage(std::string message) {
