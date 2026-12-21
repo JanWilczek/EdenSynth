@@ -25,9 +25,9 @@ void PresetsViewModel::setOnPresetListChangedListener(PresetListChangedListener 
   _presetListChangedListener = std::move(listener);
 }
 
-void PresetsViewModel::onOverwritePresetClicked(const std::string& presetToOverwriteName) {
-  const auto result = _presetManager->saveOrOverwriteCurrentPreset(presetToOverwriteName);
-  handleSavingResult(result, presetToOverwriteName);
+void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOverwriteName) {
+  _processor.updatePreset(PresetMetadata{.name = presetToOverwriteName});
+  overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Gone);
 }
 
 void PresetsViewModel::handleSavingResult(PresetSavingResult result,

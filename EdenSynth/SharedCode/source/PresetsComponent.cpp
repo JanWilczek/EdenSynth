@@ -56,7 +56,7 @@ PresetsComponent::PresetsComponent(
               ModalCallbackFunction::create([this, presetToOverwriteName](int returnValue) {
                 constexpr auto SHOULD_OVERWRITE_BUTTON_ID = 1;
                 if (returnValue == SHOULD_OVERWRITE_BUTTON_ID) {
-                  _viewModel->onOverwritePresetClicked(presetToOverwriteName);
+                  _viewModel->onOverwritePresetConfirmed(presetToOverwriteName);
                 }
               }));
         }

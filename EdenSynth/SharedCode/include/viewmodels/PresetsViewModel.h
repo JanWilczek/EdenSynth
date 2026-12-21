@@ -33,16 +33,20 @@ public:
 
   PresetsViewModel(ProcessorWithPresets& processorWithPresets) : _processor{processorWithPresets} {}
 
+  // new interface
   void onSavePresetClicked();
   void onPresetNameConfirmed(const std::string& presetName) & noexcept {
     if (presetNameTaken_.value()) {
-      // TODO: Do you really want to overwrite?
+      overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Visible);
     } else {
       _processor.savePreset(PresetMetadata{.name = presetName});
       presetNameInputDialogVisibility_.setValue(Visibility::Gone);
     }
   }
   void onPresetNameGiven(const std::string& presetName);
+  void onOverwritePresetConfirmed(const std::string& presetToOverwriteName);
+
+  // old interface
   void onSelectedPresetChanged(int selectedPresetIndex);
   void setOnPresetListChangedListener(PresetListChangedListener listener);
   int getDisplayedPresetId() const noexcept { return _displayedPresetId; }
@@ -53,10 +57,10 @@ public:
     _onShouldOverridePresetDialogVisibilityChangedHandler = std::move(handler);
   }
   void onPresetNameInputDialogCancelClicked();
-  void onOverwritePresetClicked(const std::string& presetToOverwriteName);
 
   LIVE_OBSERVABLE_PROPERTY(presetNameInputDialogVisibility, Visibility)
   LIVE_OBSERVABLE_PROPERTY(presetNameTaken, bool)
+  LIVE_OBSERVABLE_PROPERTY(overwritePresetConfirmationDialogVisibility, Visibility)
 
 private:
   void refreshPresetList();
