@@ -42,7 +42,7 @@ public:
     }
   }
   void onPresetNameGiven(const std::string& presetName);
-  void onOverwritePresetConfirmed(const std::string& presetToOverwriteName);
+  void onOverwritePresetConfirmed(const std::string& presetToOverwriteName) & noexcept;
   void onSelectedPresetChanged(int selectedPresetIndex);
   void onPresetNameInputDialogCancelClicked();
 

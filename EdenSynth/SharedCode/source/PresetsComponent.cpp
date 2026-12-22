@@ -51,7 +51,7 @@ PresetsComponent::PresetsComponent(
 
   _ovewritePresetConfirmationDialogVisibilityConnection =
       _viewModel->overwritePresetConfirmationDialogVisibility().observe(
-          [this](eden::plugin::Visibility visibility) noexcept {
+          [this](eden::plugin::Visibility visibility) {
             if (visibility == eden::plugin::Visibility::Visible) {
               EDEN_ASSERT(_presetNameInputDialog);
               auto const presetToOverwriteName =

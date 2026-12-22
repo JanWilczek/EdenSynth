@@ -21,7 +21,8 @@ void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
   // TODO: load the preset
 }
 
-void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOverwriteName) {
+void PresetsViewModel::onOverwritePresetConfirmed(
+    const std::string& presetToOverwriteName) & noexcept {
   _processor.updatePreset(PresetMetadata{.name = presetToOverwriteName});
   overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Gone);
   presetNameInputDialogVisibility_.setValue(Visibility::Gone);
