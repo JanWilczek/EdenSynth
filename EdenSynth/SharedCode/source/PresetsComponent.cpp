@@ -1,22 +1,26 @@
 #include "PresetsComponent.h"
 #include "viewmodels/PresetsViewModel.h"
+#include "utility/EdenAssert.h"
 
 namespace {
 constexpr auto SAVE_PRESET_BUTTON_ID = 1;
 constexpr auto TEXT_EDITOR_NAME = "presetName";
+}  // namespace
 
-std::unique_ptr<AlertWindow> makePresetNameInputDialog() {
+std::unique_ptr<AlertWindow> PresetsComponent::makePresetNameInputDialog() & {
   constexpr auto CANCEL_BUTTON_ID = 0;
   auto dialog = std::make_unique<AlertWindow>("Save preset", "Give the name of the preset",
                                               MessageBoxIconType::NoIcon);
   dialog->addTextEditor(TEXT_EDITOR_NAME, "DefaultPresetName");
   dialog->addButton("Cancel", CANCEL_BUTTON_ID);
   dialog->addButton("Save preset", SAVE_PRESET_BUTTON_ID);
-  auto textEditor = dialog->getTextEditor(TEXT_EDITOR_NAME);
+  auto* textEditor = dialog->getTextEditor(TEXT_EDITOR_NAME);
   textEditor->setJustification(Justification::centred);
+  textEditor->onTextChange = [this, textEditor] {
+    _viewModel->onPresetNameGiven(textEditor->getText().toStdString());
+  };
   return dialog;
 }
-}  // namespace
 
 PresetsComponent::PresetsComponent(
     std::unique_ptr<eden::plugin::viewmodels::PresetsViewModel> presetsViewModel)
@@ -26,17 +30,19 @@ PresetsComponent::PresetsComponent(
 
   refreshPresetList();
 
-  _preset.onChange = [this] { _viewModel->onSelectedPresetChanged(_preset.getSelectedId()); };
+  _presetNameListConnection = _viewModel->presetNameList().observe([this](const auto&) {
+    refreshPresetList();
+    _preset.setSelectedId(_viewModel->getDisplayedPresetId());
+  });
+
+  _preset.onChange = [this] {
+    _viewModel->onSelectedPresetChanged(_preset.getSelectedItemIndex());
+  };
   addAndMakeVisible(_preset);
 
   _savePresetButton.setButtonText("Save preset");
   _savePresetButton.onClick = [this] { _viewModel->onSavePresetClicked(); };
   addAndMakeVisible(_savePresetButton);
-
-  _viewModel->setOnPresetListChangedListener([this] {
-    refreshPresetList();
-    _preset.setSelectedId(_viewModel->getDisplayedPresetId());
-  });
 
   _viewModel->addErrorDialogListener(this);
 
@@ -45,30 +51,33 @@ PresetsComponent::PresetsComponent(
           std::bind(&PresetsComponent::onPresetNameInputDialogVisibilityChanged, this,
                     std::placeholders::_1));
 
-  _viewModel->onShouldOverridePresetDialogVisibilityChanged(
-      [this](eden::plugin::Visibility visibility, const std::string& presetToOverwriteName) {
-        if (visibility == eden::plugin::Visibility::Visible) {
-          AlertWindow::showYesNoCancelBox(
-              MessageBoxIconType::QuestionIcon, "Preset file exists",
-              "A preset file with name " + presetToOverwriteName +
-                  " already exists. Do you want to overwrite it?",
-              "", "", "", nullptr,
-              ModalCallbackFunction::create([this, presetToOverwriteName](int returnValue) {
-                constexpr auto SHOULD_OVERWRITE_BUTTON_ID = 1;
-                if (returnValue == SHOULD_OVERWRITE_BUTTON_ID) {
-                  _viewModel->onOverwritePresetConfirmed(presetToOverwriteName);
-                }
-              }));
-        }
-      });
+  _ovewritePresetConfirmationDialogVisibilityConnection =
+      _viewModel->overwritePresetConfirmationDialogVisibility().observe(
+          [this](eden::plugin::Visibility visibility) noexcept {
+            if (visibility == eden::plugin::Visibility::Visible) {
+              EDEN_ASSERT(_presetNameInputDialog);
+              auto const presetToOverwriteName =
+                  _presetNameInputDialog->getTextEditor(TEXT_EDITOR_NAME)->getText().toStdString();
+              AlertWindow::showYesNoCancelBox(
+                  MessageBoxIconType::QuestionIcon, "Preset file exists",
+                  "A preset file with name " + presetToOverwriteName +
+                      " already exists. Do you want to overwrite it?",
+                  "", "", "", nullptr,
+                  ModalCallbackFunction::create(
+                      [this, presetToOverwriteName](int returnValue) noexcept {
+                        constexpr auto SHOULD_OVERWRITE_BUTTON_ID = 1;
+                        if (returnValue == SHOULD_OVERWRITE_BUTTON_ID) {
+                          _viewModel->onOverwritePresetConfirmed(presetToOverwriteName);
+                        }
+                      }));
+            }
+          });
 }
 
 void PresetsComponent::refreshPresetList() {
   _preset.clear(dontSendNotification);
 
-  for (const auto& [presetId, presetName] : _viewModel->getPresetList()) {
-    _preset.addItem(presetName, presetId);
-  }
+  _preset.addItemList(_viewModel->presetNameList().value(), 1);
 }
 
 void PresetsComponent::paint(juce::Graphics& g) {

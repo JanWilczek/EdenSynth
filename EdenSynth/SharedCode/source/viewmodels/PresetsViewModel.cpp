@@ -33,8 +33,9 @@ void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOve
 
 void PresetsViewModel::refreshPresetList() {
   PresetNameListV2 presetNameList;
-  std::ranges::transform(_processor.presets(), std::back_inserter(presetNameList),
-                         [](const auto& preset) { return preset.name(); });
+  std::ranges::for_each(_processor.presets(), [&presetNameList](const auto& preset) {
+    presetNameList.add(preset.name());
+  });
   presetNameList_.setValue(std::move(presetNameList));
 }
 

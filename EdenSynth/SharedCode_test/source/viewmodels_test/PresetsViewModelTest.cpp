@@ -55,7 +55,7 @@ TEST(PresetsViewModel, SavesNewPreset) {
   EXPECT_FALSE(presetRepository.savePresetArg->isFactory());
   EXPECT_GT(presetRepository.savePresetArg->id().length(), 0);
 
-  EXPECT_TRUE(std::ranges::contains(testee.presetNameList().value(), "foo"));
+  EXPECT_TRUE(testee.presetNameList().value().contains("foo"));
 }
 
 TEST(PresetsViewModel, OverwriteExistingPreset) {

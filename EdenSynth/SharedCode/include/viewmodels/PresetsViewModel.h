@@ -26,7 +26,7 @@ namespace viewmodels {
 class PresetsViewModel : public ViewModel {
 public:
   using PresetNameList = std::map<int, std::string>;
-  using PresetNameListV2 = std::vector<std::string>;
+  using PresetNameListV2 = juce::StringArray;
   using PresetList = std::map<int, eden::plugin::Preset>;
   using PresetListChangedListener = std::function<void()>;
   using OnShouldOverridePresetDialogVisibilityChanged =

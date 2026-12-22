@@ -24,6 +24,7 @@ private:
   void onPresetNameInputDialogVisibilityChanged(eden::plugin::Visibility visibility);
   void showPresetNameInputDialog();
   void hidePresetNameInputDialog();
+  std::unique_ptr<juce::AlertWindow> makePresetNameInputDialog() &;
 
   std::unique_ptr<eden::plugin::viewmodels::PresetsViewModel> _viewModel;
 
@@ -32,6 +33,8 @@ private:
   TextButton _savePresetButton;
 
   eden::plugin::util::scoped_connection _presetNameInputDialogVisibilityConnection;
+  eden::plugin::util::scoped_connection _ovewritePresetConfirmationDialogVisibilityConnection;
+  eden::plugin::util::scoped_connection _presetNameListConnection;
 
   std::unique_ptr<AlertWindow> _presetNameInputDialog;
 
