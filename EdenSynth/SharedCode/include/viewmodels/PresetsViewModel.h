@@ -32,7 +32,7 @@ public:
   }
 
   void onSavePresetClicked();
-  void onPresetNameConfirmed(const std::string& presetName) & noexcept {
+  void onPresetNameConfirmed(const std::string& presetName) & {
     if (presetNameTaken_.value()) {
       overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Visible);
     } else {
