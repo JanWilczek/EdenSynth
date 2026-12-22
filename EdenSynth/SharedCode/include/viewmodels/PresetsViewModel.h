@@ -4,7 +4,6 @@
 #include <string>
 #include <functional>
 #include "ViewModel.h"
-#include "ErrorDialogListener.h"
 #include "PresetLoadingResult.h"
 #include "PresetSavingResult.h"
 #include "JuceHeader.h"
@@ -25,19 +24,13 @@ namespace viewmodels {
 /// </summary>
 class PresetsViewModel : public ViewModel {
 public:
-  using PresetNameList = std::map<int, std::string>;
   using PresetNameListV2 = juce::StringArray;
-  using PresetList = std::map<int, eden::plugin::Preset>;
-  using PresetListChangedListener = std::function<void()>;
-  using OnShouldOverridePresetDialogVisibilityChanged =
-      std::function<void(Visibility, const std::string&)>;
 
   explicit PresetsViewModel(ProcessorWithPresets& processorWithPresets)
       : _processor{processorWithPresets} {
     refreshPresetList();
   }
 
-  // new interface
   void onSavePresetClicked();
   void onPresetNameConfirmed(const std::string& presetName) & noexcept {
     if (presetNameTaken_.value()) {
@@ -51,16 +44,6 @@ public:
   void onPresetNameGiven(const std::string& presetName);
   void onOverwritePresetConfirmed(const std::string& presetToOverwriteName);
   void onSelectedPresetChanged(int selectedPresetIndex);
-
-  // old interface
-  void setOnPresetListChangedListener(PresetListChangedListener listener);
-  int getDisplayedPresetId() const noexcept { return _displayedPresetId; }
-  PresetNameList getPresetList() const noexcept;
-  void addErrorDialogListener(ErrorDialogListener*);
-  void onShouldOverridePresetDialogVisibilityChanged(
-      OnShouldOverridePresetDialogVisibilityChanged handler) {
-    _onShouldOverridePresetDialogVisibilityChangedHandler = std::move(handler);
-  }
   void onPresetNameInputDialogCancelClicked();
 
   LIVE_OBSERVABLE_PROPERTY(presetNameInputDialogVisibility, Visibility)
@@ -71,15 +54,6 @@ public:
 
 private:
   void refreshPresetList();
-  void showErrorDialogWithMessage(std::string message);
-
-  std::function<std::vector<PresetV2>()> _getPresetsUseCase;
-  PresetList _presetList;
-  int _displayedPresetId{0};
-  PresetListChangedListener _presetListChangedListener;
-  juce::ListenerList<ErrorDialogListener> _errorDialogListeners;
-  OnShouldOverridePresetDialogVisibilityChanged
-      _onShouldOverridePresetDialogVisibilityChangedHandler;
 
   ProcessorWithPresets& _processor;
 };

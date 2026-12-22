@@ -32,7 +32,7 @@ PresetsComponent::PresetsComponent(
 
   _presetNameListConnection = _viewModel->presetNameList().observe([this](const auto&) {
     refreshPresetList();
-    _preset.setSelectedId(_viewModel->getDisplayedPresetId());
+    _preset.setSelectedItemIndex(_viewModel->displayedPresetIndex().value());
   });
 
   _preset.onChange = [this] {
@@ -43,8 +43,6 @@ PresetsComponent::PresetsComponent(
   _savePresetButton.setButtonText("Save preset");
   _savePresetButton.onClick = [this] { _viewModel->onSavePresetClicked(); };
   addAndMakeVisible(_savePresetButton);
-
-  _viewModel->addErrorDialogListener(this);
 
   _presetNameInputDialogVisibilityConnection =
       _viewModel->presetNameInputDialogVisibility().observe(
@@ -103,10 +101,6 @@ void PresetsComponent::resized() {
   const auto SAVE_PRESET_BUTTON_X = _preset.getRight() + COMPONENT_SPACING;
   _savePresetButton.setBounds(SAVE_PRESET_BUTTON_X, SAVE_PRESET_BUTTON_Y, SAVE_PRESET_BUTTON_WIDTH,
                               SAVE_PRESET_BUTTON_HEIGHT);
-}
-
-void PresetsComponent::showErrorDialogWithMessage(const std::string& message) {
-  AlertWindow::showMessageBoxAsync(MessageBoxIconType::WarningIcon, "Error", message, "");
 }
 
 void PresetsComponent::onPresetNameInputDialogVisibilityChanged(

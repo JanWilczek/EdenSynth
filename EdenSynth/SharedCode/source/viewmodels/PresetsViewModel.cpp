@@ -21,10 +21,6 @@ void PresetsViewModel::onSelectedPresetChanged(int selectedPresetIndex) {
   // TODO: load the preset
 }
 
-void PresetsViewModel::setOnPresetListChangedListener(PresetListChangedListener listener) {
-  _presetListChangedListener = std::move(listener);
-}
-
 void PresetsViewModel::onOverwritePresetConfirmed(const std::string& presetToOverwriteName) {
   _processor.updatePreset(PresetMetadata{.name = presetToOverwriteName});
   overwritePresetConfirmationDialogVisibility_.setValue(Visibility::Gone);
@@ -37,24 +33,6 @@ void PresetsViewModel::refreshPresetList() {
     presetNameList.add(preset.name());
   });
   presetNameList_.setValue(std::move(presetNameList));
-}
-
-void PresetsViewModel::showErrorDialogWithMessage(std::string message) {
-  _errorDialogListeners.call([message = std::move(message)](ErrorDialogListener& l) {
-    l.showErrorDialogWithMessage(message);
-  });
-}
-
-auto PresetsViewModel::getPresetList() const noexcept -> PresetNameList {
-  PresetNameList result;
-  std::ranges::for_each(_presetList, [&](const auto& idAndPreset) {
-    result[idAndPreset.first] = idAndPreset.second.name();
-  });
-  return result;
-}
-
-void PresetsViewModel::addErrorDialogListener(ErrorDialogListener* listener) {
-  _errorDialogListeners.add(listener);
 }
 
 void PresetsViewModel::onPresetNameInputDialogCancelClicked() {

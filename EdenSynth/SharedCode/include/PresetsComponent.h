@@ -1,7 +1,6 @@
 #pragma once
 
 #include "JuceHeader.h"
-#include "ErrorDialogListener.h"
 #include "Visibility.h"
 #include "util/signals.hpp"
 
@@ -9,15 +8,13 @@ namespace eden::plugin::viewmodels {
 class PresetsViewModel;
 }
 
-class PresetsComponent : public juce::Component, public eden::plugin::ErrorDialogListener {
+class PresetsComponent : public juce::Component {
 public:
   explicit PresetsComponent(
       std::unique_ptr<eden::plugin::viewmodels::PresetsViewModel> presetsViewModel);
 
   void paint(juce::Graphics&) override;
   void resized() override;
-
-  void showErrorDialogWithMessage(const std::string& message) override;
 
 private:
   void refreshPresetList();
